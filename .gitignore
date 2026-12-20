@@ -35,6 +35,7 @@ results/split_sweep/
 results/split_sweep_quick/
 results/aux_sweep/
 results/aux_sweep_quick/
+results/aux_fusion/
 results/extra_models/
 results/extra_models_quick/
 results/extra_models_quick_kpca48/
@@ -52,3 +53,16 @@ results/extra_models_quick_kpca48/
 *.toc
 *.synctex.gz
 MODELS_MATH.log
+REPORT_MATH.log
+
+# ---- 2026-12-20: 五折加权 / 损失对照 / 4+1 协议 / Muon 的中间产物 ----
+# 只保留各目录顶层的汇总 CSV；逐 run 的 OOF / 权重 / 提交文件体积很大，可由脚本重建。
+results/fold_weighting/*/
+results/loss_experiments/*/
+results/valtest_sweep/*/
+results/muon_sweep/*/*/*/
+results/loss_experiments_quick/
+results/valtest_sweep_quick/
+results/muon_pilot/
+results/muon_quick/
+results/muon_quick_map/

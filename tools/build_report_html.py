@@ -62,6 +62,56 @@ def bar_row(label: str, value: float, pct: float, color: str, note: str = "") ->
     )
 
 
+def build_aux_fusion_section() -> str:
+    run_dir = RES / "aux_fusion" / "seed42"
+    calibration_dir = run_dir / "alpha_calibration"
+    summary_path = calibration_dir / "summary.csv"
+    if not summary_path.is_file():
+        return ""
+
+    summary = pd.read_csv(summary_path)
+    baseline = pd.read_csv(run_dir / "oof_losses_21.csv")
+    results = summary.merge(baseline, on="split", validate="one_to_one")
+    fold_metrics = pd.concat([
+        pd.read_csv(calibration_dir / split / "fold_metrics.csv")
+        for split in results["split"]
+    ], ignore_index=True)
+    improved = (fold_metrics["outer_calibrated_logloss"] < fold_metrics["outer_original_logloss"]).sum()
+    alphas = fold_metrics["calibrated_alpha"]
+    rows = []
+    for row in results.itertuples(index=False):
+        label = "D+" if row.split == "Dplus" else row.split
+        reduction = -100 * row.delta / row.original_oof_logloss
+        rows.append(
+            f"<tr><td><code>{label}</code></td>"
+            f"<td class='n'>{row.legacy_aux_oof_logloss:.6f}</td>"
+            f"<td class='n'>{row.oof_direct_logloss:.6f}</td>"
+            f"<td class='n'>{row.oof_indirect_logloss:.6f}</td>"
+            f"<td class='n'>{row.original_oof_logloss:.6f}</td>"
+            f"<td class='n'>{row.calibrated_oof_logloss:.6f}</td>"
+            f"<td class='n'>{row.mean_alpha:.3f}</td>"
+            f"<td class='n'>{reduction:.1f}%</td></tr>"
+        )
+
+    return f"""
+<section id="aux-fusion">
+<div class="sec-kicker">Part III · Label Relationship Modeling</div>
+<h2>显式标签关系融合与 α 校准</h2>
+<p>用同一套 MLP 骨干和 seed 42，在 <code>drug_group</code>、D+ 和 E 三套划分上各训练五折。直接头输出 206 个评分概率，辅助头输出 402 个非评分概率。辅助概率经可学习的 402 → 206 线性层和 sigmoid 变成间接评分概率，最终预测为 <code>p_final = α × p_direct + (1 − α) × p_indirect</code>。训练时固定 α = 0.8，融合、直接、间接和辅助四项 BCE 的权重依次为 1、0.5、0.5、1。</p>
+<p>校准复用 15 个检查点，每折仅在 <code>internal_val</code> 上最小化 206 标签 Log Loss 来选择 α，再用该权重预测本折 <code>outer_val</code> 和测试集。</p>
+<h3>206 个评分标签的 OOF Log Loss</h3>
+<table><thead><tr><th>划分</th><th>旧版 608 列联合 BCE</th><th>直接分支</th><th>间接分支</th><th>固定 α = 0.8</th><th>校准后融合</th><th>平均 α</th><th>相对固定权重降幅</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table>
+<p>校准改善了 <b>{improved}/{len(fold_metrics)}</b> 个外层验证折，逐折 α 为 <b>{alphas.min():.3f}–{alphas.max():.3f}</b>。校准后的融合在三套划分都优于自身的直接分支，在 <code>drug_group</code> 上与旧版数值接近，在 D+ 和 E 上仍落后。</p>
+<h3>损失来源与解释</h3>
+<p>按 OOF 正负标签拆分，调高 α 后三套划分的正标签损失都上升，但负标签损失的下降抵消了这部分增量。例如，<code>drug_group</code> 的负标签平均预测概率从固定权重下的 0.00612 降至 0.00432，旧版为 0.00394。对这批模型而言，较小权重的间接分支有互补信息，较大权重则给大量负标签分配了过高的概率。</p>
+<p>旧版评分头直接利用完整的共享表示，402 个辅助标签提供训练监督。显式版的间接路径依赖 402 个辅助预测概率及其线性映射，可能损失评分任务所需的信息。同时，融合损失与间接损失也改变了流向共享骨干和辅助头的梯度，三套划分的新直接分支本身均弱于旧版。这次比较同时改变了结构、训练损失和早停指标，且仅覆盖 MLP 的一个种子，尚无法单独估计关系层的影响。</p>
+<p>复现命令依次为 <code>python src/train_aux_sweep.py --seeds 42 --models mlp --fusion-alpha 0.8</code> 和 <code>python src/calibrate_aux_alpha.py</code>。</p>
+<p><a href="results/aux_fusion/seed42/oof_losses_21.csv">原始融合结果</a> · <a href="results/aux_fusion/seed42/alpha_calibration/summary.csv">校准汇总</a> · <a href="results/aux_fusion/seed42/alpha_calibration/">逐折指标与提交文件</a></p>
+</section>
+"""
+
+
 def main() -> int:
     main_tbl = pd.read_csv(RES / "tables" / "main_models_comparison.csv")
     abl_feat = pd.read_csv(RES / "tables" / "ablation_features.csv")
@@ -91,6 +141,16 @@ def main() -> int:
     aux_vs_single = pd.read_csv(RES / "aux_sweep" / "aux_vs_single_seed42.csv")
     hpo_summary = pd.read_csv(RES / "hpo" / "summary.csv")
     hpo_recommended = pd.read_csv(RES / "hpo" / "oof_losses_recommended_21.csv")
+    fold_summary = pd.read_csv(RES / "fold_weighting" / "summary.csv")
+    fold_weights = pd.read_csv(RES / "fold_weighting" / "weights.csv")
+    loss_mean = pd.read_csv(RES / "loss_experiments" / "summary_mean.csv")
+    loss_raw = pd.read_csv(RES / "loss_experiments" / "summary.csv")
+    loss_cal = pd.read_csv(RES / "loss_experiments" / "calibration.csv")
+    vt = pd.read_csv(RES / "valtest_sweep" / "valtest_vs_old_21.csv")
+    vt_dec = pd.read_csv(RES / "valtest_sweep" / "decomposition.csv")
+    muon = pd.read_csv(RES / "muon_sweep" / "combined_21.csv")
+    muon_sum = pd.read_csv(RES / "muon_sweep" / "summary_muon_vs_adam.csv")
+    muon_proto = pd.read_csv(RES / "muon_sweep" / "protocol_comparison.csv")
     nonscored = pd.read_csv(ROOT / "data" / "processed" / "trt_targets_nonscored.csv")
     ns_pos = nonscored.iloc[:, 1:].to_numpy().sum(axis=0)
     ns_stats = {
@@ -309,6 +369,9 @@ def main() -> int:
     img_abl = img_b64("ablation_features.png")
     img_abl_oof = img_b64("ablation_features_oof.png")
     img_abl_delta = img_b64("ablation_features_delta.png")
+    img_loss = img_b64("loss_experiments.png")
+    img_valtest = img_b64("valtest_protocol.png")
+    img_muon = img_b64("muon_comparison.png")
     img_al = img_b64("active_learning_curve.png")
     img_feat = img_b64("data_features_overview.png")
     img_cluster = img_b64_path(RES / "extra_models" / "clustered_branch_1dcnn" / "figures" / "cluster_corr_heatmap_round0.png")
@@ -1226,6 +1289,139 @@ color:#fff;font-size:.8rem;font-weight:700}
 </section>
 """
 
+    # Supplementary: fold weighting + loss functions.
+    fold_weight_rows = []
+    for split in ("drug_group", "Dplus", "E"):
+        sub = fold_weights[fold_weights["split"] == split]
+        n_fit = ", ".join(f"{int(v):,}" for v in sub["n_fit"])
+        n_outer = ", ".join(f"{int(v):,}" for v in sub["n_outer"])
+        wf = sub["w_fit"]
+        wo = sub["w_outer"]
+        split_txt = {"drug_group": "drug_group", "Dplus": "D+", "E": "E"}[split]
+        fold_weight_rows.append(
+            f"<tr><td>{split_txt}</td>"
+            f"<td class='n'>{n_fit}</td><td class='n'>{n_outer}</td>"
+            f"<td class='n'>{wf.min():.6f}–{wf.max():.6f}</td>"
+            f"<td class='n'>{wo.min():.6f}–{wo.max():.6f}</td></tr>"
+        )
+    fold_weight_table_html = "".join(fold_weight_rows)
+    fold_idx = fold_summary.set_index(["split", "model"])
+    fold_summary_rows = []
+    for split in ("drug_group", "Dplus", "E"):
+        for m in model_order:
+            r = fold_idx.loc[(split, m)]
+            fold_summary_rows.append(
+                f"<tr><td>{split}</td><td><b>{MODEL_CN[m]}</b><br><code>{m}</code></td>"
+                f"<td class='n'>{float(r['oof206']):.6f}</td>"
+                f"<td class='n'>{float(r['fold_mean']):.6f}</td>"
+                f"<td class='n'>{float(r['fold_weighted_outer']):.6f}</td>"
+                f"<td class='n'>{float(r['fit_weighted_max_abs_diff']):.2e}</td>"
+                f"<td class='n'>{float(r['fit_weighted_mean_abs_diff']):.2e}</td>"
+                f"<td class='n'>{float(r['fit_weighted_pct_gt_1e-6']):.2f}%</td></tr>"
+            )
+    fold_summary_table_html = "".join(fold_summary_rows)
+
+    loss_order = ["bce", "label_smoothing", "class_weight", "both"]
+    loss_labels = {
+        "bce": "普通 BCE",
+        "label_smoothing": "标签平滑 ε=0.1",
+        "class_weight": "类别加权（sqrt 逆频率）",
+        "both": "两者结合",
+    }
+    loss_idx = loss_mean.set_index(["split", "loss"])
+    loss_split_label = {"drug_group": "drug_group", "Dplus": "D+", "E": "E"}
+    loss206_rows = []
+    loss203_rows = []
+    for split in ("drug_group", "Dplus", "E"):
+        cells206 = []
+        cells203 = []
+        for loss in loss_order:
+            r = loss_idx.loc[(split, loss)]
+            cells206.append(
+                f"<td class='n'>{float(r['oof206_mean']):.6f} ± {float(r['oof206_std']):.6f}</td>"
+            )
+            cells203.append(
+                f"<td class='n'>{float(r['oof203_mean']):.6f} ± {float(r['oof203_std']):.6f}</td>"
+            )
+        loss206_rows.append(f"<tr><td>{loss_split_label[split]}</td>{''.join(cells206)}</tr>")
+        loss203_rows.append(f"<tr><td>{loss_split_label[split]}</td>{''.join(cells203)}</tr>")
+    loss206_table_html = "".join(loss206_rows)
+    loss203_table_html = "".join(loss203_rows)
+
+    loss_pivot = loss_raw.pivot_table(index=["split", "seed"], columns="loss", values="oof_logloss_206")
+    loss_better = {loss: int(((loss_pivot[loss] - loss_pivot["bce"]) < 0).sum()) for loss in loss_order[1:]}
+    loss_delta_mean = {loss: float((loss_pivot[loss] - loss_pivot["bce"]).mean()) for loss in loss_order[1:]}
+    cal_idx = loss_cal.set_index("loss")
+    cal_rows = []
+    for loss in loss_order:
+        r = cal_idx.loc[loss]
+        cal_rows.append(
+            f"<tr><td>{loss_labels[loss]}</td><td class='n'>{float(r['pos']):.3f}</td>"
+            f"<td class='n'>{float(r['neg']):.3f}</td></tr>"
+        )
+    loss_cal_table_html = "".join(cal_rows)
+
+    supp_html = f"""
+<!-- ============ 补充：五折加权与损失函数 ============ -->
+<section id="loss-exp">
+<div class="sec-kicker">Part II · Supplementary Experiments</div>
+<h2>补充实验：五折数据量加权与损失函数对照</h2>
+<p class="sec-sub">两项补充：① 五折最终预测从等权平均改成按数据量加权；② 在最优单模型 <code>proj_1dcnn</code> 上比较普通 BCE、标签平滑、类别加权和两者结合。</p>
+
+<h3>① 五折数据量加权：OOF 不变，测试预测加权</h3>
+<div class="callout"><p class="t">先区分 OOF 与测试集</p>
+<p><b>OOF 不能加权。</b>OOF 是每个样本只当一次 <code>outer_val</code> 的预测拼接，每条样本只有一个预测，不存在“五个模型平均”。<b>能加权的是最终测试集预测</b>：5 折模型各自预测测试集，再按每折训练样本数加权。三套划分都做了：<code>drug_group</code> 五折几乎等大；<code>E</code> 的折大小差异最大（<code>n_outer</code> 4,333–4,437），权重差异也最明显。</p></div>
+
+<table>
+<thead><tr><th>划分</th><th class="n">5 折 n_fit</th><th class="n">5 折 n_outer</th><th class="n">w_fit 范围</th><th class="n">w_outer 范围</th></tr></thead>
+<tbody>{fold_weight_table_html}</tbody></table>
+<p class="sec-sub">主口径用 <code>n_fit</code> 加权；<code>n_outer</code> 加权作为对照。完整逐折权重见 <code>results/fold_weighting/weights.csv</code>。</p>
+
+<table>
+<thead><tr><th>划分</th><th>模型</th><th class="n">OOF 206</th><th class="n">简单 fold 均值</th><th class="n">按 n_outer 加权 fold 均值</th><th class="n">n_fit 加权 vs 等权最大差</th><th class="n">平均差</th><th class="n">差值 &gt;1e-6 的占比</th></tr></thead>
+<tbody>{fold_summary_table_html}</tbody></table>
+
+<div class="callout warn"><p class="t">怎么读</p>
+<p><b>OOF 206 已经等于按 <code>n_outer</code> 加权的 fold 均值</b>（表中两列完全相同，21/21 个模型-划分组合）。简单 <code>fold_mean</code> 只是未加权诊断量：在 <code>drug_group</code> 和 D+ 上它和 OOF 只差约 <code>1e-7</code>，但在 E 上差约 <code>5e-6</code>（如 <code>lr</code> 0.023821 vs 0.023809），因为 E 的折大小不等。所以“五折最后按数据量加权”如果指 fold 均值，正确做法就是直接报告 OOF；如果指测试预测，则是下面的加权。</p>
+<p>以 <code>proj_1dcnn</code> 为例：<code>drug_group</code> 上 <code>n_fit</code> 加权 vs 等权测试预测最大差 <b>9.66e-6</b>、平均差 2.4e-8；D+ 上最大差 2.27e-5；E 上最大差 <b>7.48e-4</b>、平均差 1.5e-6、约 <b>32.3%</b> 的元素差超过 <code>1e-6</code>。E 的权重范围是 0.1995–0.2006（<code>n_fit</code>）和 0.1974–0.2022（<code>n_outer</code>），是三者中最大的；但测试集没有标签，<b>无法用 test loss 判断加权版更好</b>。若目标是提升 ensemble 表现，应该用 OOF 表现加权或交叉拟合权重，而不是数据量加权。</p>
+<p>加权版测试预测保存在 <code>results/fold_weighting/&lt;split&gt;/proj_1dcnn/submission_weighted_fit.csv</code>（<code>&lt;split&gt;</code> 为 <code>drug_group</code> / <code>Dplus</code> / <code>E</code>；另有 <code>submission_equal.csv</code>、<code>submission_weighted_outer.csv</code> 可对照）。</p></div>
+
+<h3>② 损失函数对照：普通 BCE vs 标签平滑 vs 类别加权 vs 两者结合</h3>
+<p>模型固定为当前最优的 <code>proj_1dcnn</code>，沿用原锁定配置；4 种损失 × 3 划分（<code>drug_group</code> / D+ / E）× 3 种子（42/43/44）= <b>36 个 run</b>（180 次训练，约 20.8 分钟）。<b>早停、最佳 epoch、OOF 仍使用未加权的 206 列 Log Loss</b>，只改变训练损失。</p>
+<ul>
+<li><b>普通 BCE</b>：标准 <code>BCEWithLogitsLoss</code>，硬目标 0/1。</li>
+<li><b>标签平滑 ε=0.1</b>：目标变成 <code>y' = y(1 − ε) + ε/2</code>，即正例 0.95、负例 0.05；评估仍用硬标签。</li>
+<li><b>类别加权</b>：每折只在 <code>fit</code> 上统计阳性数，<code>w_j = clip((n_neg / n_pos)^0.5, 1, 150)</code>；<code>pos=0</code> 的标签权重为 1。用 sqrt 逆频率而不是完整逆频率，避免 1 个阳性对应 21,947 的极端权重。</li>
+<li><b>两者结合</b>：软目标 + 正类权重；权重按原始硬标签判断正类。</li>
+</ul>
+
+<table>
+<thead><tr><th>划分</th><th class="n">普通 BCE</th><th class="n">标签平滑 ε=0.1</th><th class="n">类别加权</th><th class="n">两者结合</th></tr></thead>
+<tbody>{loss206_table_html}</tbody></table>
+<p class="sec-sub">206 列 OOF，3 个种子的均值 ± 标准差；越低越好。</p>
+
+<table>
+<thead><tr><th>划分</th><th class="n">普通 BCE</th><th class="n">标签平滑 ε=0.1</th><th class="n">类别加权</th><th class="n">两者结合</th></tr></thead>
+<tbody>{loss203_table_html}</tbody></table>
+<p class="sec-sub">203 列诊断口径，结论相同。</p>
+
+<figure><img src="data:image/png;base64,{img_loss}" alt="损失函数对照与校准">
+<figcaption>左：4 种损失的 OOF Log Loss（3 seeds 均值 ± 标准差）；右：<code>drug_group</code> seed 42 的校准诊断——阳性/阴性样本平均预测概率。</figcaption></figure>
+
+<table>
+<thead><tr><th>损失</th><th class="n">阳性样本平均预测概率</th><th class="n">阴性样本平均预测概率</th></tr></thead>
+<tbody>{loss_cal_table_html}</tbody></table>
+<p class="sec-sub">校准诊断（<code>drug_group</code> seed 42）。普通 BCE 的阴性样本平均概率只有 0.004；标签平滑把它推到 0.050，这正是硬标签 Log Loss 变差的原因。</p>
+
+<div class="callout warn"><p class="t">结论：普通 BCE 仍然最好</p>
+<p><b>三个变体在全部 9 个比较（3 划分 × 3 种子）里都比普通 BCE 差</b>：标签平滑 0/9、类别加权 0/9、两者结合 0/9；相对 BCE 的平均 Δ 分别为 <b>+0.040349</b>、<b>+0.003877</b>、<b>+0.046636</b>。</p>
+<p><b>标签平滑</b>把负例目标设为 0.05，模型把大量阴性样本概率推到 0.05 附近；对硬标签评估，负例 BCE 从约 0.004 变成约 0.051，所以 OOF 从 0.021 恶化到 0.061 量级。它不是“正则化救模型”，而是<b>训练目标与评估分布不一致</b>。</p>
+<p><b>类别加权</b>确实改善了极稀有标签（阳性数 ≤5 的 2 个标签 2/2 改善），但 206 个标签中只有 38 个改善、168 个变差；阳性样本平均预测概率从 0.062 抬到 0.090，整体校准变差，OOF 恶化约 0.0039。它适合“少数类召回/代价敏感”目标，不适合官方列平均 BCE。</p>
+<p><b>两者结合最差</b>：标签平滑的校准偏移 + 类别加权的正类抬升叠加，OOF 约 0.066–0.069。</p>
+<p class="sec-sub">这是 <code>proj_1dcnn</code> 单模型、3 seeds、3 划分的对照；方向非常一致，足以支持“保持普通 BCE”的结论。完整记录见 <code>LOSS_AND_WEIGHTING.md</code>。</p></div>
+</section>
+"""
+
     auxsweep_html = f"""
 <!-- ============ 63 OOF ============ -->
 <section id="auxsweep">
@@ -1282,6 +1478,200 @@ color:#fff;font-size:.8rem;font-weight:700}
 </table>
 """
 
+    aux_fusion_html = build_aux_fusion_section()
+    aux_fusion_link = ' · <a href="#aux-fusion">显式标签关系融合</a>' if aux_fusion_html else ""
+
+    # ---- 4-train / 1-val+test protocol ----
+    vt_idx = vt.set_index(["split", "model"])
+    vt_rows = []
+    for split in ("drug_group", "Dplus", "E"):
+        for m in model_order:
+            r = vt_idx.loc[(split, m)]
+            vt_rows.append(
+                f"<tr><td>{ {'drug_group': 'drug_group', 'Dplus': 'D+', 'E': 'E'}[split] }</td>"
+                f"<td><b>{MODEL_CN[m]}</b><br><code>{m}</code></td>"
+                f"<td class='n'>{float(r['old_oof206']):.6f}</td>"
+                f"<td class='n'>{float(r['oof_logloss_206']):.6f}</td>"
+                f"<td class='n'>{float(r['delta_206_valtest_minus_old']):+.6f}</td>"
+                f"<td class='n'>{float(r['old_oof203']):.6f}</td>"
+                f"<td class='n'>{float(r['oof_logloss_203_excl_dominant']):.6f}</td>"
+                f"<td class='n'>{float(r['delta_203_valtest_minus_old']):+.6f}</td></tr>"
+            )
+    vt_table_html = "".join(vt_rows)
+
+    dec_idx = vt_dec.set_index(["split", "model"])
+    dec_rows = []
+    for split in ("drug_group", "Dplus", "E"):
+        for m in model_order:
+            r = dec_idx.loc[(split, m)]
+            dec_rows.append(
+                f"<tr><td>{ {'drug_group': 'drug_group', 'Dplus': 'D+', 'E': 'E'}[split] }</td>"
+                f"<td><code>{m}</code></td>"
+                f"<td class='n'>{float(r['delta_206']):+.6f}</td>"
+                f"<td class='n'>{float(r['dom3_contrib_to_206_delta']):+.6f}</td>"
+                f"<td class='n'>{float(r['other203_contrib_to_206_delta']):+.6f}</td>"
+                f"<td class='n'>{float(r['delta_203']):+.6f}</td></tr>"
+            )
+    dec_table_html = "".join(dec_rows)
+
+    vt_old206 = float(vt["old_oof206"].mean())
+    vt_new206 = float(vt["oof_logloss_206"].mean())
+    vt_old203 = float(vt["old_oof203"].mean())
+    vt_new203 = float(vt["oof_logloss_203_excl_dominant"].mean())
+    vt_better206 = int((vt["delta_206_valtest_minus_old"] < 0).sum())
+    vt_better203 = int((vt["delta_203_valtest_minus_old"] < 0).sum())
+    vt_dom = float(vt_dec["dom3_contrib_to_206_delta"].mean())
+    vt_other = float(vt_dec["other203_contrib_to_206_delta"].mean())
+
+    valtest_html = f"""
+<!-- ============ 4 训练 / 1 验证+测试 ============ -->
+<section id="valtest">
+<div class="sec-kicker">Part I · Alternative Protocol</div>
+<h2>替代协议对照：4 折训练 / 1 折验证+测试</h2>
+<p class="sec-sub">把原协议的“3 折训练 / 1 折验证 / 1 折测试”改成“4 折训练 / 1 折同时做验证与测试”，7 个模型 × 3 套划分各训一版（21 run × 5 折 = 105 次训练，约 36.0 分钟）。同一折既早停又打分，因此这是<b>乐观口径</b>；它用来回答“如果多给 20% 训练数据、并允许用验证折早停，OOF 会变成什么样”。</p>
+
+<div class="grid2">
+  <div class="card"><h4>原协议（三角色）</h4>
+    <p>每轮：<code>fit</code> = 3 折（60%），<code>internal_val</code> = 1 折（早停），<code>outer_val</code> = 1 折（只打分）。</p>
+    <p>评分折从不参与早停，OOF 无偏；这是主结果 21 个 OOF 的口径。</p>
+  </div>
+  <div class="card"><h4>新协议（4 训练 / 1 验证+测试）</h4>
+    <p>每折：<code>fit</code> = 其余 4 折（80%），<code>val+test</code> = 当前 1 折；早停、选最佳 epoch、最终打分都用这一折。</p>
+    <p>测试集预测仍为 5 折平均；358 条 <code>ctl_vehicle</code> 置 0；折内标准化/聚类/DeepInsight 映射只在 4 折 fit 上拟合。</p>
+  </div>
+</div>
+
+<h3>21 个 OOF 对比（206 列与 203 列）</h3>
+<table>
+<thead><tr><th>划分</th><th>模型</th><th class="n">旧 206</th><th class="n">新 206</th><th class="n">Δ 206</th><th class="n">旧 203</th><th class="n">新 203</th><th class="n">Δ 203</th></tr></thead>
+<tbody>{vt_table_html}</tbody></table>
+
+<div class="callout warn"><p class="t">汇总：21/21 更低，但这是乐观口径</p>
+<p>新协议平均 206 = <b>{vt_new206:.6f}</b>（旧 {vt_old206:.6f}，Δ {vt_new206 - vt_old206:+.6f}）；平均 203 = <b>{vt_new203:.6f}</b>（旧 {vt_old203:.6f}，Δ {vt_new203 - vt_old203:+.6f}）。<b>{vt_better206}/21</b> 个组合在 206 列更低，<b>{vt_better203}/21</b> 个在 203 列更低。</p>
+<p><b>为什么不能当主结果：</b>早停直接用评分折，等价于“用考卷选模型”；而且训练数据从 60% 增加到 80%。两个效应混在一起，不能把 −0.00116 全部解释为“模型变强”。</p></div>
+
+<h3>把 206 的改善拆开：3 个主导标签 vs 其余 203 个</h3>
+<table>
+<thead><tr><th>划分</th><th>模型</th><th class="n">Δ 206</th><th class="n">主导 3 标签贡献</th><th class="n">其余 203 标签贡献</th><th class="n">Δ 203</th></tr></thead>
+<tbody>{dec_table_html}</tbody></table>
+<p class="sec-sub">贡献 = 该组标签 Δ 之和 / 206；两项相加等于 Δ 206。21 个组合平均：主导 3 标签贡献 <b>{vt_dom:+.6f}</b>（约 45%），其余 203 标签贡献 <b>{vt_other:+.6f}</b>（约 55%）。</p>
+
+<figure><img src="data:image/png;base64,{img_valtest}" alt="两种五折协议 OOF 对比">
+<figcaption>三套划分下 7 个模型的旧协议 vs 新协议 OOF（206 列）。新协议在 21/21 个组合上更低，但早停使用了评分折。</figcaption></figure>
+
+<div class="callout"><p class="t">怎么读分解</p>
+<p><b>主导标签（proteasome / nfkb / hmgcr）</b>：<code>res_mlp</code> 在 drug_group 上从 0.2460 / 0.1829 / 0.0885 降到 0.0684 / 0.0738 / 0.0745，几乎贡献了全部 206 改善；<code>direct_1dcnn</code>、<code>clustered_branch_1dcnn</code> 的 drug_group 结果也类似。这些标签的阳性几乎都在同一个大药物组里；当该药物所在折当验证折时，<code>fit</code> 里只有极少数阳性，早停直接在评分折上看到大量阳性，会把概率推向正类，从而大幅压低这几列的 loss。这是典型的“用评分折早停”的乐观偏差。</p>
+<p><b>其余 203 标签</b>：<code>lr</code> 在 drug_group 上贡献 −0.001588（比主导标签还大），D+/E 上多数模型也有 0.0003–0.0013 的改善；这部分是“更多训练数据 + 早停乐观”的混合，不能全部归因于数据量。<code>proj_1dcnn</code> 在 drug_group 上主导 −0.000221、其余 203 −0.000257，比较均衡。</p>
+<p><b>结论</b>：主结果仍用原三角色协议（<code>proj_1dcnn</code> drug_group 0.021268）；新协议的 0.020952 只能作为“4 折训练 + 同折早停”的乐观上界。若要公平利用 80% 训练数据，应做嵌套 CV（从 4 折里再切独立早停折），而不是把验证折同时当考卷。完整记录见 <code>VALTEST_PROTOCOL.md</code>。</p></div>
+</section>
+"""
+
+    # ---- Muon optimizer ----
+    muon_idx = muon.set_index(["split", "model"])
+    muon_rows = []
+    for split in ("drug_group", "Dplus", "E"):
+        for m in model_order:
+            r = muon_idx.loc[(split, m)]
+            muon_rows.append(
+                f"<tr><td>{ {'drug_group': 'drug_group', 'Dplus': 'D+', 'E': 'E'}[split] }</td>"
+                f"<td><b>{MODEL_CN[m]}</b><br><code>{m}</code></td>"
+                f"<td class='n'>{float(r['adam_three_206']):.6f}</td>"
+                f"<td class='n'>{float(r['muon_three_206']):.6f}</td>"
+                f"<td class='n'>{float(r['muon_three_vs_adam_206']):+.6f}</td>"
+                f"<td class='n'>{float(r['adam_valtest_206']):.6f}</td>"
+                f"<td class='n'>{float(r['muon_valtest_206']):.6f}</td>"
+                f"<td class='n'>{float(r['muon_valtest_vs_adam_206']):+.6f}</td></tr>"
+            )
+    muon_table_html = "".join(muon_rows)
+
+    ms_idx = muon_sum.set_index("protocol")
+    ms_rows = []
+    for proto, label in (("three", "3 训练 / 1 验证 / 1 测试"), ("valtest", "4 训练 / 1 验证+测试")):
+        r = ms_idx.loc[proto]
+        ms_rows.append(
+            f"<tr><td>{label}</td>"
+            f"<td class='n'>{float(r['adam_mean_206']):.6f}</td>"
+            f"<td class='n'>{float(r['muon_mean_206']):.6f}</td>"
+            f"<td class='n'>{float(r['delta_206']):+.6f}</td>"
+            f"<td class='n'>{int(r['muon_better_206'])}/21</td>"
+            f"<td class='n'>{float(r['adam_mean_203']):.6f}</td>"
+            f"<td class='n'>{float(r['muon_mean_203']):.6f}</td>"
+            f"<td class='n'>{float(r['delta_203']):+.6f}</td>"
+            f"<td class='n'>{int(r['muon_better_203'])}/21</td></tr>"
+        )
+    muon_sum_table_html = "".join(ms_rows)
+
+    mp_idx = muon_proto.set_index("optimizer")
+    mp_rows = []
+    for opt in ("AdamW", "Muon"):
+        r = mp_idx.loc[opt]
+        mp_rows.append(
+            f"<tr><td>{opt}</td>"
+            f"<td class='n'>{float(r['three_mean_206']):.6f}</td>"
+            f"<td class='n'>{float(r['valtest_mean_206']):.6f}</td>"
+            f"<td class='n'>{float(r['delta_valtest_minus_three']):+.6f}</td>"
+            f"<td class='n'>{float(r['three_mean_203']):.6f}</td>"
+            f"<td class='n'>{float(r['valtest_mean_203']):.6f}</td></tr>"
+        )
+    muon_proto_table_html = "".join(mp_rows)
+
+    # Per-model Muon-vs-AdamW wins on 206 and 203.
+    muon_wins = {}
+    for m in model_order:
+        sub = muon[muon["model"] == m]
+        muon_wins[m] = (
+            int((sub["muon_three_vs_adam_206"] < 0).sum()),
+            int((sub["muon_valtest_vs_adam_206"] < 0).sum()),
+        )
+    muon_three_wins = [m for m in model_order if muon_wins[m][0] == 3]
+    muon_valtest_wins = [m for m in model_order if muon_wins[m][1] == 3]
+    muon_three_wins_txt = "、".join(f"<code>{m}</code>" for m in muon_three_wins) or "无"
+    muon_valtest_wins_txt = "、".join(f"<code>{m}</code>" for m in muon_valtest_wins) or "无"
+
+    muon_html = f"""
+<!-- ============ Muon ============ -->
+<section id="muon">
+<div class="sec-kicker">Part II · Optimizer</div>
+<h2>Muon 优化器对照：与 AdamW 在两种协议下各训一版</h2>
+<p class="sec-sub">把 7 个模型的优化器从 AdamW 换成 Muon（Momentum + Newton-Schulz 正交化），在 3 折协议与 4+1 协议下各完整训练 7 模型 × 3 划分 × 5 折（每协议 105 次训练，两个协议共 210 次）。其余超参、折内预处理、早停和指标与对应的 AdamW 实验完全一致。</p>
+
+<div class="grid2">
+  <div class="card"><h4>Muon 做了什么</h4>
+    <p>对 2D 权重（Linear / 卷积核展平）的 Nesterov 动量梯度做 5 步 Newton-Schulz 正交化，再按 <code>max(1, rows/cols)</code> 缩放更新；bias 与 BatchNorm 参数仍用 AdamW。学习率按模型在 <code>drug_group</code> 3 折协议上试点选择（0.001–0.05）；weight decay 统一为 0。</p>
+    <p>代码：<code>src/muon.py</code>；训练驱动：<code>src/train_muon_sweep.py</code>；完整记录：<code>MUON.md</code>。</p>
+  </div>
+  <div class="card"><h4>两种协议</h4>
+    <p><b>3 折协议</b>：fit 3 折 / internal_val 1 折早停 / outer_val 1 折打分（主协议）。</p>
+    <p><b>4+1 协议</b>：fit 4 折 / 同一折早停并打分（乐观口径）。按“哪种协议效果好就训哪种”的规则，4+1 在两套优化器下都更低，因此 Muon 版选择 4+1；但主结果仍用 AdamW + 3 折协议。</p>
+  </div>
+</div>
+
+<h3>21 个 OOF 对比：AdamW vs Muon × 两种协议（206 列）</h3>
+<table>
+<thead><tr><th>划分</th><th>模型</th><th class="n">AdamW·3 折</th><th class="n">Muon·3 折</th><th class="n">Δ 3 折</th><th class="n">AdamW·4+1</th><th class="n">Muon·4+1</th><th class="n">Δ 4+1</th></tr></thead>
+<tbody>{muon_table_html}</tbody></table>
+
+<h3>汇总：Muon vs AdamW</h3>
+<table>
+<thead><tr><th>协议</th><th class="n">AdamW 206 均值</th><th class="n">Muon 206 均值</th><th class="n">Δ 206</th><th class="n">Muon 更好</th><th class="n">AdamW 203 均值</th><th class="n">Muon 203 均值</th><th class="n">Δ 203</th><th class="n">Muon 更好</th></tr></thead>
+<tbody>{muon_sum_table_html}</tbody></table>
+<p class="sec-sub">Δ = Muon − AdamW；负值 = Muon 更好。“Muon 更好”是 21 个 <code>(模型, 划分)</code> 中 Muon 更低的个数。</p>
+
+<h3>协议对比：4+1 比 3 折低多少</h3>
+<table>
+<thead><tr><th>优化器</th><th class="n">3 折 206 均值</th><th class="n">4+1 206 均值</th><th class="n">Δ（4+1 − 3 折）</th><th class="n">3 折 203 均值</th><th class="n">4+1 203 均值</th></tr></thead>
+<tbody>{muon_proto_table_html}</tbody></table>
+
+<figure><img src="data:image/png;base64,{img_muon}" alt="Muon vs AdamW 与两种协议">
+<figcaption>三套划分下 AdamW/Muon × 3 折/4+1 协议的 OOF（206 列）。4+1 柱整体低于 3 折柱，但早停使用评分折。</figcaption></figure>
+
+<div class="callout"><p class="t">结论</p>
+<p><b>Muon 不是全面更好，但卷积模型受益。</b>在 3 折协议下，Muon 在 {muon_three_wins_txt} 上三个划分都优于 AdamW；在 4+1 协议下，{muon_valtest_wins_txt} 也是三个划分都更好。反过来，<code>lr</code>、<code>mlp</code>、<code>res_mlp</code> 在两种协议下都明显变差（<code>lr</code> +0.002 到 +0.003，<code>res_mlp</code> +0.0016 到 +0.0023）。Muon 在 MLP/ResMLP 上收敛过快、容易过拟合，在 LR 这种单层模型上没有优势。</p>
+<p><b>4+1 协议在两套优化器下都更低</b>，但这是同折早停的乐观偏差；按“四折好就训四折”的规则，Muon 版选择 4+1。主结果仍是 AdamW + 3 折协议（<code>proj_1dcnn</code> 0.021268）。</p>
+<p>完整设置、试点与结果见 <code>MUON.md</code>；输出在 <code>results/muon_sweep/</code>。</p></div>
+</section>
+"""
+
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1291,7 +1681,7 @@ color:#fff;font-size:.8rem;font-weight:700}
 <nav><div class="wrap">
 <span class="brand">MoA 实验报告</span>
 <a href="#story">一分钟看懂</a><a href="#storyline">研究路线</a>
-<a href="#part1">一 数据与验证</a><a href="#part2">二 模型与 OOF</a><a href="#part3">三 辅助标签与消融</a><a href="#part4">四 交付与主动学习</a><a href="#part5">五 复现与结论</a>
+<a href="#part1">一 数据与验证</a><a href="#valtest">4+1 协议</a><a href="#part2">二 模型与 OOF</a><a href="#muon">Muon</a><a href="#part3">三 辅助标签与消融</a><a href="#part4">四 交付与主动学习</a><a href="#part5">五 复现与结论</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -1335,11 +1725,11 @@ color:#fff;font-size:.8rem;font-weight:700}
 <table>
 <thead><tr><th>部分</th><th>要回答的问题</th><th>包含的工作</th><th>关键结论</th></tr></thead>
 <tbody>
-<tr><td><b>一、数据与验证</b></td><td>分数可信吗？</td><td><a href="#data">数据</a>、<a href="#datafeat">数据特征</a>、<a href="#dataproc">数据处理</a>、<a href="#split">药物分组五折</a>、<a href="#schemes">B/D/D+/E</a>、E 泄露审计、<a href="#bench">Benchmark 参照系</a>。</td><td>随机划分同药重叠虚高 20.6%；D+ 严格、E 混合。</td></tr>
-<tr><td><b>二、模型与单任务结果</b></td><td>哪个模型好？还能调多少？</td><td><a href="#feat">特征处理路线</a>、<a href="#models">7 个模型</a>、<a href="#newmodels">新模型细节</a>、<a href="#result">主结果</a>、<a href="#splitsweep">21 个 OOF</a>、<a href="#hpo">超参搜索</a>。</td><td><code>proj_1dcnn</code> 0.021268 最优；调参仅小幅改善。</td></tr>
-<tr><td><b>三、辅助标签与消融</b></td><td>402 个辅助标签有用吗？各因素贡献多大？</td><td><a href="#auxsweep">63 个多任务 OOF</a>；<a href="#ablation">特征/分折/多任务消融</a>。</td><td>辅助标签整体无稳定增益；特征工程边际收益小。</td></tr>
+<tr><td><b>一、数据与验证</b></td><td>分数可信吗？</td><td><a href="#data">数据</a>、<a href="#datafeat">数据特征</a>、<a href="#dataproc">数据处理</a>、<a href="#split">药物分组五折</a>、<a href="#schemes">B/D/D+/E</a>、E 泄露审计、<a href="#bench">Benchmark 参照系</a>、<a href="#valtest">4+1 协议对照</a>。</td><td>随机划分同药重叠虚高 20.6%；D+ 严格、E 混合；4+1 协议更乐观（同折早停）。</td></tr>
+<tr><td><b>二、模型与单任务结果</b></td><td>哪个模型好？还能调多少？</td><td><a href="#feat">特征处理路线</a>、<a href="#models">7 个模型</a>、<a href="#newmodels">新模型细节</a>、<a href="#result">主结果</a>、<a href="#splitsweep">21 个 OOF</a>、<a href="#hpo">超参搜索</a>、<a href="#loss-exp">五折加权与损失对照</a>、<a href="#muon">Muon 优化器对照</a>。</td><td><code>proj_1dcnn</code> 0.021268 最优；调参仅小幅改善；Muon 在卷积模型上更好、MLP/LR 上更差。</td></tr>
+<tr><td><b>三、辅助标签与消融</b></td><td>402 个辅助标签有用吗？各因素贡献多大？</td><td><a href="#auxsweep">63 个多任务 OOF</a>{aux_fusion_link}；<a href="#ablation">特征/分折/多任务消融</a>。</td><td>辅助标签整体无稳定增益；特征工程边际收益小。</td></tr>
 <tr><td><b>四、交付与主动学习</b></td><td>怎么交给队友？下一批标什么？</td><td><a href="#handoff">LightGBM 交付包与契约</a>、跨族集成、<a href="#al">主动学习</a>。</td><td>LightGBM 集成 0.020839；多样性选样省标注不省总 GPU。</td></tr>
-<tr><td><b>五、复现与结论</b></td><td>能否复现？最后怎么收口？</td><td><a href="#repro">审计与实验规模</a>、运行命令、<a href="#finalsummary">结论与下一步</a>。</td><td>1060 次训练；可信、可复现、可交接。</td></tr>
+<tr><td><b>五、复现与结论</b></td><td>能否复现？最后怎么收口？</td><td><a href="#repro">审计与实验规模</a>、运行命令、<a href="#finalsummary">结论与下一步</a>。</td><td>1426 次训练；可信、可复现、可交接。</td></tr>
 </tbody></table>
 <div class="callout"><p class="t">这条路线的主线</p>
 <p>不是“又训了几个模型”，而是把<b>数据 → 验证 → 模型 → OOF → 交付 → 下一轮标注</b>串成一个可复用的闭环：先保证分数是真的，再谈模型好坏；先把可交接的东西做干净，再谈主动学习选样。文末“<a href="#finalsummary">结论与下一步</a>”收口。</p></div>
@@ -1452,6 +1842,8 @@ color:#fff;font-size:.8rem;font-weight:700}
 <p class="sec-sub">新增的 E 口径 OOF 更低（例如 res_mlp 0.018799），但 E 含同药重叠（记录级 7.6% / 训练池 9.7%，阳性级 13.1% / 17.9%），不能与这里的严格药物分组直接比较；详见 <a href="#splitsweep">21 OOF</a> 与 <a href="#auxsweep">63 OOF</a> 节。</p>
 </section>
 
+{valtest_html}
+
 <div class="part-banner" id="part2">
 <div class="p-k">Part II · Models & Single-Task Results</div>
 <h2>二、模型与单任务结果：哪个模型好，还能调多少</h2>
@@ -1556,6 +1948,10 @@ color:#fff;font-size:.8rem;font-weight:700}
 
 {hposweep_html}
 
+{supp_html}
+
+{muon_html}
+
 <div class="part-banner" id="part3">
 <div class="p-k">Part III · Auxiliary Labels & Ablations</div>
 <h2>三、辅助标签与消融：402 个额外标签值不值得用</h2>
@@ -1563,6 +1959,8 @@ color:#fff;font-size:.8rem;font-weight:700}
 </div>
 
 {auxsweep_html}
+
+{aux_fusion_html}
 
 <!-- ============ 消融 ============ -->
 <section id="ablation">
@@ -1742,12 +2140,21 @@ color:#fff;font-size:.8rem;font-weight:700}
 <p>· <b>21 个单任务 OOF</b>：D+/E 全部通过同样的形状、有限性、行序、ctl 置 0 和逐折复算校验；63 个多任务 run 的 <code>metrics.json</code> 均记录 <code>task=multitask</code> / <code>n_outputs=608</code> / <code>aux_labels=402</code>。</p>
 <p>· 所有折内标准化、聚类顺序、PCA、t-SNE、像素映射只在当折 <code>fit</code> 上拟合；<code>internal_val</code> 只早停，<code>outer_val</code> 只打分。</p>
 <p>· 超参搜索：68 个配置 × 5 折；baseline 复现（除 DeepInsight 映射随机性）；best 在 D+/E 验证；推荐配置 21 OOF 已保存。</p>
+<p>· 补充：五折数据量加权分析（3 划分 × 7 模型）与损失函数对照（<code>proj_1dcnn</code>，4 损失 × 3 划分 × 3 种子）完成；<code>drug_group</code>/D+ 上加权与等权 test 预测最大差 &lt;3e-5，E 上最大差 7.5e-4；三个损失变体在 9/9 个比较里都差于普通 BCE。</p>
+<p>· 显式标签关系融合（MLP，seed 42，3 划分）与 α 校准完成：15/15 个外层折改善，校准后融合在三套划分上仍略弱于旧版 608 列联合 BCE。</p>
+<p>· 替代协议（4 训练 / 1 验证+测试，7 模型 × 3 划分，105 次训练）完成：21/21 个 OOF 更低（平均 206 −0.001161、203 −0.000644），但早停用评分折、OOF 乐观；主导 3 标签贡献约 45%。</p>
+<p>· Muon 优化器对照（7 模型 × 3 划分 × 2 协议，210 次训练）完成：3 折协议下 Muon 平均 206 比 AdamW 高 +0.000362（11/21 更低），4+1 下高 +0.000389（11/21 更低）；卷积模型（clustered/direct/deep）受益，LR/MLP/ResMLP 变差。</p>
 <p>· 主动学习 117 次策略训练 + 3 次全量参考已按 <code>internal_val</code> 早停重跑，<code>outer_val</code> 只在最后打分；结果含每模型训练时间与全量参考；旧版泄漏曲线备份在 <code>results/active_learning_legacy/</code>。</p></div>
 <div class="card"><h4>新增产物与运行命令</h4>
 <p>· 新模型：<code>python src/train_extra_conv.py --models both --out-dir results/extra_models</code></p>
 <p>· 21 OOF：<code>python src/train_split_sweep.py --splits Dplus,E --models all --out-dir results/split_sweep</code></p>
 <p>· 63 OOF：<code>python src/train_aux_sweep.py --seeds 42,43,44 --splits drug_group,Dplus,E --models all --out-dir results/aux_sweep</code></p>
-<p>· 报告：<code>python tools/build_report_html.py</code>；文档：<code>EXTRA_MODELS.md</code>、<code>SPLIT_SWEEP.md</code>、<code>AUX_SWEEP.md</code>、<code>PREPROCESSING.md</code>。</p></div>
+<p>· 五折加权：<code>python tools/fold_weighting.py</code></p>
+<p>· 损失对照：<code>python src/train_loss_experiments.py --model proj_1dcnn --out-dir results/loss_experiments</code>；<code>python tools/plot_loss_experiments.py</code></p>
+<p>· 标签关系融合：<code>python src/train_aux_sweep.py --seeds 42 --models mlp --fusion-alpha 0.8</code>；<code>python src/calibrate_aux_alpha.py</code></p>
+<p>· 4+1 协议：<code>python src/train_valtest_sweep.py --splits drug_group,Dplus,E --models all --out-dir results/valtest_sweep</code>；<code>python tools/analyze_valtest.py</code></p>
+<p>· Muon：<code>python src/train_muon_sweep.py --protocol three|valtest --splits drug_group,Dplus,E --models all --muon-lr-map "..." --adam-lr 0.001 --weight-decay 0 --out-dir results/muon_sweep</code>；<code>python tools/analyze_muon.py</code></p>
+<p>· 报告：<code>python tools/build_report_html.py</code>；文档：<code>EXTRA_MODELS.md</code>、<code>SPLIT_SWEEP.md</code>、<code>AUX_SWEEP.md</code>、<code>HPO.md</code>、<code>LOSS_AND_WEIGHTING.md</code>、<code>VALTEST_PROTOCOL.md</code>、<code>MUON.md</code>、<code>PREPROCESSING.md</code>。</p></div>
 </div>
 
 <h3>实验规模</h3>
@@ -1765,12 +2172,16 @@ color:#fff;font-size:.8rem;font-weight:700}
 <tr><td>7 模型 × 3 划分 × 3 种子辅助标签</td><td class="n">315</td><td>7 × 3 × 3 × 5 折；约 279.7 分钟 GPU 计算</td></tr>
 <tr><td>超参搜索（drug_group）</td><td class="n">340</td><td>7 模型 × 6–12 配置 × 5 折；约 107.0 分钟</td></tr>
 <tr><td>调参 best 的 D+/E 验证</td><td class="n">70</td><td>7 模型 × 2 划分 × 5 折；约 36.7 分钟</td></tr>
-<tr><td><b>合计</b></td><td class="n hl">1060</td><td>原有 252 + 新增 808；GPU 计算约 480 分钟（含主动学习重跑约 6.8 分钟；并行时墙钟更短）</td></tr>
+<tr><td>损失函数对照（<code>proj_1dcnn</code>）</td><td class="n">36</td><td>4 损失 × 3 划分 × 3 种子 × 5 折；约 20.8 分钟</td></tr>
+<tr><td>显式标签关系融合（MLP，seed 42）</td><td class="n">15</td><td>3 划分 × 5 折；约 3.3 分钟；α 校准复用检查点</td></tr>
+<tr><td>4 训练 / 1 验证+测试协议（7 模型 × 3 划分）</td><td class="n">105</td><td>7 模型 × 3 划分 × 5 折；约 36.0 分钟；同折早停，OOF 乐观</td></tr>
+<tr><td>Muon 优化器对照（7 模型 × 3 划分 × 2 协议）</td><td class="n">210</td><td>每协议 105 次；按 run 累计约 160 分钟，两协议并行墙钟约 84 分钟</td></tr>
+<tr><td><b>合计</b></td><td class="n hl">1426</td><td>原有 252 + 新增 1174；按 run 累计约 700 分钟（含主动学习重跑约 6.8 分钟；并行时墙钟更短）</td></tr>
 </tbody></table>
 
 <h3>运行方式</h3>
 <p>原有：<code>python src/make_folds.py</code> → <code>python run_overnight.py</code>。总控脚本按 5 个阶段顺序调度子进程，单阶段失败会打印完整 traceback 并继续后续阶段。</p>
-<p>新增：<code>python src/train_extra_conv.py --models both --out-dir results/extra_models</code>；<code>python src/train_split_sweep.py --splits Dplus,E --models all --out-dir results/split_sweep</code>；<code>python src/train_aux_sweep.py --seeds 42,43,44 --splits drug_group,Dplus,E --models all --out-dir results/aux_sweep</code>；<code>python src/tune_models.py --models all --out-dir results/hpo</code>；<code>python src/verify_tuned.py --splits Dplus,E --models all --hpo-dir results/hpo</code>；最后 <code>python tools/build_report_html.py</code>。</p>
+<p>新增：<code>python src/train_extra_conv.py --models both --out-dir results/extra_models</code>；<code>python src/train_split_sweep.py --splits Dplus,E --models all --out-dir results/split_sweep</code>；<code>python src/train_aux_sweep.py --seeds 42,43,44 --splits drug_group,Dplus,E --models all --out-dir results/aux_sweep</code>；<code>python src/train_aux_sweep.py --seeds 42 --models mlp --fusion-alpha 0.8</code> 与 <code>python src/calibrate_aux_alpha.py</code>；<code>python src/tune_models.py --models all --out-dir results/hpo</code>；<code>python src/verify_tuned.py --splits Dplus,E --models all --hpo-dir results/hpo</code>；<code>python tools/fold_weighting.py</code>；<code>python src/train_loss_experiments.py --model proj_1dcnn --out-dir results/loss_experiments</code>；<code>python tools/plot_loss_experiments.py</code>；<code>python src/train_valtest_sweep.py --splits drug_group,Dplus,E --models all --out-dir results/valtest_sweep</code>；<code>python tools/analyze_valtest.py</code>；<code>python src/train_muon_sweep.py --protocol three|valtest --splits drug_group,Dplus,E --models all --muon-lr-map "..." --adam-lr 0.001 --weight-decay 0 --out-dir results/muon_sweep</code>；<code>python tools/analyze_muon.py</code>；最后 <code>python tools/build_report_html.py</code>。</p>
 </section>
 
 <!-- ============ 结论与下一步 ============ -->
@@ -1785,10 +2196,14 @@ color:#fff;font-size:.8rem;font-weight:700}
     <p>调参后单模型最优仍是 <code>proj_1dcnn</code> <b>0.021268</b>；<code>mlp</code> 降到 0.021651，<code>res_mlp</code> 保留 baseline 0.021697，<code>deepinsight_2dcnn</code> 0.022402，<code>clustered_branch_1dcnn</code> 0.023098。</p>
     <p>两个新模型都没有超过 <code>proj_1dcnn</code>；它们的主要价值是聚类顺序、相关热力图、DeepInsight 特征分布/样本成像这些可解释性产物。</p>
     <p><b>推荐采用</b>：<code>lr=3e-2</code>、<code>mlp hidden=256</code>、<code>clustered dropout=0.1</code>、<code>deepinsight kernel=5</code>；<code>direct dropout=0.1</code> 边际可选。<b>保留 baseline</b>：<code>res_mlp</code>、<code>proj_1dcnn</code>。</p>
+    <p><b>补充对照</b>：<code>proj_1dcnn</code> 上普通 BCE 最好；标签平滑、类别加权、两者结合在 9/9 个比较里都变差。五折数据量加权与等权测试预测在 <code>drug_group</code>/D+ 上最大差 &lt;3e-5，E 上约 7.5e-4；OOF 本身已等于按 <code>n_outer</code> 加权的 fold 均值。</p>
+    <p><b>Muon 对照</b>：Muon 在 <code>clustered_branch_1dcnn</code>、<code>direct_1dcnn</code>、<code>deepinsight_2dcnn</code> 上三个划分都优于 AdamW，4+1 下 <code>proj_1dcnn</code> 也略好；但 <code>lr</code>/<code>mlp</code>/<code>res_mlp</code> 明显变差，整体均值反而高 +0.00036（3 折）/ +0.00039（4+1）。</p>
   </div>
   <div class="card"><h4>数据与评估：先保证分数是真的</h4>
     <p>随机划分下同药重叠会把分数虚高约 <b>20.6%</b>；因此主结果必须是严格药物分组。<code>D+</code> 是严格新药口径；<code>E</code> 是“折间平衡 + 少量同药”的混合口径，不能当纯新药成绩。</p>
     <p>402 个辅助标签整体没有稳定增益（12/21 更好、平均 Δ +0.000052）；<code>clustered</code>/<code>mlp</code> 受益，<code>deepinsight</code> 在 D+/E 变差。</p>
+    <p><b>显式标签关系融合</b>（MLP，seed 42）：α 校准让 15/15 个外层折改善，但校准后融合在三套划分上仍略弱于旧版 608 列联合 BCE；说明“先预测辅助标签再线性映射”没有超过共享表示的简单多任务。</p>
+    <p><b>替代协议（4 训练 / 1 验证+测试）</b>：21/21 个 OOF 更低（平均 206 −0.001161、203 −0.000644），但早停直接用评分折、训练数据从 60% 增到 80%，是乐观上界；分解显示约 45% 的 206 改善来自 3 个主导标签。主结果仍用三角色协议。</p>
     <p>超参搜索是 <b>68 配置 + D+/E 验证</b>，有 best-of-N 选择偏差，没有嵌套 CV；<code>res_mlp</code> 的调参收益未迁移，<code>deepinsight</code> 还有 t-SNE/PCA 映射随机性。</p>
   </div>
 </div>
@@ -1799,8 +2214,8 @@ color:#fff;font-size:.8rem;font-weight:700}
     <p>主动学习放在整套流程之上：它回答的是“只能标 20–50% 的药，先标哪些”，不是把 5 折 OOF 0.021 再压低，也不是省 GPU。同一 round_0 的全量参考是 0.026441；20% 多样性 0.026184、50% 0.025583，均与全量参考同量级；20% 预算只用 19.4% 记录，但 117 次搜索训练约 410s，循环本身不省总 GPU。结论只针对固定 round_0，下一步做嵌套 5 折和按记录数预算对照。</p>
   </div>
   <div class="card"><h4>下一步</h4>
-    <p>① 对推荐配置做 <b>3 个种子 + 嵌套 CV</b>，确认调参收益不是选择偏差；② 用推荐配置重跑 21 个单任务 OOF，必要时再重跑 63 个多任务 OOF；③ 继续跨族集成（LightGBM 调参/特征选择、等权或交叉拟合权重）；④ 把主动学习从单折模拟扩展到完整 5 折。</p>
-    <p>所有数字与命令可追溯：<code>REPORT.html</code>、<code>MODELS_MATH.pdf</code>、<code>HPO.md</code>、<code>AUX_SWEEP.md</code>、<code>SPLIT_SWEEP.md</code>、<code>EXTRA_MODELS.md</code>、<code>handoff/lightgbm/README.md</code>。</p>
+    <p>① 对推荐配置做 <b>3 个种子 + 嵌套 CV</b>，确认调参收益不是选择偏差；② 用推荐配置重跑 21 个单任务 OOF，必要时再重跑 63 个多任务 OOF；③ 继续跨族集成（LightGBM 调参/特征选择、等权或交叉拟合权重）；④ 把主动学习从单折模拟扩展到完整 5 折；⑤ 把标签关系融合从 MLP 单种子扩展到多模型/多种子，并把“关系层结构”和“训练损失”解耦做消融；⑥ 若要用 80% 训练数据，做嵌套 CV（4 折内再切独立早停折），避免“同折早停”的乐观偏差；⑦ 把 Muon 从“按模型选 lr”扩展到多随机种子，并试“隐藏层 Muon + 输出头 AdamW”及更大 batch 的组合。</p>
+    <p>所有数字与命令可追溯：<code>REPORT.html</code>、<code>MODELS_MATH.pdf</code>、<code>HPO.md</code>、<code>AUX_SWEEP.md</code>、<code>SPLIT_SWEEP.md</code>、<code>EXTRA_MODELS.md</code>、<code>LOSS_AND_WEIGHTING.md</code>、<code>VALTEST_PROTOCOL.md</code>、<code>MUON.md</code>、<code>handoff/lightgbm/README.md</code>。</p>
   </div>
 </div>
 
@@ -1810,7 +2225,7 @@ color:#fff;font-size:.8rem;font-weight:700}
 
 <div class="foot">
 <p><b>一句话总结</b>：这份工作最大的产出不是 {fmt(float(best.oof_logloss),5)} 这个分数，而是量化了<b>同药记录重叠会让评估分数相差多少——{leak_gap:.1f}%</b>，以及为什么主结果必须明确按药物分组。新增工作进一步表明：两个可解释 CNN 未超过 <code>proj_1dcnn</code>；超参搜索有小幅改善但 <code>proj_1dcnn</code> 仍是最优单模型；402 个辅助标签整体没有稳定增益；E 的更低 OOF 主要来自折间平衡 + 少量同药，不能当纯新药成绩。</p>
-<p style="margin-top:14px">文件：<code>REPORT.md</code>（原有完整版；新增工作以本页为准）· <code>PREPROCESSING.md</code>（预处理复核）· <code>EXTRA_MODELS.md</code>（新增模型）· <code>SPLIT_SWEEP.md</code>（21 OOF）· <code>AUX_SWEEP.md</code>（63 OOF）· <code>HPO.md</code>（超参搜索）· <code>MODELS_MATH.pdf</code>（七个模型的数学原理）· <code>handoff/lightgbm/README.md</code>（LightGBM 交付包）· <code>results/extra_models/</code> · <code>results/split_sweep/</code> · <code>results/aux_sweep/</code> · <code>results/hpo/</code> · <code>results/tables/active_learning_curve.csv</code> · <code>results/tables/active_learning_full_budget.csv</code> · <code>results/active_learning_legacy/</code><br>
+<p style="margin-top:14px">文件：<code>REPORT.md</code>（原有完整版；新增工作以本页为准）· <code>PREPROCESSING.md</code>（预处理复核）· <code>EXTRA_MODELS.md</code>（新增模型）· <code>SPLIT_SWEEP.md</code>（21 OOF）· <code>AUX_SWEEP.md</code>（63 OOF）· <code>HPO.md</code>（超参搜索）· <code>LOSS_AND_WEIGHTING.md</code>（五折加权与损失对照）· <code>VALTEST_PROTOCOL.md</code>（4+1 协议对照）· <code>MUON.md</code>（Muon 优化器对照）· <code>MODELS_MATH.pdf</code>（七个模型的数学原理）· <code>handoff/lightgbm/README.md</code>（LightGBM 交付包）· <code>results/extra_models/</code> · <code>results/split_sweep/</code> · <code>results/aux_sweep/</code> · <code>results/aux_fusion/</code> · <code>results/hpo/</code> · <code>results/fold_weighting/</code> · <code>results/loss_experiments/</code> · <code>results/valtest_sweep/</code> · <code>results/muon_sweep/</code> · <code>results/tables/active_learning_curve.csv</code> · <code>results/tables/active_learning_full_budget.csv</code> · <code>results/active_learning_legacy/</code><br>
 本页由 <code>tools/build_report_html.py</code> 从结果 CSV/JSON 与图片自动生成，所有数字可追溯。</p>
 </div>
 </div>

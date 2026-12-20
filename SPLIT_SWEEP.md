@@ -92,3 +92,5 @@ python src/train_split_sweep.py --splits Dplus,E --models all \
 - 新模型另有 `preprocessing/` 和 `figures/`；现有 5 个模型在 D+/E 上没有额外预处理缓存（只用 fold-wise StandardScaler）。
 
 校验结果：21 行唯一 `(model, split)`；所有 D+/E 的 `oof.npy` 形状 `(21948,206)`、`test_mean.npy` 形状 `(3982,206)`、无 NaN/inf；`test_mean` 的 358 条 ctl 行全 0；`test_sig_id.npy` 与 `sample_submission.csv` 一致；`oof_sig_id.npy` 与评分表顺序一致；逐折 outer Log Loss 由 OOF 重算与 `fold_metrics.csv` 一致。
+
+> **替代协议对照**：另有一版“4 折训练 / 1 折同时做验证与测试”的 21 个 OOF（105 次训练，约 36 分钟），见 `VALTEST_PROTOCOL.md` 与 `results/valtest_sweep/`。新协议 21/21 更低（平均 206 −0.001161），但早停使用评分折、训练数据 80%，属乐观口径，不能替代本文件的三角色主协议。

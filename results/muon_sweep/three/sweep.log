@@ -1,0 +1,24 @@
+[12:06:33] protocol=three optimizer=muon split=drug_group models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] rounds=[0, 1, 2, 3, 4] muon_lr=0.02 adam_lr=0.001 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\muon_sweep
+[12:07:50] finished drug_group/lr in 76.8s
+[12:09:11] finished drug_group/mlp in 81.0s
+[12:13:22] finished drug_group/res_mlp in 251.2s
+[12:14:12] finished drug_group/proj_1dcnn in 49.7s
+[12:22:28] finished drug_group/direct_1dcnn in 496.3s
+[12:27:57] finished drug_group/clustered_branch_1dcnn in 329.2s
+[12:31:52] finished drug_group/deepinsight_2dcnn in 234.1s
+[12:31:53] protocol=three optimizer=muon split=Dplus models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] rounds=[0, 1, 2, 3, 4] muon_lr=0.02 adam_lr=0.001 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\muon_sweep
+[12:33:55] finished Dplus/lr in 122.0s
+[12:35:18] finished Dplus/mlp in 83.5s
+[12:39:30] finished Dplus/res_mlp in 252.0s
+[12:40:22] finished Dplus/proj_1dcnn in 51.5s
+[12:47:21] finished Dplus/direct_1dcnn in 419.7s
+[12:53:15] finished Dplus/clustered_branch_1dcnn in 353.7s
+[12:57:56] finished Dplus/deepinsight_2dcnn in 281.2s
+[12:57:58] protocol=three optimizer=muon split=E models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] rounds=[0, 1, 2, 3, 4] muon_lr=0.02 adam_lr=0.001 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\muon_sweep
+[13:00:00] finished E/lr in 122.4s
+[13:01:47] finished E/mlp in 106.9s
+[13:05:56] finished E/res_mlp in 249.4s
+[13:06:46] finished E/proj_1dcnn in 50.2s
+[13:12:39] finished E/direct_1dcnn in 352.7s
+[13:18:51] finished E/clustered_branch_1dcnn in 372.0s
+[13:23:53] finished E/deepinsight_2dcnn in 301.8s

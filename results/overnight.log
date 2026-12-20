@@ -2410,3 +2410,54 @@
 [10:14:18]   uncertainty  10%:0.03478 15%:0.03124 20%:0.02954 25%:0.02915 30%:0.02885 35%:0.02884 40%:0.02776 45%:0.02739 50%:0.02717 55%:0.02695 60%:0.02686 65%:0.02666 70%:0.02651
 [10:14:18]   diversity    10%:0.03478 15%:0.02704 20%:0.02618 25%:0.02592 30%:0.02605 35%:0.02580 40%:0.02653 45%:0.02564 50%:0.02558 55%:0.02613 60%:0.02548 65%:0.02579 70%:0.02569
 [10:14:18] [done] 主动学习模拟完成, 耗时 409.9s
+[07:41:05] 
+[07:41:05] ==============================================================================
+[07:41:05] 导出模型权重 (export_weights.py)
+[07:41:05] ==============================================================================
+[07:41:05] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[07:41:13]   lr fold0: params=180,662 epochs=97 outer=0.035485 OOF差=0.00e+00 test差=9.99e-01 (7.4s) -> lr_fold0.pt
+[07:41:20]   lr fold1: params=180,662 epochs=104 outer=0.023987 OOF差=0.00e+00 test差=9.98e-01 (6.3s) -> lr_fold1.pt
+[07:41:25]   lr fold2: params=180,662 epochs=91 outer=0.022502 OOF差=0.00e+00 test差=1.00e+00 (5.7s) -> lr_fold2.pt
+[07:41:31]   lr fold3: params=180,662 epochs=91 outer=0.024828 OOF差=0.00e+00 test差=9.98e-01 (5.7s) -> lr_fold3.pt
+[07:41:36]   lr fold4: params=180,662 epochs=69 outer=0.025764 OOF差=0.00e+00 test差=9.99e-01 (4.2s) -> lr_fold4.pt
+[07:41:36] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\models\manifest.json (5 个权重条目)
+[07:41:36] [done] 权重导出完成, 耗时 30.7s
+[07:42:20] 
+[07:42:20] ==============================================================================
+[07:42:20] 导出模型权重 (export_weights.py)
+[07:42:20] ==============================================================================
+[07:42:20] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[07:42:27]   lr fold0: params=180,662 epochs=97 outer=0.035485 OOF差=0.00e+00 test差=0.00e+00 (7.2s) -> lr_fold0.pt
+[07:42:33]   lr fold1: params=180,662 epochs=104 outer=0.023987 OOF差=0.00e+00 test差=0.00e+00 (6.0s) -> lr_fold1.pt
+[07:42:39]   lr fold2: params=180,662 epochs=91 outer=0.022502 OOF差=0.00e+00 test差=0.00e+00 (5.2s) -> lr_fold2.pt
+[07:42:44]   lr fold3: params=180,662 epochs=91 outer=0.024828 OOF差=0.00e+00 test差=0.00e+00 (5.2s) -> lr_fold3.pt
+[07:42:48]   lr fold4: params=180,662 epochs=69 outer=0.025764 OOF差=0.00e+00 test差=0.00e+00 (4.1s) -> lr_fold4.pt
+[07:42:48] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\models\manifest.json (5 个权重条目)
+[07:42:48] [done] 权重导出完成, 耗时 28.2s
+[07:42:57] 
+[07:42:57] ==============================================================================
+[07:42:57] 导出模型权重 (export_weights.py)
+[07:42:57] ==============================================================================
+[07:42:57] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[07:43:03]   mlp fold0: params=1,084,622 epochs=25 outer=0.025487 OOF差=0.00e+00 test差=0.00e+00 (5.4s) -> mlp_fold0.pt
+[07:43:07]   mlp fold1: params=1,084,622 epochs=27 outer=0.021362 OOF差=0.00e+00 test差=0.00e+00 (4.0s) -> mlp_fold1.pt
+[07:43:12]   mlp fold2: params=1,084,622 epochs=31 outer=0.019142 OOF差=0.00e+00 test差=0.00e+00 (4.5s) -> mlp_fold2.pt
+[07:43:16]   mlp fold3: params=1,084,622 epochs=26 outer=0.022224 OOF差=0.00e+00 test差=0.00e+00 (3.9s) -> mlp_fold3.pt
+[07:43:22]   mlp fold4: params=1,084,622 epochs=39 outer=0.021880 OOF差=0.00e+00 test差=0.00e+00 (6.0s) -> mlp_fold4.pt
+[07:43:26]   res_mlp fold0: params=5,322,958 epochs=17 outer=0.025032 OOF差=0.00e+00 test差=0.00e+00 (4.1s) -> res_mlp_fold0.pt
+[07:43:30]   res_mlp fold1: params=5,322,958 epochs=18 outer=0.021225 OOF差=0.00e+00 test差=0.00e+00 (4.1s) -> res_mlp_fold1.pt
+[07:43:35]   res_mlp fold2: params=5,322,958 epochs=19 outer=0.019124 OOF差=0.00e+00 test差=0.00e+00 (4.4s) -> res_mlp_fold2.pt
+[07:43:39]   res_mlp fold3: params=5,322,958 epochs=17 outer=0.022475 OOF差=0.00e+00 test差=0.00e+00 (4.1s) -> res_mlp_fold3.pt
+[07:43:44]   res_mlp fold4: params=5,322,958 epochs=19 outer=0.020632 OOF差=0.00e+00 test差=0.00e+00 (4.4s) -> res_mlp_fold4.pt
+[07:43:50]   proj_1dcnn fold0: params=1,001,166 epochs=44 outer=0.024894 OOF差=0.00e+00 test差=0.00e+00 (6.6s) -> proj_1dcnn_fold0.pt
+[07:43:57]   proj_1dcnn fold1: params=1,001,166 epochs=48 outer=0.020985 OOF差=0.00e+00 test差=0.00e+00 (7.0s) -> proj_1dcnn_fold1.pt
+[07:44:05]   proj_1dcnn fold2: params=1,001,166 epochs=49 outer=0.019035 OOF差=0.00e+00 test差=0.00e+00 (7.2s) -> proj_1dcnn_fold2.pt
+[07:44:12]   proj_1dcnn fold3: params=1,001,166 epochs=45 outer=0.021351 OOF差=0.00e+00 test差=0.00e+00 (6.9s) -> proj_1dcnn_fold3.pt
+[07:44:18]   proj_1dcnn fold4: params=1,001,166 epochs=45 outer=0.020078 OOF差=0.00e+00 test差=0.00e+00 (6.6s) -> proj_1dcnn_fold4.pt
+[07:44:51]   direct_1dcnn fold0: params=62,286 epochs=51 outer=0.028141 OOF差=0.00e+00 test差=0.00e+00 (32.7s) -> direct_1dcnn_fold0.pt
+[07:45:42]   direct_1dcnn fold1: params=62,286 epochs=80 outer=0.022171 OOF差=0.00e+00 test差=0.00e+00 (50.7s) -> direct_1dcnn_fold1.pt
+[07:46:30]   direct_1dcnn fold2: params=62,286 epochs=75 outer=0.021102 OOF差=0.00e+00 test差=0.00e+00 (47.7s) -> direct_1dcnn_fold2.pt
+[07:47:21]   direct_1dcnn fold3: params=62,286 epochs=80 outer=0.023355 OOF差=0.00e+00 test差=0.00e+00 (50.7s) -> direct_1dcnn_fold3.pt
+[07:48:11]   direct_1dcnn fold4: params=62,286 epochs=80 outer=0.021611 OOF差=0.00e+00 test差=0.00e+00 (50.8s) -> direct_1dcnn_fold4.pt
+[07:48:11] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\models\manifest.json (25 个权重条目)
+[07:48:11] [done] 权重导出完成, 耗时 313.7s

@@ -1,0 +1,24 @@
+[09:24:58] protocol=valtest split=drug_group models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] rounds=[0, 1, 2, 3, 4] out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\valtest_sweep
+[09:25:37] finished drug_group/lr in 38.2s
+[09:26:10] finished drug_group/mlp in 33.1s
+[09:26:43] finished drug_group/res_mlp in 32.9s
+[09:27:21] finished drug_group/proj_1dcnn in 37.9s
+[09:31:48] finished drug_group/direct_1dcnn in 267.8s
+[09:33:18] finished drug_group/clustered_branch_1dcnn in 89.6s
+[09:36:15] finished drug_group/deepinsight_2dcnn in 177.4s
+[09:36:17] protocol=valtest split=Dplus models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] rounds=[0, 1, 2, 3, 4] out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\valtest_sweep
+[09:36:45] finished Dplus/lr in 28.8s
+[09:37:13] finished Dplus/mlp in 27.9s
+[09:37:41] finished Dplus/res_mlp in 27.2s
+[09:38:24] finished Dplus/proj_1dcnn in 43.8s
+[09:43:34] finished Dplus/direct_1dcnn in 309.9s
+[09:45:05] finished Dplus/clustered_branch_1dcnn in 90.7s
+[09:48:07] finished Dplus/deepinsight_2dcnn in 181.7s
+[09:48:08] protocol=valtest split=E models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] rounds=[0, 1, 2, 3, 4] out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\valtest_sweep
+[09:48:40] finished E/lr in 31.6s
+[09:49:10] finished E/mlp in 30.6s
+[09:49:38] finished E/res_mlp in 28.0s
+[09:50:16] finished E/proj_1dcnn in 37.9s
+[09:55:44] finished E/direct_1dcnn in 327.9s
+[09:57:34] finished E/clustered_branch_1dcnn in 110.1s
+[10:01:30] finished E/deepinsight_2dcnn in 235.3s

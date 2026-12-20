@@ -37,6 +37,7 @@ import numpy as np
 import pandas as pd
 import torch
 
+from aux_fusion import attach_fusion_head, fusion_loss
 import common
 import extra_preprocessing as ep
 import models
@@ -72,6 +73,8 @@ def train_one_model_aux(
     y_all = np.concatenate([y, y_aux], axis=1).astype(np.float32)
     if y_all.shape[1] != 608:
         raise ValueError(f"expected 608 outputs (206+402), got {y_all.shape}")
+    fusion = args.fusion_alpha is not None
+    task = "aux_fusion" if fusion else "multitask"
     n_trt = len(y)
     n_test = len(data["test_sig_id"])
     n_outputs = y_all.shape[1]
@@ -188,6 +191,16 @@ def train_one_model_aux(
             model_cls = ClusteredBranch1DCNN if model_name == "clustered_branch_1dcnn" else DeepInsight2DCNN
             model = model_cls(**model_kwargs)
 
+        if fusion:
+            attach_fusion_head(model, args.fusion_alpha)
+            model_config.update(
+                task=task,
+                n_outputs=3 * N_SCORED + y_aux.shape[1],
+                fusion_alpha=args.fusion_alpha,
+                relation="Linear(402, 206) on auxiliary probabilities",
+                training_loss_weights={"fused": 1, "direct": 0.5, "indirect": 0.5, "auxiliary": 1},
+            )
+
         model = model.to(device)
         n_params = count_parameters(model)
         prep_sec = time.time() - t_prep
@@ -199,6 +212,7 @@ def train_one_model_aux(
             X_all[fit_mask], y_all[fit_mask],
             X_all[int_mask], y_all[int_mask],
             cfg, device, n_eval_cols=N_SCORED, seed=seed,
+            loss_fn=fusion_loss if fusion else None,
         )
         train_sec = time.time() - t_train
         total_train += train_sec
@@ -219,6 +233,14 @@ def train_one_model_aux(
         if out_prob.shape != (n_outer, N_SCORED) or test_prob.shape != (n_test, N_SCORED):
             raise ValueError("unexpected prediction shapes")
         outer_ll = common.columnwise_logloss(y[out_mask], out_prob)
+        branch_metrics = {}
+        if fusion:
+            direct = out_logits[:, N_SCORED : 2 * N_SCORED].sigmoid().cpu().numpy()
+            indirect = out_logits[:, 2 * N_SCORED : 3 * N_SCORED].sigmoid().cpu().numpy()
+            branch_metrics = {
+                "outer_direct_logloss": common.columnwise_logloss(y[out_mask], direct),
+                "outer_indirect_logloss": common.columnwise_logloss(y[out_mask], indirect),
+            }
 
         oof[out_mask] = out_prob
         oof_mask[out_mask] = True
@@ -230,7 +252,7 @@ def train_one_model_aux(
                 "seed": seed,
                 "split": split,
                 "round": k,
-                "task": "multitask",
+                "task": task,
                 "state_dict": model.state_dict(),
                 "model_config": model_config,
                 "train_config": asdict(cfg),
@@ -262,6 +284,7 @@ def train_one_model_aux(
                 "n_outer": n_outer,
                 "n_test": n_test,
                 "n_params": int(n_params),
+                **branch_metrics,
             }
         )
         pd.DataFrame(fold_rows).to_csv(model_out / "fold_metrics.csv", index=False)
@@ -280,9 +303,9 @@ def train_one_model_aux(
         "model": model_name,
         "seed": seed,
         "split": split,
-        "task": "multitask",
+        "task": task,
         "aux_labels": int(y_aux.shape[1]),
-        "n_outputs": int(n_outputs),
+        "n_outputs": model_config["n_outputs"],
         "rounds": args.rounds,
         "epochs_override": args.epochs_override,
         "patience_override": args.patience_override,
@@ -316,8 +339,8 @@ def train_one_model_aux(
             "model": model_name,
             "seed": seed,
             "split": split,
-            "task": "multitask",
-            "n_outputs": int(n_outputs),
+            "task": task,
+            "n_outputs": model_config["n_outputs"],
             "aux_labels": int(y_aux.shape[1]),
             "n_params": int(n_params or 0),
             "rounds": args.rounds,
@@ -336,6 +359,19 @@ def train_one_model_aux(
             "config": config_payload,
             "fold_metrics": fold_rows,
         }
+        if fusion:
+            weights = [row["n_outer"] for row in fold_rows]
+            for branch in ("direct", "indirect"):
+                losses = [row[f"outer_{branch}_logloss"] for row in fold_rows]
+                metrics[f"oof_{branch}_logloss"] = float(np.average(losses, weights=weights))
+            baseline_path = seed_dir(ROOT / "results" / "aux_sweep", seed) / split / model_name / "metrics.json"
+            if baseline_path.is_file() and args.epochs_override is None and args.patience_override is None:
+                baseline = json.loads(baseline_path.read_text(encoding="utf-8"))["oof_logloss"]
+                metrics["legacy_aux_oof_logloss"] = baseline
+                metrics["delta_fused_minus_legacy_aux"] = float(oof_ll - baseline)
+            submission = pd.DataFrame(test_mean, columns=data["label_names"])
+            submission.insert(0, "sig_id", data["test_sig_id"])
+            submission.to_csv(model_out / "submission.csv", index=False)
         (model_out / "metrics.json").write_text(
             json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8"
         )
@@ -353,7 +389,7 @@ def train_one_model_aux(
             "model": model_name,
             "seed": seed,
             "split": split,
-            "task": "multitask",
+            "task": task,
             "partial": True,
             "rounds": args.rounds,
             "n_params": int(n_params or 0),
@@ -397,7 +433,13 @@ def collect_rows(out_base: Path, seeds: list[int], splits: list[str], model_name
                         ),
                         "n_params": int(metrics.get("n_params", 0)),
                         "total_seconds": float(metrics.get("total_seconds", np.nan)),
-                        "source": str(oof_path.relative_to(ROOT)),
+                        "source": str(oof_path.relative_to(ROOT) if oof_path.is_relative_to(ROOT) else oof_path),
+                        **{
+                            key: metrics[key]
+                            for key in ("oof_direct_logloss", "oof_indirect_logloss",
+                                        "legacy_aux_oof_logloss", "delta_fused_minus_legacy_aux")
+                            if key in metrics
+                        },
                     }
                 )
     if missing:
@@ -495,14 +537,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--splits", default="drug_group,Dplus,E")
     parser.add_argument("--models", default="all")
     parser.add_argument("--rounds", default="0,1,2,3,4")
-    parser.add_argument("--out-dir", default="results/aux_sweep")
+    parser.add_argument("--out-dir")
+    parser.add_argument("--fusion-alpha", type=float, help="Enable auxiliary-label fusion with this direct-branch weight")
     parser.add_argument("--epochs-override", type=int, default=None)
     parser.add_argument("--patience-override", type=int, default=None)
     parser.add_argument("--summary-only", action="store_true")
     args = parser.parse_args(argv)
+    if args.fusion_alpha is not None and not 0 < args.fusion_alpha < 1:
+        parser.error("--fusion-alpha must be strictly between 0 and 1")
+    if args.out_dir is None:
+        args.out_dir = "results/aux_fusion" if args.fusion_alpha is not None else "results/aux_sweep"
 
     args.rounds = sorted(set(int(x.strip()) for x in args.rounds.split(",") if x.strip()))
-    if any(k < 0 or k > 4 for k in args.rounds):
+    if not args.rounds or any(k < 0 or k > 4 for k in args.rounds):
         raise ValueError("rounds must be in 0..4")
     seeds = [int(x.strip()) for x in args.seeds.split(",") if x.strip()]
     splits = [x.strip() for x in args.splits.split(",") if x.strip()]

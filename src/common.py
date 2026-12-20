@@ -271,9 +271,15 @@ def train_model(
     device: torch.device,
     n_eval_cols: int | None = None,
     seed: int = SEED,
+    loss_fn=None,
+    optimizer=None,
 ) -> tuple[nn.Module, dict[str, list[float]], float, int]:
-    """训练单个模型: AdamW + 调度器 + 基于 eval Log Loss 的早停与最佳权重恢复。
+    """训练单个模型: AdamW（或传入的优化器）+ 调度器 + 基于 eval Log Loss 的早停与最佳权重恢复。
 
+    ``loss_fn`` 可选，默认使用 ``nn.BCEWithLogitsLoss()``；传入自定义
+    训练损失时，早停/评估仍然使用未加权的 206 列 Log Loss（官方口径）。
+    ``optimizer`` 可选，默认使用 AdamW；传入已构造好的优化器（如 MuonAdamW）
+    时直接使用它，调度器仍按 ``cfg.scheduler`` 工作。
     返回 (最佳权重模型, 曲线, 最佳 eval 损失, 实际训练 epoch 数)。
     """
     set_seed(seed)
@@ -283,14 +289,15 @@ def train_model(
     Xe = _as_tensor(X_eval, device)
     ye = _as_tensor(y_eval, device)
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    if optimizer is None:
+        optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
     if cfg.scheduler == "cosine":
         scheduler: object = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(cfg.epochs, 1))
     else:
         scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
             optimizer, mode="min", factor=0.5, patience=3, min_lr=1e-5
         )
-    criterion = nn.BCEWithLogitsLoss()
+    criterion = loss_fn if loss_fn is not None else nn.BCEWithLogitsLoss()
 
     best_loss = float("inf")
     best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
