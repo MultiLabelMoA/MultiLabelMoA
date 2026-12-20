@@ -26,6 +26,24 @@
     "predict": ["test_features.csv", "sample_submission.csv"]
   },
   "test_submission": "test_predictions/submission_lightgbm_E_v23.csv",
+  "portable_inference": {
+    "seed": 42,
+    "model_version": "E-V2.3",
+    "tree_training_version": "V2.2a",
+    "entrypoint": "kaggle_moa_v23_runtime.py",
+    "archive": "models/seed42/moa_e_v23_inference_assets.zip",
+    "bytes": 30128308,
+    "sha256": "e51dd58d9f6b0e60ded34bd963e0e6d54ccd83ab150ab9124692ef82726de682",
+    "config_member": "inference_config.json",
+    "rounds": 5,
+    "boosters": 1011,
+    "fallback_priors": 19,
+    "label_order": "inference_config.json:Labels, identical to the official submission template after sig_id",
+    "feature_order": "inference_config.json:Features, 898 columns and identical to every Booster",
+    "iteration_rule": "Use stored V2.3 tree prefixes and per-task Used_Trees; zero denotes fallback",
+    "ensemble": "Equal mean across five rounds; ctl_vehicle predictions are zero",
+    "seed43_weights_included": false
+  },
   "split_seeds": {
     "42": {"historical_caps": [16, 23, 18, 6, 9], "historical_metrics": "evidence/v23_seed42/version_oof_summary.csv"},
     "43": {"historical_caps": [11, 16, 15, 9, 15], "historical_metrics": "evidence/v23_seed43/version_oof_summary.csv"}

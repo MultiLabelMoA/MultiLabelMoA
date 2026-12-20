@@ -4,7 +4,20 @@
 
 双类 Fit 任务训练 V2.2a 保守树，以内验 Binary Log Loss 为早停指标。单类 Fit 输出 `(Fit_Pos + 0.5) / (Fit_N + 1)`。V2.3 仅截断 G1 且内验无阳性的正常模型。每轮上限是该轮内验双类 G1 任务最佳迭代次数的线性 P75 向上取整，至少为 1。五轮规则冻结后再评分。训练配置见 [config/v22a.json](config/v22a.json)，模型种子固定为 2026。
 
-## 复现
+## 使用 seed42 便携模型预测
+
+[便携模型包](models/seed42/moa_e_v23_inference_assets.zip)是历史 seed42 测试预测所用 E-V2.3 资产的等价导出。本地历史预测读取 V2.2a 原版 Booster 的冻结树前缀。ZIP 直接保存这些前缀，包含五轮共 1,011 个 Booster、19 个单类 Fit 回退先验，以及每轮的细胞标准化和 PCA 数值参数。五轮等权平均，`ctl_vehicle` 的概率置零。seed43 用于跨随机种子验证，本次交付不包含其原始权重。
+
+ZIP 内的 `inference_config.json` 固定 206 个标签、898 个特征及每个任务的 `Used_Trees`。推理入口核对官方模板的标签顺序和各 Booster 的特征顺序。模型由 V2.2a 训练，使用 LightGBM 4.7.0 验收。ZIP 大小为 30,128,308 字节，SHA-256 为 `e51dd58d9f6b0e60ded34bd963e0e6d54ccd83ab150ab9124692ef82726de682`。
+
+准备官方 `test_features.csv` 和 `sample_submission.csv`，在小组仓库根目录运行。环境需要 Python、NumPy、pandas、SciPy 和 LightGBM。预测直接读取 ZIP，无需解压或训练。
+
+```sh
+python -m pip install "lightgbm==4.7.0" numpy pandas scipy
+python handoff/lightgbm/kaggle_moa_v23_runtime.py --bundle handoff/lightgbm/models/seed42/moa_e_v23_inference_assets.zip --test-features "PATH_TO_OFFICIAL_CSVS/test_features.csv" --sample-submission "PATH_TO_OFFICIAL_CSVS/sample_submission.csv" --output submission_lightgbm_E_v23.csv
+```
+
+## 训练与评估复现
 
 输入为官方 CSV 目录。训练和评价需要 `train_features.csv`、`train_drug.csv` 和 `train_targets_scored.csv`，测试推断需要 `test_features.csv` 和 `sample_submission.csv`。本地运行数据、模型与预测写到所选运行目录。`runs/` 已加入 Git 忽略规则。
 
