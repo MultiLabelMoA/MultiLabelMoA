@@ -21,6 +21,7 @@ src/
 run_overnight.py            总控: 顺序调度 5 个阶段, 单阶段失败不中断
 handoff/lightgbm/           给队友的自包含 LightGBM 交付包 (数据/分折/脚本/README/manifest)
 results/                    全部实验结果 (日志 / 表格 / 预测矩阵 / 图表 / 验收报告)
+results/models/             主实验 5 模型 × 5 折权重 (25 个 .pt + manifest.json)
 ```
 
 ## 运行
@@ -42,6 +43,42 @@ python run_overnight.py
 * **防泄漏**: 所有 `StandardScaler` / `PCA` 只在每轮 `round_k` 的 `fit` 样本上拟合; 外层折按 `drug_id` 整组隔离, 每轮 `fit` / `internal_val` / `outer_val` 的 `drug_id` 两两零重叠。
 * **固定种子**: `SEED = 42`; 设备自动检测 CUDA。
 * **容错**: `run_overnight.py` 用子进程逐阶段执行, 任一阶段异常会记录 traceback 并继续后续阶段。
+
+## 模型权重（`results/models/`）
+
+主实验五个模型的五折最佳权重已导出到 `results/models/`，共 **25 个 `.pt`** 文件（约 146 MB）。权重由 `src/export_weights.py` 按 `results/tables/main_models_comparison.csv` 中锁定的最优超参、完全相同的训练流程重训得到；每个权重都用已发布预测做了逐元素核对：**重建的 `outer_val` 预测与 `results/preds/{model}_oof.npy` 最大绝对差为 0，单折测试预测与 `results/preds/{model}_test_fold{k}.npy` 最大绝对差为 0**。
+
+| 模型 | 中文名 | 参数量 | 权重路径（k = 0..4） | 单文件 |
+|---|---|---|---:|---:|
+| `proj_1dcnn` | 投影式一维卷积 | 1,001,166 | `results/models/proj_1dcnn_fold{k}.pt` | 4.0 MB |
+| `res_mlp` | 残差多层感知机 | 5,322,958 | `results/models/res_mlp_fold{k}.pt` | 21.3 MB |
+| `mlp` | 普通多层感知机 | 1,084,622 | `results/models/mlp_fold{k}.pt` | 4.4 MB |
+| `direct_1dcnn` | 直接一维卷积（结构对照） | 62,286 | `results/models/direct_1dcnn_fold{k}.pt` | 0.26 MB |
+| `lr` | 逻辑回归基准 | 180,662 | `results/models/lr_fold{k}.pt` | 0.73 MB |
+
+* **清单**：`results/models/manifest.json` —— 每个文件的路径、大小、sha256、锁定超参、完整训练配置、参数量、`epochs_run`、各折 outer Log Loss 及核对差值。
+* **训练设置**：`data/processed/folds_drug_group.csv`、`feature_config = "base"`（876 维：`g-` 772 + `c-` 100 + 条件 4）、`SEED = 42`；`lr` 为 150 epoch / patience 25，其余为 80 epoch / patience 10。
+* **输入特征**：`results/features/round_{k}_trt.npz`（键 `g, c, cond`，按 `feature_configs.json → configs.base.columns` 顺序拼接）；测试集用 `round_{k}_test.npz`，推理后把 `is_trt == False` 的行置 0。
+* **重新导出**：`python src/export_weights.py`（已存在则加载并核对；`--force` 重训；`--models mlp` 只导指定模型；`--verify-only` 只核对）。
+
+加载与推理示例：
+
+```python
+import sys; sys.path.insert(0, "src")
+import torch, common
+
+ckpt = torch.load("results/models/proj_1dcnn_fold0.pt", map_location="cpu", weights_only=True)
+model = common.make_model(ckpt["model_name"], ckpt["n_features"],
+                          common.TrainConfig(**ckpt["config"]), n_out=ckpt["n_out"])
+model.load_state_dict(ckpt["state_dict"]); model.eval()
+
+comps = common.load_round_components(0, "trt")       # round_0 的处理组特征
+X = common.assemble(comps, ckpt["feature_config"])   # (21948, 876)
+with torch.no_grad():
+    prob = torch.sigmoid(model(torch.as_tensor(X, dtype=torch.float32))).numpy()  # (21948, 206)
+```
+
+> 说明：权重在 GPU 上重算的预测与 `results/preds/` 逐位一致；在 CPU 上推理有约 1e-4 量级浮点差异（如 `proj_1dcnn` 折 0 最大 5.3e-4），Log Loss 一致到 6 位小数。队友 sweep 实验（`results/split_sweep/`、`results/aux_sweep/` 等）的 `.pt` 因体积大未纳入仓库，需要时用对应脚本重训生成。
 
 ## 补充材料（2026-12-17 / 2026-12-19 更新）
 
