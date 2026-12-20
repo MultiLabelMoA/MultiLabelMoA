@@ -1,0 +1,264 @@
+
+==============================================================================
+2026-12-14 11:53:41 | B 模块 | 特征工程
+==============================================================================
+[11:53:45] 
+[11:53:45] ==============================================================================
+[11:53:45] B 模块 | 特征工程 (build_features.py)
+[11:53:45] ==============================================================================
+[11:53:45] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[11:53:45] [input] 划分: 21,948 条处理组样本, 5 轮
+[11:53:46] [input] g- 特征 772 列, c- 特征 100 列
+[11:53:46] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[11:53:49] [stats] 行级统计特征 12 列
+[11:53:49] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[11:53:50] [round_0] 完成 (1.8s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[11:53:50] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[11:53:52] [round_1] 完成 (1.9s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[11:53:52] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[11:53:54] [round_2] 完成 (2.0s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[11:53:54] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[11:53:56] [round_3] 完成 (2.0s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[11:53:56] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[11:53:59] [round_4] 完成 (2.2s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[11:53:59] [pca] 达到 95% 解释方差所需主成分: g=-1 (上限 256), c=65 (上限 99)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 20027 (\N{CJK UNIFIED IDEOGRAPH-4E3B}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 25104 (\N{CJK UNIFIED IDEOGRAPH-6210}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 20998 (\N{CJK UNIFIED IDEOGRAPH-5206}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 24207 (\N{CJK UNIFIED IDEOGRAPH-5E8F}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 21495 (\N{CJK UNIFIED IDEOGRAPH-53F7}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 32047 (\N{CJK UNIFIED IDEOGRAPH-7D2F}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 35745 (\N{CJK UNIFIED IDEOGRAPH-8BA1}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 35299 (\N{CJK UNIFIED IDEOGRAPH-89E3}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 37322 (\N{CJK UNIFIED IDEOGRAPH-91CA}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 26041 (\N{CJK UNIFIED IDEOGRAPH-65B9}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 27604 (\N{CJK UNIFIED IDEOGRAPH-6BD4}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 20363 (\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 22522 (\N{CJK UNIFIED IDEOGRAPH-57FA}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 22240 (\N{CJK UNIFIED IDEOGRAPH-56E0}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 29305 (\N{CJK UNIFIED IDEOGRAPH-7279}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 24449 (\N{CJK UNIFIED IDEOGRAPH-5F81}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 38408 (\N{CJK UNIFIED IDEOGRAPH-9608}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 37319 (\N{CJK UNIFIED IDEOGRAPH-91C7}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 29992 (\N{CJK UNIFIED IDEOGRAPH-7528}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 20010 (\N{CJK UNIFIED IDEOGRAPH-4E2A}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 21333 (\N{CJK UNIFIED IDEOGRAPH-5355}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 32454 (\N{CJK UNIFIED IDEOGRAPH-7EC6}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 32990 (\N{CJK UNIFIED IDEOGRAPH-80DE}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 38656 (\N{CJK UNIFIED IDEOGRAPH-9700}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:272: UserWarning: Glyph 38598 (\N{CJK UNIFIED IDEOGRAPH-96C6}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 32047 (\N{CJK UNIFIED IDEOGRAPH-7D2F}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 35745 (\N{CJK UNIFIED IDEOGRAPH-8BA1}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 35299 (\N{CJK UNIFIED IDEOGRAPH-89E3}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 37322 (\N{CJK UNIFIED IDEOGRAPH-91CA}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 26041 (\N{CJK UNIFIED IDEOGRAPH-65B9}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 27604 (\N{CJK UNIFIED IDEOGRAPH-6BD4}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 20363 (\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 22522 (\N{CJK UNIFIED IDEOGRAPH-57FA}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 22240 (\N{CJK UNIFIED IDEOGRAPH-56E0}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 29305 (\N{CJK UNIFIED IDEOGRAPH-7279}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 24449 (\N{CJK UNIFIED IDEOGRAPH-5F81}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 20027 (\N{CJK UNIFIED IDEOGRAPH-4E3B}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 25104 (\N{CJK UNIFIED IDEOGRAPH-6210}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 20998 (\N{CJK UNIFIED IDEOGRAPH-5206}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 24207 (\N{CJK UNIFIED IDEOGRAPH-5E8F}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 21495 (\N{CJK UNIFIED IDEOGRAPH-53F7}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 38408 (\N{CJK UNIFIED IDEOGRAPH-9608}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 37319 (\N{CJK UNIFIED IDEOGRAPH-91C7}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 29992 (\N{CJK UNIFIED IDEOGRAPH-7528}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 20010 (\N{CJK UNIFIED IDEOGRAPH-4E2A}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 21333 (\N{CJK UNIFIED IDEOGRAPH-5355}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 32454 (\N{CJK UNIFIED IDEOGRAPH-7EC6}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 32990 (\N{CJK UNIFIED IDEOGRAPH-80DE}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 38656 (\N{CJK UNIFIED IDEOGRAPH-9700}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py:273: UserWarning: Glyph 38598 (\N{CJK UNIFIED IDEOGRAPH-96C6}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "pca_explained_variance.png", dpi=150)
+[11:54:00] [config] base             876 维  <- g + c + cond
+[11:54:00] [config] only_g           776 维  <- g + cond
+[11:54:00] [config] only_c           104 维  <- c + cond
+[11:54:00] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[11:54:00] [config] base_stats       888 维  <- g + c + cond + stats
+[11:54:00] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[11:54:00] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 14.2s)
+
+==============================================================================
+2026-12-14 12:35:40 | B 模块 | 特征工程
+==============================================================================
+[12:35:45] 
+[12:35:45] ==============================================================================
+[12:35:45] B 模块 | 特征工程 (build_features.py)
+[12:35:45] ==============================================================================
+[12:35:45] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[12:35:45] [input] 划分: 21,948 条处理组样本, 5 轮
+[12:35:46] [input] g- 特征 772 列, c- 特征 100 列
+[12:35:46] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[12:35:49] [stats] 行级统计特征 12 列
+[12:35:49] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:35:50] [round_0] 完成 (1.7s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[12:35:50] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[12:35:52] [round_1] 完成 (1.8s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[12:35:52] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:35:54] [round_2] 完成 (2.0s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[12:35:54] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:35:56] [round_3] 完成 (1.8s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[12:35:56] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:35:58] [round_4] 完成 (1.7s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[12:35:58] [pca] 达到 95% 解释方差所需主成分: g=-1 (上限 256), c=65 (上限 99)
+[12:35:59] [config] base             876 维  <- g + c + cond
+[12:35:59] [config] only_g           776 维  <- g + cond
+[12:35:59] [config] only_c           104 维  <- c + cond
+[12:35:59] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[12:35:59] [config] base_stats       888 维  <- g + c + cond + stats
+[12:35:59] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[12:35:59] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 13.4s)
+
+==============================================================================
+2026-12-14 12:36:11 | B 模块 | 特征工程
+==============================================================================
+[12:36:15] 
+[12:36:15] ==============================================================================
+[12:36:15] B 模块 | 特征工程 (build_features.py)
+[12:36:15] ==============================================================================
+[12:36:15] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[12:36:15] [input] 划分: 21,948 条处理组样本, 5 轮
+[12:36:16] [input] g- 特征 772 列, c- 特征 100 列
+[12:36:16] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[12:36:19] [stats] 行级统计特征 12 列
+[12:36:19] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:36:21] [round_0] 完成 (2.8s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[12:36:21] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[12:36:23] [round_1] 完成 (1.9s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[12:36:23] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:36:25] [round_2] 完成 (2.1s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[12:36:25] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:36:27] [round_3] 完成 (2.1s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[12:36:27] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:36:30] [round_4] 完成 (2.3s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[12:36:30] [pca] 达到 95% 解释方差所需主成分: g=-1 (上限 256), c=65 (上限 99)
+[12:36:31] [config] base             876 维  <- g + c + cond
+[12:36:31] [config] only_g           776 维  <- g + cond
+[12:36:31] [config] only_c           104 维  <- c + cond
+[12:36:31] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[12:36:31] [config] base_stats       888 维  <- g + c + cond + stats
+[12:36:31] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[12:36:31] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 15.3s)
+
+==============================================================================
+2026-12-14 13:02:17 | B 模块 | 特征工程
+==============================================================================
+[13:02:22] 
+[13:02:22] ==============================================================================
+[13:02:22] B 模块 | 特征工程 (build_features.py)
+[13:02:22] ==============================================================================
+[13:02:22] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[13:02:22] [input] 划分: 21,948 条处理组样本, 5 轮
+[13:02:23] [input] g- 特征 772 列, c- 特征 100 列
+[13:02:23] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[13:02:26] [stats] 行级统计特征 12 列
+[13:02:26] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:02:28] [round_0] 完成 (2.2s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[13:02:28] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[13:02:30] [round_1] 完成 (1.8s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[13:02:30] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:02:32] [round_2] 完成 (2.3s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[13:02:32] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:02:35] [round_3] 完成 (2.8s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[13:02:35] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:02:37] [round_4] 完成 (2.5s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[13:02:37] [pca] 达到 95% 解释方差所需主成分: g=-1 (上限 256), c=65 (上限 99)
+[13:02:38] [config] base             876 维  <- g + c + cond
+[13:02:38] [config] only_g           776 维  <- g + cond
+[13:02:38] [config] only_c           104 维  <- c + cond
+[13:02:38] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[13:02:38] [config] base_stats       888 维  <- g + c + cond + stats
+[13:02:38] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[13:02:38] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 15.8s)
+
+==============================================================================
+2026-12-14 13:05:53 | B 模块 | 特征工程
+==============================================================================
+[13:05:58] 
+[13:05:58] ==============================================================================
+[13:05:58] B 模块 | 特征工程 (build_features.py)
+[13:05:58] ==============================================================================
+[13:05:58] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[13:05:58] [input] 划分: 21,948 条处理组样本, 5 轮
+[13:05:59] [input] g- 特征 772 列, c- 特征 100 列
+[13:05:59] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[13:06:02] [stats] 行级统计特征 12 列
+[13:06:02] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:06:13] [round_0] 完成 (11.1s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[13:06:13] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[13:06:24] [round_1] 完成 (10.9s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[13:06:24] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:06:36] [round_2] 完成 (11.6s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[13:06:36] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:06:46] [round_3] 完成 (10.2s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[13:06:46] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:07:00] [round_4] 完成 (14.5s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[13:07:00] [pca] round_0 完整方差谱: g 772 个分量, c 100 个分量
+[13:07:00] [pca] 达到 95% 解释方差所需主成分: g=549 (共 772), c=65 (共 100)
+[13:07:02] [config] base             876 维  <- g + c + cond
+[13:07:02] [config] only_g           776 维  <- g + cond
+[13:07:02] [config] only_c           104 维  <- c + cond
+[13:07:02] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[13:07:02] [config] base_stats       888 维  <- g + c + cond + stats
+[13:07:02] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[13:07:02] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 63.6s)

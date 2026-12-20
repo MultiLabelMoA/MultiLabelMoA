@@ -1,0 +1,367 @@
+
+==============================================================================
+2026-12-14 12:05:45 | 模块 3 | 三类消融实验
+==============================================================================
+[12:05:49] 
+[12:05:49] ==============================================================================
+[12:05:49] 模块 3 | 消融实验 (run_ablations.py)
+[12:05:49] ==============================================================================
+[12:05:49] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:05:49] [cfg] 采用主实验 mlp 最优超参: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[12:05:49] 
+[12:05:49] ==============================================================================
+[12:05:49] 消融 1 | 特征组合 (6 组配置 × 5 折)
+[12:05:49] ==============================================================================
+[12:05:55]     [round_0] internal=0.021236 outer=0.024881 epochs=24 time=6.2s
+[12:06:00]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:06:05]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[12:06:10]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:06:17]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.8s
+[12:06:17] [feat] base            OOF=0.021898 (28s)
+[12:06:21]     [round_0] internal=0.021577 outer=0.025622 epochs=26 time=4.7s
+[12:06:26]     [round_1] internal=0.019994 outer=0.021453 epochs=27 time=4.8s
+[12:06:31]     [round_2] internal=0.022327 outer=0.019168 epochs=28 time=5.1s
+[12:06:35]     [round_3] internal=0.020506 outer=0.022744 epochs=23 time=4.0s
+[12:06:40]     [round_4] internal=0.023100 outer=0.020820 epochs=28 time=4.9s
+[12:06:40] [feat] only_g          OOF=0.021961 (24s)
+[12:06:46]     [round_0] internal=0.021443 outer=0.026275 epochs=31 time=5.3s
+[12:06:51]     [round_1] internal=0.019986 outer=0.021162 epochs=30 time=5.3s
+[12:06:57]     [round_2] internal=0.020030 outer=0.019545 epochs=35 time=6.0s
+[12:07:02]     [round_3] internal=0.020438 outer=0.020266 epochs=29 time=4.9s
+[12:07:11]     [round_4] internal=0.021437 outer=0.021478 epochs=54 time=9.2s
+[12:07:11] [feat] only_c          OOF=0.021745 (31s)
+[12:07:16]     [round_0] internal=0.021143 outer=0.025111 epochs=26 time=4.6s
+[12:07:21]     [round_1] internal=0.019614 outer=0.021118 epochs=26 time=4.7s
+[12:07:26]     [round_2] internal=0.021214 outer=0.018985 epochs=29 time=5.0s
+[12:07:31]     [round_3] internal=0.020472 outer=0.021586 epochs=28 time=4.9s
+[12:07:36]     [round_4] internal=0.022450 outer=0.020792 epochs=29 time=5.1s
+[12:07:36] [feat] base_pca        OOF=0.021518 (25s)
+[12:07:40]     [round_0] internal=0.021134 outer=0.024807 epochs=25 time=4.5s
+[12:07:45]     [round_1] internal=0.019654 outer=0.021179 epochs=28 time=4.9s
+[12:07:50]     [round_2] internal=0.021300 outer=0.019056 epochs=27 time=4.8s
+[12:07:55]     [round_3] internal=0.020416 outer=0.021735 epochs=26 time=4.6s
+[12:08:00]     [round_4] internal=0.022317 outer=0.020479 epochs=29 time=5.2s
+[12:08:00] [feat] base_stats      OOF=0.021451 (24s)
+[12:08:04]     [round_0] internal=0.021126 outer=0.024525 epochs=25 time=4.3s
+[12:08:09]     [round_1] internal=0.019840 outer=0.021107 epochs=26 time=4.6s
+[12:08:14]     [round_2] internal=0.020832 outer=0.018907 epochs=29 time=5.1s
+[12:08:18]     [round_3] internal=0.020370 outer=0.021946 epochs=23 time=4.1s
+[12:08:23]     [round_4] internal=0.022955 outer=0.020800 epochs=31 time=5.4s
+[12:08:24] [feat] base_pca_stats  OOF=0.021457 (24s)
+[12:08:24] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_features.csv
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 36234 (\N{CJK UNIFIED IDEOGRAPH-8D8A}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 20302 (\N{CJK UNIFIED IDEOGRAPH-4F4E}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 22909 (\N{CJK UNIFIED IDEOGRAPH-597D}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 32452 (\N{CJK UNIFIED IDEOGRAPH-7EC4}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 29305 (\N{CJK UNIFIED IDEOGRAPH-7279}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 24449 (\N{CJK UNIFIED IDEOGRAPH-5F81}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 37197 (\N{CJK UNIFIED IDEOGRAPH-914D}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 32622 (\N{CJK UNIFIED IDEOGRAPH-7F6E}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 30340 (\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 30456 (\N{CJK UNIFIED IDEOGRAPH-76F8}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 23545 (\N{CJK UNIFIED IDEOGRAPH-5BF9}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 36127 (\N{CJK UNIFIED IDEOGRAPH-8D1F}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 26356 (\N{CJK UNIFIED IDEOGRAPH-66F4}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 21512 (\N{CJK UNIFIED IDEOGRAPH-5408}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 28040 (\N{CJK UNIFIED IDEOGRAPH-6D88}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:113: UserWarning: Glyph 34701 (\N{CJK UNIFIED IDEOGRAPH-878D}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 32452 (\N{CJK UNIFIED IDEOGRAPH-7EC4}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 29305 (\N{CJK UNIFIED IDEOGRAPH-7279}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 24449 (\N{CJK UNIFIED IDEOGRAPH-5F81}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 37197 (\N{CJK UNIFIED IDEOGRAPH-914D}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 32622 (\N{CJK UNIFIED IDEOGRAPH-7F6E}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 30340 (\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 36234 (\N{CJK UNIFIED IDEOGRAPH-8D8A}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 20302 (\N{CJK UNIFIED IDEOGRAPH-4F4E}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 22909 (\N{CJK UNIFIED IDEOGRAPH-597D}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 21512 (\N{CJK UNIFIED IDEOGRAPH-5408}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 28040 (\N{CJK UNIFIED IDEOGRAPH-6D88}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 34701 (\N{CJK UNIFIED IDEOGRAPH-878D}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 30456 (\N{CJK UNIFIED IDEOGRAPH-76F8}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 23545 (\N{CJK UNIFIED IDEOGRAPH-5BF9}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 36127 (\N{CJK UNIFIED IDEOGRAPH-8D1F}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py:114: UserWarning: Glyph 26356 (\N{CJK UNIFIED IDEOGRAPH-66F4}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+[12:08:24] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\ablation_features.png
+[12:08:24] 
+[12:08:24] ==============================================================================
+[12:08:24] 消融 2 | 分折策略 (drug_id 分组 vs 随机)
+[12:08:24] ==============================================================================
+[12:08:29]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.5s
+[12:08:33]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:08:39]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.5s
+[12:08:43]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:08:50]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[12:08:50] [split] drug_group   OOF=0.022019
+[12:08:55]     [round_0] internal=0.017336 outer=0.017294 epochs=29 time=5.1s
+[12:09:01]     [round_1] internal=0.017359 outer=0.017262 epochs=29 time=5.1s
+[12:09:06]     [round_2] internal=0.017909 outer=0.017387 epochs=29 time=5.0s
+[12:09:11]     [round_3] internal=0.017455 outer=0.017965 epochs=30 time=5.2s
+[12:09:16]     [round_4] internal=0.017382 outer=0.017507 epochs=28 time=4.9s
+[12:09:16] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\preds\mlp_random_split_oof.npy
+[12:09:16] [split] random       OOF=0.017483
+[12:09:16] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_splits.csv
+[12:09:16] 
+[12:09:16] ==============================================================================
+[12:09:16] 消融 3 | 单任务 vs 多任务辅助标签
+[12:09:16] ==============================================================================
+[12:09:20]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.4s
+[12:09:25]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:09:30]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[12:09:35]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:09:42]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.8s
+[12:09:42] [task] scored     OOF=0.022019
+[12:09:48]     [round_0] internal=0.021082 outer=0.025813 epochs=36 time=6.4s
+[12:09:55]     [round_1] internal=0.019838 outer=0.021305 epochs=36 time=6.4s
+[12:10:02]     [round_2] internal=0.021625 outer=0.019047 epochs=41 time=7.1s
+[12:10:09]     [round_3] internal=0.020461 outer=0.022407 epochs=40 time=7.1s
+[12:10:16]     [round_4] internal=0.022092 outer=0.020655 epochs=38 time=6.7s
+[12:10:16] [task] multitask  OOF=0.021845
+[12:10:16] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_multitask.csv
+[12:10:16] [save] 多任务优于单任务, 已保存其 OOF 与测试预测供后续融合
+[12:10:16] [done] 消融实验完成, 耗时 267.4s
+
+==============================================================================
+2026-12-14 12:49:06 | 模块 3 | 三类消融实验
+==============================================================================
+[12:49:10] 
+[12:49:10] ==============================================================================
+[12:49:10] 模块 3 | 消融实验 (run_ablations.py)
+[12:49:10] ==============================================================================
+[12:49:10] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:49:10] [cfg] 采用主实验 mlp 最优超参: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[12:49:10] 
+[12:49:10] ==============================================================================
+[12:49:10] 消融 1 | 特征组合 (6 组配置 × 5 折)
+[12:49:10] ==============================================================================
+[12:49:16]     [round_0] internal=0.021195 outer=0.025147 epochs=24 time=6.0s
+[12:49:21]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:49:26]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.2s
+[12:49:31]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.5s
+[12:49:37]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.6s
+[12:49:38] [feat] base            OOF=0.021951 (27s)
+[12:49:42]     [round_0] internal=0.021577 outer=0.025622 epochs=26 time=4.6s
+[12:49:47]     [round_1] internal=0.019994 outer=0.021453 epochs=27 time=4.8s
+[12:49:52]     [round_2] internal=0.022327 outer=0.019168 epochs=28 time=4.9s
+[12:49:56]     [round_3] internal=0.020506 outer=0.022744 epochs=23 time=4.0s
+[12:50:01]     [round_4] internal=0.023100 outer=0.020820 epochs=28 time=4.9s
+[12:50:01] [feat] only_g          OOF=0.021961 (23s)
+[12:50:06]     [round_0] internal=0.021443 outer=0.026275 epochs=31 time=5.2s
+[12:50:11]     [round_1] internal=0.019986 outer=0.021162 epochs=30 time=5.1s
+[12:50:17]     [round_2] internal=0.020030 outer=0.019545 epochs=35 time=5.9s
+[12:50:22]     [round_3] internal=0.020438 outer=0.020266 epochs=29 time=5.1s
+[12:50:32]     [round_4] internal=0.021437 outer=0.021478 epochs=54 time=9.3s
+[12:50:32] [feat] only_c          OOF=0.021745 (31s)
+[12:50:36]     [round_0] internal=0.021143 outer=0.025111 epochs=26 time=4.6s
+[12:50:41]     [round_1] internal=0.019614 outer=0.021118 epochs=26 time=4.6s
+[12:50:46]     [round_2] internal=0.021214 outer=0.018985 epochs=29 time=5.1s
+[12:50:51]     [round_3] internal=0.020472 outer=0.021586 epochs=28 time=4.9s
+[12:50:56]     [round_4] internal=0.022450 outer=0.020792 epochs=29 time=5.1s
+[12:50:56] [feat] base_pca        OOF=0.021518 (25s)
+[12:51:01]     [round_0] internal=0.021134 outer=0.024807 epochs=25 time=4.6s
+[12:51:06]     [round_1] internal=0.019654 outer=0.021179 epochs=28 time=4.9s
+[12:51:11]     [round_2] internal=0.021300 outer=0.019056 epochs=27 time=4.8s
+[12:51:15]     [round_3] internal=0.020416 outer=0.021735 epochs=26 time=4.6s
+[12:51:20]     [round_4] internal=0.022317 outer=0.020479 epochs=29 time=4.9s
+[12:51:20] [feat] base_stats      OOF=0.021451 (24s)
+[12:51:25]     [round_0] internal=0.021126 outer=0.024525 epochs=25 time=4.4s
+[12:51:29]     [round_1] internal=0.019840 outer=0.021107 epochs=26 time=4.5s
+[12:51:34]     [round_2] internal=0.020832 outer=0.018907 epochs=29 time=5.1s
+[12:51:39]     [round_3] internal=0.020370 outer=0.021946 epochs=23 time=4.2s
+[12:51:44]     [round_4] internal=0.022955 outer=0.020800 epochs=31 time=5.5s
+[12:51:44] [feat] base_pca_stats  OOF=0.021457 (24s)
+[12:51:44] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_features.csv
+[12:51:45] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\ablation_features.png
+[12:51:45] 
+[12:51:45] ==============================================================================
+[12:51:45] 消融 2 | 分折策略 (drug_id 分组 vs 随机)
+[12:51:45] ==============================================================================
+[12:51:49]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.5s
+[12:51:54]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:51:59]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.3s
+[12:52:04]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:52:11]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.8s
+[12:52:11] [split] drug_group   OOF=0.022019
+[12:52:16]     [round_0] internal=0.017336 outer=0.017294 epochs=29 time=5.1s
+[12:52:21]     [round_1] internal=0.017359 outer=0.017262 epochs=29 time=5.2s
+[12:52:26]     [round_2] internal=0.017909 outer=0.017387 epochs=29 time=5.0s
+[12:52:31]     [round_3] internal=0.017455 outer=0.017965 epochs=30 time=5.2s
+[12:52:36]     [round_4] internal=0.017382 outer=0.017507 epochs=28 time=4.9s
+[12:52:37] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\preds\mlp_random_split_oof.npy
+[12:52:37] [split] random       OOF=0.017483
+[12:52:37] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_splits.csv
+[12:52:37] 
+[12:52:37] ==============================================================================
+[12:52:37] 消融 3 | 单任务 vs 多任务辅助标签
+[12:52:37] ==============================================================================
+[12:52:41]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.4s
+[12:52:46]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.8s
+[12:52:51]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.5s
+[12:52:56]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:53:03]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.8s
+[12:53:03] [task] scored     OOF=0.022019
+[12:53:09]     [round_0] internal=0.021082 outer=0.025813 epochs=36 time=6.6s
+[12:53:16]     [round_1] internal=0.019838 outer=0.021305 epochs=36 time=6.3s
+[12:53:23]     [round_2] internal=0.021625 outer=0.019047 epochs=41 time=7.3s
+[12:53:30]     [round_3] internal=0.020461 outer=0.022407 epochs=40 time=7.0s
+[12:53:37]     [round_4] internal=0.022092 outer=0.020655 epochs=38 time=6.8s
+[12:53:37] [task] multitask  OOF=0.021845
+[12:53:37] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_multitask.csv
+[12:53:37] [save] 多任务优于单任务, 已保存其 OOF 与测试预测供后续融合
+[12:53:37] [done] 消融实验完成, 耗时 266.9s
+
+==============================================================================
+2026-12-14 13:02:44 | 模块 3 | 三类消融实验
+==============================================================================
+[13:02:47] 
+[13:02:47] ==============================================================================
+[13:02:47] 模块 3 | 消融实验 (run_ablations.py)
+[13:02:47] ==============================================================================
+[13:02:47] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:48] [cfg] 采用主实验 mlp 最优超参: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[13:02:48] 
+[13:02:48] ==============================================================================
+[13:02:48] 消融 1 | 特征组合 (6 组配置 × 5 折)
+[13:02:48] ==============================================================================
+Traceback (most recent call last):
+  File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py", line 232, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py", line 220, in main
+    feature_table = ablation_features(folds, y_scored, cfg, device)
+  File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py", line 56, in ablation_features
+    result = common.run_cv(
+        "mlp", cfg, config, folds, y_scored, device=device, collect_test=False, tag=f"feat:{config}"
+    )
+  File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\common.py", line 403, in run_cv
+    set_seed(seed)
+             ^^^^
+NameError: name 'seed' is not defined
+
+==============================================================================
+2026-12-14 13:19:40 | 模块 3 | 三类消融实验
+==============================================================================
+[13:19:44] 
+[13:19:44] ==============================================================================
+[13:19:44] 模块 3 | 消融实验 (run_ablations.py)
+[13:19:44] ==============================================================================
+[13:19:44] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:19:44] [cfg] 采用主实验 mlp 最优超参: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[13:19:44] 
+[13:19:44] ==============================================================================
+[13:19:44] 消融 1 | 特征组合 (6 组配置 × 5 折)
+[13:19:44] ==============================================================================
+[13:19:50]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=6.2s
+[13:19:55]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.8s
+[13:20:00]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.3s
+[13:20:05]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.5s
+[13:20:12]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.6s
+[13:20:12] [feat] base            OOF=0.022019 (28s)
+[13:20:16]     [round_0] internal=0.021577 outer=0.025622 epochs=26 time=4.5s
+[13:20:21]     [round_1] internal=0.019994 outer=0.021453 epochs=27 time=4.8s
+[13:20:26]     [round_2] internal=0.022327 outer=0.019168 epochs=28 time=4.8s
+[13:20:30]     [round_3] internal=0.020506 outer=0.022744 epochs=23 time=4.0s
+[13:20:35]     [round_4] internal=0.023100 outer=0.020820 epochs=28 time=5.0s
+[13:20:35] [feat] only_g          OOF=0.021961 (23s)
+[13:20:40]     [round_0] internal=0.021443 outer=0.026275 epochs=31 time=5.4s
+[13:20:46]     [round_1] internal=0.019986 outer=0.021162 epochs=30 time=5.1s
+[13:20:51]     [round_2] internal=0.020030 outer=0.019545 epochs=35 time=5.9s
+[13:20:56]     [round_3] internal=0.020438 outer=0.020266 epochs=29 time=5.0s
+[13:21:05]     [round_4] internal=0.021437 outer=0.021478 epochs=54 time=9.0s
+[13:21:06] [feat] only_c          OOF=0.021745 (31s)
+[13:21:10]     [round_0] internal=0.021144 outer=0.025116 epochs=26 time=4.7s
+[13:21:15]     [round_1] internal=0.019613 outer=0.021119 epochs=26 time=4.5s
+[13:21:20]     [round_2] internal=0.021157 outer=0.018979 epochs=29 time=5.1s
+[13:21:24]     [round_3] internal=0.020471 outer=0.021630 epochs=26 time=4.5s
+[13:21:31]     [round_4] internal=0.022580 outer=0.021074 epochs=37 time=6.4s
+[13:21:31] [feat] base_pca        OOF=0.021583 (25s)
+[13:21:35]     [round_0] internal=0.021134 outer=0.024807 epochs=25 time=4.4s
+[13:21:40]     [round_1] internal=0.019654 outer=0.021179 epochs=28 time=4.9s
+[13:21:45]     [round_2] internal=0.021300 outer=0.019056 epochs=27 time=4.8s
+[13:21:49]     [round_3] internal=0.020416 outer=0.021735 epochs=26 time=4.4s
+[13:21:54]     [round_4] internal=0.022317 outer=0.020479 epochs=29 time=5.0s
+[13:21:55] [feat] base_stats      OOF=0.021451 (24s)
+[13:21:59]     [round_0] internal=0.021127 outer=0.024520 epochs=25 time=4.4s
+[13:22:04]     [round_1] internal=0.019843 outer=0.021108 epochs=26 time=4.6s
+[13:22:09]     [round_2] internal=0.020821 outer=0.018913 epochs=29 time=5.1s
+[13:22:13]     [round_3] internal=0.020372 outer=0.021945 epochs=23 time=4.1s
+[13:22:18]     [round_4] internal=0.022950 outer=0.020358 epochs=27 time=4.9s
+[13:22:18] [feat] base_pca_stats  OOF=0.021368 (23s)
+[13:22:18] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_features.csv
+[13:22:18] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\ablation_features.png
+[13:22:18] 
+[13:22:18] ==============================================================================
+[13:22:18] 消融 2 | 分折策略 (drug_id 分组 vs 随机)
+[13:22:18] ==============================================================================
+[13:22:23]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.6s
+[13:22:28]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.9s
+[13:22:33]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[13:22:38]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.5s
+[13:22:44]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[13:22:44] [split] drug_group   OOF=0.022019
+[13:22:49]     [round_0] internal=0.017336 outer=0.017294 epochs=29 time=5.0s
+[13:22:55]     [round_1] internal=0.017359 outer=0.017262 epochs=29 time=5.2s
+[13:23:00]     [round_2] internal=0.017909 outer=0.017387 epochs=29 time=5.0s
+[13:23:05]     [round_3] internal=0.017455 outer=0.017965 epochs=30 time=5.2s
+[13:23:10]     [round_4] internal=0.017382 outer=0.017507 epochs=28 time=4.8s
+[13:23:10] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\preds\mlp_random_split_oof.npy
+[13:23:10] [split] random       OOF=0.017483
+[13:23:10] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_splits.csv
+[13:23:10] 
+[13:23:10] ==============================================================================
+[13:23:10] 消融 3 | 单任务 vs 多任务辅助标签
+[13:23:10] ==============================================================================
+[13:23:14]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.2s
+[13:23:19]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[13:23:24]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[13:23:29]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[13:23:35]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[13:23:36] [task] scored     OOF=0.022019
+[13:23:42]     [round_0] internal=0.021082 outer=0.025813 epochs=36 time=6.5s
+[13:23:49]     [round_1] internal=0.019838 outer=0.021305 epochs=36 time=6.4s
+[13:23:56]     [round_2] internal=0.021625 outer=0.019047 epochs=41 time=7.3s
+[13:24:03]     [round_3] internal=0.020461 outer=0.022407 epochs=40 time=6.9s
+[13:24:10]     [round_4] internal=0.022092 outer=0.020655 epochs=38 time=6.8s
+[13:24:10] [task] multitask  OOF=0.021845
+[13:24:10] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_multitask.csv
+[13:24:10] [save] 多任务优于单任务, 已保存其 OOF 与测试预测供后续融合
+[13:24:10] [done] 消融实验完成, 耗时 266.2s

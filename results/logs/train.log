@@ -1,0 +1,546 @@
+
+==============================================================================
+2026-12-14 11:54:00 | C 模块 | 主模型五折训练
+==============================================================================
+[11:54:04] 
+[11:54:04] ==============================================================================
+[11:54:04] C 模块 | 主模型五折训练 (train_main.py)
+[11:54:04] ==============================================================================
+[11:54:04] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[11:54:04] [input] 处理组 21,948 条, 评分标签 206 个
+[11:54:04] 
+[11:54:04] ==============================================================================
+[11:54:04] 模型 lr
+[11:54:04] ==============================================================================
+[11:54:04] [cfg] lr 固定配置: {'lr': 0.001, 'weight_decay': 0.0001}
+[11:54:04] [fit] lr 开始 5 折训练 (epochs<=80)
+[11:54:11]     [round_0] internal=0.065604 outer=0.068506 epochs=80 time=7.2s
+[11:54:17]     [round_1] internal=0.065103 outer=0.065304 epochs=80 time=5.5s
+[11:54:22]     [round_2] internal=0.065300 outer=0.064615 epochs=80 time=5.2s
+[11:54:28]     [round_3] internal=0.065051 outer=0.065329 epochs=80 time=5.5s
+[11:54:33]     [round_4] internal=0.067845 outer=0.066508 epochs=80 time=5.3s
+[11:54:33] [done] lr: 参数量 180,662, fold 均值 0.066052±0.001370, OOF 0.066060, 单折均时 5.8s
+[11:54:33] 
+[11:54:33] ==============================================================================
+[11:54:33] 模型 mlp
+[11:54:33] ==============================================================================
+[11:54:37]     [round_0] internal=0.021141 outer=0.025487 epochs=20 time=3.7s
+[11:54:41]     [round_1] internal=0.019665 outer=0.021362 epochs=22 time=4.0s
+[11:54:46]     [round_2] internal=0.021611 outer=0.019142 epochs=26 time=4.6s
+[11:54:49]     [round_3] internal=0.020523 outer=0.022224 epochs=21 time=3.8s
+[11:54:54]     [round_4] internal=0.022838 outer=0.020935 epochs=26 time=4.6s
+[11:54:54]   [tune] mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.021156 outer=0.021830 (21s)
+[11:54:58]     [round_0] internal=0.021547 outer=0.024863 epochs=20 time=3.7s
+[11:55:01]     [round_1] internal=0.019704 outer=0.021506 epochs=17 time=3.2s
+[11:55:05]     [round_2] internal=0.021627 outer=0.019251 epochs=23 time=4.3s
+[11:55:08]     [round_3] internal=0.021231 outer=0.023280 epochs=14 time=2.7s
+[11:55:11]     [round_4] internal=0.023550 outer=0.021214 epochs=18 time=3.4s
+[11:55:11]   [tune] mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.021532 outer=0.022023 (17s)
+[11:55:16]     [round_0] internal=0.021747 outer=0.026342 epochs=24 time=4.4s
+[11:55:20]     [round_1] internal=0.020126 outer=0.021738 epochs=22 time=4.0s
+[11:55:24]     [round_2] internal=0.021733 outer=0.019372 epochs=22 time=4.1s
+[11:55:28]     [round_3] internal=0.021076 outer=0.022394 epochs=21 time=3.9s
+[11:55:33]     [round_4] internal=0.022611 outer=0.021743 epochs=30 time=5.5s
+[11:55:33]   [tune] mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.021459 outer=0.022318 (22s)
+[11:55:38]     [round_0] internal=0.021839 outer=0.025806 epochs=30 time=5.2s
+[11:55:44]     [round_1] internal=0.020764 outer=0.022156 epochs=30 time=5.4s
+[11:55:49]     [round_2] internal=0.023199 outer=0.020691 epochs=30 time=5.2s
+[11:55:54]     [round_3] internal=0.021838 outer=0.023415 epochs=30 time=5.3s
+[11:55:59]     [round_4] internal=0.024941 outer=0.022126 epochs=30 time=5.1s
+[11:55:59]   [tune] mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.022516 outer=0.022839 (26s)
+[11:55:59]   [tune] mlp 最优配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} (internal=0.021156)
+[11:55:59] [fit] mlp 开始 5 折训练 (epochs<=80)
+[11:56:04]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.3s
+[11:56:08]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[11:56:14]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[11:56:18]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[11:56:25]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=7.0s
+[11:56:26] [done] mlp: 参数量 1,084,622, fold 均值 0.022019±0.002039, OOF 0.022019, 单折均时 5.2s
+[11:56:26] 
+[11:56:26] ==============================================================================
+[11:56:26] 模型 res_mlp
+[11:56:26] ==============================================================================
+[11:56:29]     [round_0] internal=0.021331 outer=0.025516 epochs=15 time=3.5s
+[11:56:33]     [round_1] internal=0.019537 outer=0.021312 epochs=15 time=3.6s
+[11:56:36]     [round_2] internal=0.022274 outer=0.019296 epochs=14 time=3.4s
+[11:56:40]     [round_3] internal=0.020574 outer=0.022378 epochs=15 time=3.6s
+[11:56:43]     [round_4] internal=0.020302 outer=0.020407 epochs=14 time=3.2s
+[11:56:43]   [tune] res_mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.020804 outer=0.021782 (17s)
+[11:56:46]     [round_0] internal=0.021469 outer=0.025962 epochs=10 time=2.8s
+[11:56:49]     [round_1] internal=0.019728 outer=0.021564 epochs=12 time=3.2s
+[11:56:53]     [round_2] internal=0.021862 outer=0.019112 epochs=14 time=3.8s
+[11:56:56]     [round_3] internal=0.020616 outer=0.022424 epochs=12 time=3.2s
+[11:56:59]     [round_4] internal=0.020672 outer=0.020702 epochs=11 time=3.1s
+[11:56:59]   [tune] res_mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.020869 outer=0.021953 (16s)
+[11:57:02]     [round_0] internal=0.021207 outer=0.025032 epochs=12 time=3.3s
+[11:57:06]     [round_1] internal=0.019780 outer=0.021225 epochs=13 time=3.5s
+[11:57:09]     [round_2] internal=0.021897 outer=0.019124 epochs=14 time=3.7s
+[11:57:13]     [round_3] internal=0.020552 outer=0.022475 epochs=12 time=3.2s
+[11:57:16]     [round_4] internal=0.020260 outer=0.020632 epochs=14 time=3.7s
+[11:57:16]   [tune] res_mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.020739 outer=0.021697 (17s)
+[11:57:21]     [round_0] internal=0.021131 outer=0.024517 epochs=19 time=4.6s
+[11:57:26]     [round_1] internal=0.019765 outer=0.021213 epochs=20 time=4.8s
+[11:57:31]     [round_2] internal=0.022015 outer=0.019195 epochs=22 time=5.2s
+[11:57:35]     [round_3] internal=0.020605 outer=0.022611 epochs=17 time=4.1s
+[11:57:40]     [round_4] internal=0.020907 outer=0.020302 epochs=20 time=4.8s
+[11:57:40]   [tune] res_mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.020885 outer=0.021568 (23s)
+[11:57:40]   [tune] res_mlp 最优配置: {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} (internal=0.020739)
+[11:57:40] [fit] res_mlp 开始 5 折训练 (epochs<=80)
+[11:57:44]     [round_0] internal=0.021207 outer=0.025032 epochs=17 time=4.5s
+[11:57:49]     [round_1] internal=0.019780 outer=0.021225 epochs=18 time=4.7s
+[11:57:54]     [round_2] internal=0.021897 outer=0.019124 epochs=19 time=5.0s
+[11:57:59]     [round_3] internal=0.020552 outer=0.022475 epochs=17 time=4.5s
+[11:58:03]     [round_4] internal=0.020260 outer=0.020632 epochs=19 time=4.9s
+[11:58:04] [done] res_mlp: 参数量 5,322,958, fold 均值 0.021697±0.001985, OOF 0.021697, 单折均时 4.7s
+[11:58:04] 
+[11:58:04] ==============================================================================
+[11:58:04] 模型 proj_1dcnn
+[11:58:04] ==============================================================================
+[11:58:09]     [round_0] internal=0.020996 outer=0.024952 epochs=30 time=5.5s
+[11:58:14]     [round_1] internal=0.019435 outer=0.021045 epochs=30 time=5.0s
+[11:58:19]     [round_2] internal=0.021852 outer=0.019332 epochs=30 time=5.2s
+[11:58:24]     [round_3] internal=0.020353 outer=0.021933 epochs=30 time=5.1s
+[11:58:30]     [round_4] internal=0.024155 outer=0.020099 epochs=30 time=5.2s
+[11:58:30]   [tune] proj_1dcnn cfg0 {'lr': 0.001, 'dropout': 0.2} -> internal=0.021358 outer=0.021472 (26s)
+[11:58:35]     [round_0] internal=0.021162 outer=0.025903 epochs=30 time=5.1s
+[11:58:40]     [round_1] internal=0.019793 outer=0.021144 epochs=30 time=5.2s
+[11:58:45]     [round_2] internal=0.022165 outer=0.019498 epochs=30 time=5.1s
+[11:58:50]     [round_3] internal=0.020343 outer=0.022776 epochs=30 time=5.2s
+[11:58:55]     [round_4] internal=0.024476 outer=0.020235 epochs=30 time=5.1s
+[11:58:55]   [tune] proj_1dcnn cfg1 {'lr': 0.001, 'dropout': 0.4} -> internal=0.021588 outer=0.021911 (26s)
+[11:59:01]     [round_0] internal=0.022527 outer=0.026330 epochs=30 time=5.1s
+[11:59:06]     [round_1] internal=0.022013 outer=0.022577 epochs=30 time=5.1s
+[11:59:11]     [round_2] internal=0.023881 outer=0.021924 epochs=30 time=5.1s
+[11:59:16]     [round_3] internal=0.022261 outer=0.024232 epochs=30 time=5.0s
+[11:59:21]     [round_4] internal=0.026356 outer=0.022268 epochs=30 time=5.2s
+[11:59:21]   [tune] proj_1dcnn cfg2 {'lr': 0.0005, 'dropout': 0.2} -> internal=0.023407 outer=0.023466 (26s)
+[11:59:26]     [round_0] internal=0.022760 outer=0.026376 epochs=30 time=5.2s
+[11:59:31]     [round_1] internal=0.022429 outer=0.022784 epochs=30 time=5.1s
+[11:59:36]     [round_2] internal=0.024255 outer=0.022376 epochs=30 time=5.1s
+[11:59:42]     [round_3] internal=0.022658 outer=0.024304 epochs=30 time=5.2s
+[11:59:47]     [round_4] internal=0.026270 outer=0.022375 epochs=30 time=5.2s
+[11:59:47]   [tune] proj_1dcnn cfg3 {'lr': 0.0005, 'dropout': 0.4} -> internal=0.023675 outer=0.023643 (26s)
+[11:59:47]   [tune] proj_1dcnn 最优配置: {'lr': 0.001, 'dropout': 0.2} (internal=0.021358)
+[11:59:47] [fit] proj_1dcnn 开始 5 折训练 (epochs<=80)
+[11:59:54]     [round_0] internal=0.020960 outer=0.024894 epochs=44 time=7.6s
+[12:00:03]     [round_1] internal=0.019317 outer=0.020985 epochs=48 time=8.2s
+[12:00:11]     [round_2] internal=0.020998 outer=0.019035 epochs=49 time=8.3s
+[12:00:19]     [round_3] internal=0.020220 outer=0.021351 epochs=45 time=7.8s
+[12:00:26]     [round_4] internal=0.023941 outer=0.020078 epochs=45 time=7.6s
+[12:00:27] [done] proj_1dcnn: 参数量 1,001,166, fold 均值 0.021269±0.001982, OOF 0.021268, 单折均时 7.9s
+[12:00:27] 
+[12:00:27] ==============================================================================
+[12:00:27] 模型 direct_1dcnn
+[12:00:27] ==============================================================================
+[12:00:27] [cfg] direct_1dcnn 固定配置: {'lr': 0.001, 'dropout': 0.3}
+[12:00:27] [fit] direct_1dcnn 开始 5 折训练 (epochs<=80)
+[12:01:01]     [round_0] internal=0.022163 outer=0.028141 epochs=51 time=34.2s
+[12:01:54]     [round_1] internal=0.021222 outer=0.022171 epochs=80 time=53.2s
+[12:03:05]     [round_2] internal=0.023132 outer=0.021102 epochs=75 time=71.0s
+[12:04:24]     [round_3] internal=0.021604 outer=0.023355 epochs=80 time=78.9s
+[12:05:43]     [round_4] internal=0.023927 outer=0.021611 epochs=80 time=78.7s
+[12:05:43] [done] direct_1dcnn: 参数量 62,286, fold 均值 0.023276±0.002545, OOF 0.023276, 单折均时 63.2s
+[12:05:43] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[12:05:43] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 22343 (\N{CJK UNIFIED IDEOGRAPH-5747}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 20027 (\N{CJK UNIFIED IDEOGRAPH-4E3B}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 27169 (\N{CJK UNIFIED IDEOGRAPH-6A21}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 22411 (\N{CJK UNIFIED IDEOGRAPH-578B}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 35757 (\N{CJK UNIFIED IDEOGRAPH-8BAD}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 32451 (\N{CJK UNIFIED IDEOGRAPH-7EC3}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 20869 (\N{CJK UNIFIED IDEOGRAPH-5185}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 37096 (\N{CJK UNIFIED IDEOGRAPH-90E8}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 39564 (\N{CJK UNIFIED IDEOGRAPH-9A8C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 35777 (\N{CJK UNIFIED IDEOGRAPH-8BC1}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 25439 (\N{CJK UNIFIED IDEOGRAPH-635F}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 22833 (\N{CJK UNIFIED IDEOGRAPH-5931}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 26354 (\N{CJK UNIFIED IDEOGRAPH-66F2}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 32447 (\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 32454 (\N{CJK UNIFIED IDEOGRAPH-7EC6}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 21508 (\N{CJK UNIFIED IDEOGRAPH-5404}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 25240 (\N{CJK UNIFIED IDEOGRAPH-6298}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:160: UserWarning: Glyph 31895 (\N{CJK UNIFIED IDEOGRAPH-7C97}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 22343 (\N{CJK UNIFIED IDEOGRAPH-5747}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 20027 (\N{CJK UNIFIED IDEOGRAPH-4E3B}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 27169 (\N{CJK UNIFIED IDEOGRAPH-6A21}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 22411 (\N{CJK UNIFIED IDEOGRAPH-578B}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 35757 (\N{CJK UNIFIED IDEOGRAPH-8BAD}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 32451 (\N{CJK UNIFIED IDEOGRAPH-7EC3}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 20869 (\N{CJK UNIFIED IDEOGRAPH-5185}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 37096 (\N{CJK UNIFIED IDEOGRAPH-90E8}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 39564 (\N{CJK UNIFIED IDEOGRAPH-9A8C}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 35777 (\N{CJK UNIFIED IDEOGRAPH-8BC1}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 25439 (\N{CJK UNIFIED IDEOGRAPH-635F}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 22833 (\N{CJK UNIFIED IDEOGRAPH-5931}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 26354 (\N{CJK UNIFIED IDEOGRAPH-66F2}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 32447 (\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 32454 (\N{CJK UNIFIED IDEOGRAPH-7EC6}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 21508 (\N{CJK UNIFIED IDEOGRAPH-5404}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 25240 (\N{CJK UNIFIED IDEOGRAPH-6298}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py:161: UserWarning: Glyph 31895 (\N{CJK UNIFIED IDEOGRAPH-7C97}) missing from font(s) DejaVu Sans.
+  fig.savefig(path, dpi=150)
+[12:05:44] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[12:05:44] [done] C 模块完成, 耗时 700.0s
+
+==============================================================================
+2026-12-14 12:36:31 | C 模块 | 主模型五折训练
+==============================================================================
+[12:36:35] 
+[12:36:35] ==============================================================================
+[12:36:35] C 模块 | 主模型五折训练 (train_main.py)
+[12:36:35] ==============================================================================
+[12:36:35] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:36:35] [input] 处理组 21,948 条, 评分标签 206 个
+[12:36:35] 
+[12:36:35] ==============================================================================
+[12:36:35] 模型 lr
+[12:36:35] ==============================================================================
+[12:36:35] [cfg] lr 复用配置: {'lr': 0.01, 'weight_decay': 0.01}
+[12:36:35] [fit] lr 开始 5 折训练 (epochs<=80)
+[12:36:44]     [round_0] internal=0.024665 outer=0.035246 epochs=107 time=8.9s
+[12:36:51]     [round_1] internal=0.022940 outer=0.023987 epochs=104 time=6.8s
+[12:36:57]     [round_2] internal=0.024530 outer=0.022502 epochs=91 time=6.1s
+[12:37:03]     [round_3] internal=0.024581 outer=0.024828 epochs=91 time=6.1s
+[12:37:08]     [round_4] internal=0.027737 outer=0.025764 epochs=69 time=4.8s
+[12:37:08] [done] lr: 参数量 180,662, fold 均值 0.026465±0.004519, OOF 0.026483, 单折均时 6.5s
+[12:37:08] 
+[12:37:08] ==============================================================================
+[12:37:08] 模型 mlp
+[12:37:08] ==============================================================================
+[12:37:12]     [round_0] internal=0.021141 outer=0.025487 epochs=20 time=3.7s
+[12:37:16]     [round_1] internal=0.019665 outer=0.021362 epochs=22 time=3.8s
+[12:37:20]     [round_2] internal=0.021611 outer=0.019142 epochs=26 time=4.6s
+[12:37:24]     [round_3] internal=0.020523 outer=0.022224 epochs=21 time=3.7s
+[12:37:29]     [round_4] internal=0.022838 outer=0.020935 epochs=26 time=4.5s
+[12:37:29]   [tune] mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.021156 outer=0.021830 (20s)
+[12:37:32]     [round_0] internal=0.021547 outer=0.024863 epochs=20 time=3.9s
+[12:37:36]     [round_1] internal=0.019704 outer=0.021506 epochs=17 time=3.2s
+[12:37:40]     [round_2] internal=0.021627 outer=0.019251 epochs=23 time=4.3s
+[12:37:43]     [round_3] internal=0.021231 outer=0.023280 epochs=14 time=2.7s
+[12:37:46]     [round_4] internal=0.023550 outer=0.021214 epochs=18 time=3.3s
+[12:37:46]   [tune] mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.021532 outer=0.022023 (17s)
+[12:37:50]     [round_0] internal=0.021747 outer=0.026342 epochs=24 time=4.5s
+[12:37:54]     [round_1] internal=0.020126 outer=0.021738 epochs=22 time=4.0s
+[12:37:59]     [round_2] internal=0.021733 outer=0.019372 epochs=22 time=4.1s
+[12:38:02]     [round_3] internal=0.021076 outer=0.022394 epochs=21 time=3.9s
+[12:38:08]     [round_4] internal=0.022611 outer=0.021743 epochs=30 time=5.5s
+[12:38:08]   [tune] mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.021459 outer=0.022318 (22s)
+[12:38:13]     [round_0] internal=0.021839 outer=0.025806 epochs=30 time=5.1s
+[12:38:18]     [round_1] internal=0.020764 outer=0.022156 epochs=30 time=5.2s
+[12:38:24]     [round_2] internal=0.023199 outer=0.020691 epochs=30 time=5.2s
+[12:38:29]     [round_3] internal=0.021838 outer=0.023415 epochs=30 time=5.1s
+[12:38:34]     [round_4] internal=0.024941 outer=0.022126 epochs=30 time=5.0s
+[12:38:34]   [tune] mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.022516 outer=0.022839 (26s)
+[12:38:34]   [tune] mlp 最优配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} (internal=0.021156)
+[12:38:34] [fit] mlp 开始 5 折训练 (epochs<=80)
+[12:38:38]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.5s
+[12:38:43]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:38:48]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.5s
+[12:38:53]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:39:00]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[12:39:00] [done] mlp: 参数量 1,084,622, fold 均值 0.022019±0.002039, OOF 0.022019, 单折均时 5.2s
+[12:39:00] 
+[12:39:00] ==============================================================================
+[12:39:00] 模型 res_mlp
+[12:39:00] ==============================================================================
+[12:39:04]     [round_0] internal=0.021331 outer=0.025516 epochs=15 time=3.6s
+[12:39:07]     [round_1] internal=0.019537 outer=0.021312 epochs=15 time=3.5s
+[12:39:10]     [round_2] internal=0.022274 outer=0.019296 epochs=14 time=3.3s
+[12:39:14]     [round_3] internal=0.020574 outer=0.022378 epochs=15 time=3.5s
+[12:39:17]     [round_4] internal=0.020302 outer=0.020407 epochs=14 time=3.3s
+[12:39:17]   [tune] res_mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.020804 outer=0.021782 (17s)
+[12:39:20]     [round_0] internal=0.021469 outer=0.025962 epochs=10 time=2.9s
+[12:39:23]     [round_1] internal=0.019728 outer=0.021564 epochs=12 time=3.4s
+[12:39:27]     [round_2] internal=0.021862 outer=0.019112 epochs=14 time=3.9s
+[12:39:31]     [round_3] internal=0.020616 outer=0.022424 epochs=12 time=3.3s
+[12:39:34]     [round_4] internal=0.020672 outer=0.020702 epochs=11 time=3.1s
+[12:39:34]   [tune] res_mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.020869 outer=0.021953 (17s)
+[12:39:37]     [round_0] internal=0.021207 outer=0.025032 epochs=12 time=3.3s
+[12:39:41]     [round_1] internal=0.019780 outer=0.021225 epochs=13 time=3.6s
+[12:39:45]     [round_2] internal=0.021897 outer=0.019124 epochs=14 time=3.9s
+[12:39:48]     [round_3] internal=0.020552 outer=0.022475 epochs=12 time=3.4s
+[12:39:52]     [round_4] internal=0.020260 outer=0.020632 epochs=14 time=3.9s
+[12:39:52]   [tune] res_mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.020739 outer=0.021697 (18s)
+[12:39:57]     [round_0] internal=0.021131 outer=0.024517 epochs=19 time=4.7s
+[12:40:01]     [round_1] internal=0.019765 outer=0.021213 epochs=20 time=4.7s
+[12:40:07]     [round_2] internal=0.022015 outer=0.019195 epochs=22 time=5.2s
+[12:40:11]     [round_3] internal=0.020605 outer=0.022611 epochs=17 time=4.0s
+[12:40:15]     [round_4] internal=0.020907 outer=0.020302 epochs=20 time=4.7s
+[12:40:15]   [tune] res_mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.020885 outer=0.021568 (23s)
+[12:40:15]   [tune] res_mlp 最优配置: {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} (internal=0.020739)
+[12:40:15] [fit] res_mlp 开始 5 折训练 (epochs<=80)
+[12:40:20]     [round_0] internal=0.021207 outer=0.025032 epochs=17 time=4.7s
+[12:40:25]     [round_1] internal=0.019780 outer=0.021225 epochs=18 time=5.0s
+[12:40:30]     [round_2] internal=0.021897 outer=0.019124 epochs=19 time=5.2s
+[12:40:35]     [round_3] internal=0.020552 outer=0.022475 epochs=17 time=4.7s
+[12:40:40]     [round_4] internal=0.020260 outer=0.020632 epochs=19 time=5.2s
+[12:40:40] [done] res_mlp: 参数量 5,322,958, fold 均值 0.021697±0.001985, OOF 0.021697, 单折均时 4.9s
+[12:40:40] 
+[12:40:40] ==============================================================================
+[12:40:40] 模型 proj_1dcnn
+[12:40:40] ==============================================================================
+[12:40:46]     [round_0] internal=0.020996 outer=0.024952 epochs=30 time=5.5s
+[12:40:51]     [round_1] internal=0.019435 outer=0.021045 epochs=30 time=5.2s
+[12:40:56]     [round_2] internal=0.021852 outer=0.019332 epochs=30 time=5.2s
+[12:41:01]     [round_3] internal=0.020353 outer=0.021933 epochs=30 time=5.2s
+[12:41:07]     [round_4] internal=0.024155 outer=0.020099 epochs=30 time=5.2s
+[12:41:07]   [tune] proj_1dcnn cfg0 {'lr': 0.001, 'dropout': 0.2} -> internal=0.021358 outer=0.021472 (26s)
+[12:41:12]     [round_0] internal=0.021162 outer=0.025903 epochs=30 time=5.1s
+[12:41:17]     [round_1] internal=0.019793 outer=0.021144 epochs=30 time=5.2s
+[12:41:22]     [round_2] internal=0.022165 outer=0.019498 epochs=30 time=5.2s
+[12:41:27]     [round_3] internal=0.020343 outer=0.022776 epochs=30 time=5.2s
+[12:41:32]     [round_4] internal=0.024476 outer=0.020235 epochs=30 time=5.2s
+[12:41:32]   [tune] proj_1dcnn cfg1 {'lr': 0.001, 'dropout': 0.4} -> internal=0.021588 outer=0.021911 (26s)
+[12:41:38]     [round_0] internal=0.022527 outer=0.026330 epochs=30 time=5.2s
+[12:41:43]     [round_1] internal=0.022013 outer=0.022577 epochs=30 time=5.2s
+[12:41:48]     [round_2] internal=0.023881 outer=0.021924 epochs=30 time=5.2s
+[12:41:53]     [round_3] internal=0.022261 outer=0.024232 epochs=30 time=5.2s
+[12:41:58]     [round_4] internal=0.026356 outer=0.022268 epochs=30 time=5.1s
+[12:41:58]   [tune] proj_1dcnn cfg2 {'lr': 0.0005, 'dropout': 0.2} -> internal=0.023407 outer=0.023466 (26s)
+[12:42:04]     [round_0] internal=0.022760 outer=0.026376 epochs=30 time=5.3s
+[12:42:09]     [round_1] internal=0.022429 outer=0.022784 epochs=30 time=5.3s
+[12:42:14]     [round_2] internal=0.024255 outer=0.022376 epochs=30 time=5.2s
+[12:42:19]     [round_3] internal=0.022658 outer=0.024304 epochs=30 time=5.3s
+[12:42:24]     [round_4] internal=0.026270 outer=0.022375 epochs=30 time=5.2s
+[12:42:24]   [tune] proj_1dcnn cfg3 {'lr': 0.0005, 'dropout': 0.4} -> internal=0.023675 outer=0.023643 (26s)
+[12:42:24]   [tune] proj_1dcnn 最优配置: {'lr': 0.001, 'dropout': 0.2} (internal=0.021358)
+[12:42:24] [fit] proj_1dcnn 开始 5 折训练 (epochs<=80)
+[12:42:32]     [round_0] internal=0.020960 outer=0.024894 epochs=44 time=7.7s
+[12:42:40]     [round_1] internal=0.019317 outer=0.020985 epochs=48 time=8.1s
+[12:42:49]     [round_2] internal=0.020998 outer=0.019035 epochs=49 time=8.3s
+[12:42:56]     [round_3] internal=0.020220 outer=0.021351 epochs=45 time=7.6s
+[12:43:04]     [round_4] internal=0.023941 outer=0.020078 epochs=45 time=7.6s
+[12:43:04] [done] proj_1dcnn: 参数量 1,001,166, fold 均值 0.021269±0.001982, OOF 0.021268, 单折均时 7.9s
+[12:43:04] 
+[12:43:04] ==============================================================================
+[12:43:04] 模型 direct_1dcnn
+[12:43:04] ==============================================================================
+[12:43:04] [cfg] direct_1dcnn 复用配置: {'lr': 0.001, 'dropout': 0.3}
+[12:43:04] [fit] direct_1dcnn 开始 5 折训练 (epochs<=80)
+[12:43:53]     [round_0] internal=0.022163 outer=0.028141 epochs=51 time=48.9s
+[12:45:12]     [round_1] internal=0.021222 outer=0.022171 epochs=80 time=79.0s
+[12:46:26]     [round_2] internal=0.023132 outer=0.021102 epochs=75 time=74.0s
+[12:47:45]     [round_3] internal=0.021604 outer=0.023355 epochs=80 time=78.9s
+[12:49:04]     [round_4] internal=0.023927 outer=0.021611 epochs=80 time=78.9s
+[12:49:04] [done] direct_1dcnn: 参数量 62,286, fold 均值 0.023276±0.002545, OOF 0.023276, 单折均时 71.9s
+[12:49:04] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[12:49:04] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[12:49:04] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[12:49:05] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[12:49:05] [done] C 模块完成, 耗时 750.3s
+
+==============================================================================
+2026-12-14 13:02:39 | C 模块 | 主模型五折训练
+==============================================================================
+[13:02:43] 
+[13:02:43] ==============================================================================
+[13:02:43] C 模块 | 主模型五折训练 (train_main.py)
+[13:02:43] ==============================================================================
+[13:02:43] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:43] [input] 处理组 21,948 条, 评分标签 206 个
+[13:02:43] 
+[13:02:43] ==============================================================================
+[13:02:43] 模型 lr
+[13:02:43] ==============================================================================
+[13:02:43] [cfg] lr 复用配置: {'lr': 0.01, 'weight_decay': 0.01}
+[13:02:43] [fit] lr 开始 5 折训练 (epochs<=80)
+Traceback (most recent call last):
+  File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py", line 379, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py", line 301, in main
+    result = common.run_cv(
+        model_name,
+    ...<6 lines>...
+        tag=model_name,
+    )
+  File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\common.py", line 403, in run_cv
+    set_seed(seed)
+             ^^^^
+NameError: name 'seed' is not defined
+
+==============================================================================
+2026-12-14 13:07:03 | C 模块 | 主模型五折训练
+==============================================================================
+[13:07:07] 
+[13:07:07] ==============================================================================
+[13:07:07] C 模块 | 主模型五折训练 (train_main.py)
+[13:07:07] ==============================================================================
+[13:07:07] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:07:07] [input] 处理组 21,948 条, 评分标签 206 个
+[13:07:07] 
+[13:07:07] ==============================================================================
+[13:07:07] 模型 lr
+[13:07:07] ==============================================================================
+[13:07:07] [cfg] lr 复用配置: {'lr': 0.01, 'weight_decay': 0.01}
+[13:07:07] [fit] lr 开始 5 折训练 (epochs<=80)
+[13:07:16]     [round_0] internal=0.024704 outer=0.035485 epochs=97 time=8.7s
+[13:07:23]     [round_1] internal=0.022940 outer=0.023987 epochs=104 time=7.0s
+[13:07:29]     [round_2] internal=0.024530 outer=0.022502 epochs=91 time=6.1s
+[13:07:35]     [round_3] internal=0.024581 outer=0.024828 epochs=91 time=6.1s
+[13:07:40]     [round_4] internal=0.027737 outer=0.025764 epochs=69 time=4.6s
+[13:07:40] [done] lr: 参数量 180,662, fold 均值 0.026513±0.004612, OOF 0.026531, 单折均时 6.5s
+[13:07:40] 
+[13:07:40] ==============================================================================
+[13:07:40] 模型 mlp
+[13:07:40] ==============================================================================
+[13:07:43]     [round_0] internal=0.021141 outer=0.025487 epochs=20 time=3.5s
+[13:07:47]     [round_1] internal=0.019665 outer=0.021362 epochs=22 time=3.8s
+[13:07:52]     [round_2] internal=0.021611 outer=0.019142 epochs=26 time=4.6s
+[13:07:55]     [round_3] internal=0.020523 outer=0.022224 epochs=21 time=3.7s
+[13:08:00]     [round_4] internal=0.022838 outer=0.020935 epochs=26 time=4.5s
+[13:08:00]   [tune] mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.021156 outer=0.021830 (20s)
+[13:08:04]     [round_0] internal=0.021547 outer=0.024863 epochs=20 time=3.8s
+[13:08:07]     [round_1] internal=0.019704 outer=0.021506 epochs=17 time=3.4s
+[13:08:11]     [round_2] internal=0.021627 outer=0.019251 epochs=23 time=4.5s
+[13:08:14]     [round_3] internal=0.021231 outer=0.023280 epochs=14 time=2.8s
+[13:08:18]     [round_4] internal=0.023550 outer=0.021214 epochs=18 time=3.5s
+[13:08:18]   [tune] mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.021532 outer=0.022023 (18s)
+[13:08:22]     [round_0] internal=0.021747 outer=0.026342 epochs=24 time=4.7s
+[13:08:27]     [round_1] internal=0.020126 outer=0.021738 epochs=22 time=4.3s
+[13:08:31]     [round_2] internal=0.021733 outer=0.019372 epochs=22 time=4.3s
+[13:08:35]     [round_3] internal=0.021076 outer=0.022394 epochs=21 time=4.0s
+[13:08:41]     [round_4] internal=0.022611 outer=0.021743 epochs=30 time=5.9s
+[13:08:41]   [tune] mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.021459 outer=0.022318 (23s)
+[13:08:46]     [round_0] internal=0.021839 outer=0.025806 epochs=30 time=5.1s
+[13:08:51]     [round_1] internal=0.020764 outer=0.022156 epochs=30 time=5.2s
+[13:08:57]     [round_2] internal=0.023199 outer=0.020691 epochs=30 time=5.3s
+[13:09:02]     [round_3] internal=0.021838 outer=0.023415 epochs=30 time=5.1s
+[13:09:07]     [round_4] internal=0.024941 outer=0.022126 epochs=30 time=5.2s
+[13:09:07]   [tune] mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.022516 outer=0.022839 (26s)
+[13:09:07]   [tune] mlp 最优配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} (internal=0.021156)
+[13:09:07] [fit] mlp 开始 5 折训练 (epochs<=80)
+[13:09:11]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.4s
+[13:09:16]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.8s
+[13:09:21]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.3s
+[13:09:26]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[13:09:33]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.6s
+[13:09:33] [done] mlp: 参数量 1,084,622, fold 均值 0.022019±0.002039, OOF 0.022019, 单折均时 5.1s
+[13:09:33] 
+[13:09:33] ==============================================================================
+[13:09:33] 模型 res_mlp
+[13:09:33] ==============================================================================
+[13:09:36]     [round_0] internal=0.021331 outer=0.025516 epochs=15 time=3.5s
+[13:09:40]     [round_1] internal=0.019537 outer=0.021312 epochs=15 time=3.6s
+[13:09:43]     [round_2] internal=0.022274 outer=0.019296 epochs=14 time=3.4s
+[13:09:47]     [round_3] internal=0.020574 outer=0.022378 epochs=15 time=3.7s
+[13:09:51]     [round_4] internal=0.020302 outer=0.020407 epochs=14 time=3.5s
+[13:09:51]   [tune] res_mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.020804 outer=0.021782 (18s)
+[13:09:54]     [round_0] internal=0.021469 outer=0.025962 epochs=10 time=2.9s
+[13:09:57]     [round_1] internal=0.019728 outer=0.021564 epochs=12 time=3.4s
+[13:10:01]     [round_2] internal=0.021862 outer=0.019112 epochs=14 time=3.9s
+[13:10:04]     [round_3] internal=0.020616 outer=0.022424 epochs=12 time=3.4s
+[13:10:07]     [round_4] internal=0.020672 outer=0.020702 epochs=11 time=3.2s
+[13:10:07]   [tune] res_mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.020869 outer=0.021953 (17s)
+[13:10:11]     [round_0] internal=0.021207 outer=0.025032 epochs=12 time=3.4s
+[13:10:14]     [round_1] internal=0.019780 outer=0.021225 epochs=13 time=3.6s
+[13:10:18]     [round_2] internal=0.021897 outer=0.019124 epochs=14 time=4.0s
+[13:10:22]     [round_3] internal=0.020552 outer=0.022475 epochs=12 time=3.4s
+[13:10:26]     [round_4] internal=0.020260 outer=0.020632 epochs=14 time=4.0s
+[13:10:26]   [tune] res_mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.020739 outer=0.021697 (18s)
+[13:10:30]     [round_0] internal=0.021131 outer=0.024517 epochs=19 time=4.4s
+[13:10:35]     [round_1] internal=0.019765 outer=0.021213 epochs=20 time=4.8s
+[13:10:40]     [round_2] internal=0.022015 outer=0.019195 epochs=22 time=5.2s
+[13:10:44]     [round_3] internal=0.020605 outer=0.022611 epochs=17 time=4.2s
+[13:10:49]     [round_4] internal=0.020907 outer=0.020302 epochs=20 time=4.7s
+[13:10:49]   [tune] res_mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.020885 outer=0.021568 (23s)
+[13:10:49]   [tune] res_mlp 最优配置: {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} (internal=0.020739)
+[13:10:49] [fit] res_mlp 开始 5 折训练 (epochs<=80)
+[13:10:54]     [round_0] internal=0.021207 outer=0.025032 epochs=17 time=4.7s
+[13:10:59]     [round_1] internal=0.019780 outer=0.021225 epochs=18 time=4.9s
+[13:11:04]     [round_2] internal=0.021897 outer=0.019124 epochs=19 time=5.2s
+[13:11:08]     [round_3] internal=0.020552 outer=0.022475 epochs=17 time=4.6s
+[13:11:14]     [round_4] internal=0.020260 outer=0.020632 epochs=19 time=5.2s
+[13:11:14] [done] res_mlp: 参数量 5,322,958, fold 均值 0.021697±0.001985, OOF 0.021697, 单折均时 4.9s
+[13:11:14] 
+[13:11:14] ==============================================================================
+[13:11:14] 模型 proj_1dcnn
+[13:11:14] ==============================================================================
+[13:11:19]     [round_0] internal=0.020996 outer=0.024952 epochs=30 time=5.5s
+[13:11:25]     [round_1] internal=0.019435 outer=0.021045 epochs=30 time=5.3s
+[13:11:30]     [round_2] internal=0.021852 outer=0.019332 epochs=30 time=5.1s
+[13:11:35]     [round_3] internal=0.020353 outer=0.021933 epochs=30 time=5.2s
+[13:11:40]     [round_4] internal=0.024155 outer=0.020099 epochs=30 time=5.2s
+[13:11:40]   [tune] proj_1dcnn cfg0 {'lr': 0.001, 'dropout': 0.2} -> internal=0.021358 outer=0.021472 (26s)
+[13:11:45]     [round_0] internal=0.021162 outer=0.025903 epochs=30 time=5.3s
+[13:11:51]     [round_1] internal=0.019793 outer=0.021144 epochs=30 time=5.3s
+[13:11:56]     [round_2] internal=0.022165 outer=0.019498 epochs=30 time=5.2s
+[13:12:01]     [round_3] internal=0.020343 outer=0.022776 epochs=30 time=5.2s
+[13:12:06]     [round_4] internal=0.024476 outer=0.020235 epochs=30 time=5.2s
+[13:12:06]   [tune] proj_1dcnn cfg1 {'lr': 0.001, 'dropout': 0.4} -> internal=0.021588 outer=0.021911 (26s)
+[13:12:12]     [round_0] internal=0.022527 outer=0.026330 epochs=30 time=5.3s
+[13:12:17]     [round_1] internal=0.022013 outer=0.022577 epochs=30 time=5.1s
+[13:12:22]     [round_2] internal=0.023881 outer=0.021924 epochs=30 time=5.2s
+[13:12:27]     [round_3] internal=0.022261 outer=0.024232 epochs=30 time=5.2s
+[13:12:32]     [round_4] internal=0.026356 outer=0.022268 epochs=30 time=5.2s
+[13:12:32]   [tune] proj_1dcnn cfg2 {'lr': 0.0005, 'dropout': 0.2} -> internal=0.023407 outer=0.023466 (26s)
+[13:12:38]     [round_0] internal=0.022760 outer=0.026376 epochs=30 time=5.1s
+[13:12:43]     [round_1] internal=0.022429 outer=0.022784 epochs=30 time=5.2s
+[13:12:48]     [round_2] internal=0.024255 outer=0.022376 epochs=30 time=5.2s
+[13:12:53]     [round_3] internal=0.022658 outer=0.024304 epochs=30 time=5.3s
+[13:12:58]     [round_4] internal=0.026270 outer=0.022375 epochs=30 time=5.2s
+[13:12:58]   [tune] proj_1dcnn cfg3 {'lr': 0.0005, 'dropout': 0.4} -> internal=0.023675 outer=0.023643 (26s)
+[13:12:58]   [tune] proj_1dcnn 最优配置: {'lr': 0.001, 'dropout': 0.2} (internal=0.021358)
+[13:12:58] [fit] proj_1dcnn 开始 5 折训练 (epochs<=80)
+[13:13:06]     [round_0] internal=0.020960 outer=0.024894 epochs=44 time=7.5s
+[13:13:14]     [round_1] internal=0.019317 outer=0.020985 epochs=48 time=8.2s
+[13:13:22]     [round_2] internal=0.020998 outer=0.019035 epochs=49 time=8.3s
+[13:13:30]     [round_3] internal=0.020220 outer=0.021351 epochs=45 time=7.7s
+[13:13:38]     [round_4] internal=0.023941 outer=0.020078 epochs=45 time=7.8s
+[13:13:38] [done] proj_1dcnn: 参数量 1,001,166, fold 均值 0.021269±0.001982, OOF 0.021268, 单折均时 7.9s
+[13:13:38] 
+[13:13:38] ==============================================================================
+[13:13:38] 模型 direct_1dcnn
+[13:13:38] ==============================================================================
+[13:13:38] [cfg] direct_1dcnn 复用配置: {'lr': 0.001, 'dropout': 0.3}
+[13:13:38] [fit] direct_1dcnn 开始 5 折训练 (epochs<=80)
+[13:14:27]     [round_0] internal=0.022163 outer=0.028141 epochs=51 time=48.6s
+[13:15:46]     [round_1] internal=0.021222 outer=0.022171 epochs=80 time=78.8s
+[13:17:00]     [round_2] internal=0.023132 outer=0.021102 epochs=75 time=73.9s
+[13:18:18]     [round_3] internal=0.021604 outer=0.023355 epochs=80 time=78.9s
+[13:19:37]     [round_4] internal=0.023927 outer=0.021611 epochs=80 time=78.8s
+[13:19:37] [done] direct_1dcnn: 参数量 62,286, fold 均值 0.023276±0.002545, OOF 0.023276, 单折均时 71.8s
+[13:19:38] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[13:19:38] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[13:19:38] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[13:19:39] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[13:19:39] [done] C 模块完成, 耗时 752.2s

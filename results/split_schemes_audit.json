@@ -1,0 +1,1270 @@
+{
+  "schemes": {
+    "B": {
+      "fold_sizes": [
+        4389,
+        4390,
+        4390,
+        4390,
+        4389
+      ],
+      "drugs_per_fold": [
+        2451,
+        2388,
+        2395,
+        2427,
+        2405
+      ],
+      "total_pos_per_fold": [
+        3356,
+        3385,
+        3352,
+        3374,
+        3377
+      ],
+      "dominant_pos_per_fold": {
+        "proteasome_inhibitor": [
+          145,
+          146,
+          145,
+          145,
+          145
+        ],
+        "nfkb_inhibitor": [
+          166,
+          167,
+          167,
+          166,
+          166
+        ],
+        "hmgcr_inhibitor": [
+          57,
+          57,
+          56,
+          57,
+          56
+        ]
+      },
+      "seen_outer_pct_fit": [
+        79.7,
+        79.1,
+        79.5,
+        80.4,
+        80.5
+      ],
+      "seen_outer_pct_trainpool": [
+        99.3,
+        99.4,
+        99.4,
+        99.4,
+        99.4
+      ],
+      "fit_internal_overlap_drugs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fit_outer_overlap_drugs": [
+        2007,
+        1825,
+        1956,
+        1985,
+        1892
+      ],
+      "internal_outer_overlap_drugs": [
+        418,
+        538,
+        413,
+        416,
+        486
+      ]
+    },
+    "D": {
+      "fold_sizes": [
+        5105,
+        4578,
+        3991,
+        4356,
+        3918
+      ],
+      "drugs_per_fold": [
+        658,
+        657,
+        658,
+        657,
+        658
+      ],
+      "total_pos_per_fold": [
+        4504,
+        3302,
+        2765,
+        3497,
+        2776
+      ],
+      "dominant_pos_per_fold": {
+        "proteasome_inhibitor": [
+          718,
+          1,
+          6,
+          0,
+          1
+        ],
+        "nfkb_inhibitor": [
+          737,
+          29,
+          18,
+          24,
+          24
+        ],
+        "hmgcr_inhibitor": [
+          6,
+          246,
+          6,
+          18,
+          7
+        ]
+      },
+      "seen_outer_pct_fit": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seen_outer_pct_trainpool": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fit_internal_overlap_drugs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fit_outer_overlap_drugs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "internal_outer_overlap_drugs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Dplus": {
+      "fold_sizes": [
+        4390,
+        4389,
+        4389,
+        4390,
+        4390
+      ],
+      "drugs_per_fold": [
+        662,
+        689,
+        670,
+        654,
+        613
+      ],
+      "total_pos_per_fold": [
+        3552,
+        3141,
+        3012,
+        3237,
+        3902
+      ],
+      "dominant_pos_per_fold": {
+        "proteasome_inhibitor": [
+          0,
+          1,
+          6,
+          1,
+          718
+        ],
+        "nfkb_inhibitor": [
+          25,
+          24,
+          29,
+          24,
+          730
+        ],
+        "hmgcr_inhibitor": [
+          6,
+          7,
+          18,
+          246,
+          6
+        ]
+      },
+      "seen_outer_pct_fit": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seen_outer_pct_trainpool": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fit_internal_overlap_drugs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fit_outer_overlap_drugs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "internal_outer_overlap_drugs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "E": {
+      "fold_sizes": [
+        4400,
+        4333,
+        4354,
+        4424,
+        4437
+      ],
+      "drugs_per_fold": [
+        664,
+        664,
+        664,
+        664,
+        664
+      ],
+      "total_pos_per_fold": [
+        3350,
+        3273,
+        3364,
+        3464,
+        3393
+      ],
+      "dominant_pos_per_fold": {
+        "proteasome_inhibitor": [
+          144,
+          144,
+          144,
+          144,
+          150
+        ],
+        "nfkb_inhibitor": [
+          161,
+          168,
+          167,
+          168,
+          168
+        ],
+        "hmgcr_inhibitor": [
+          55,
+          56,
+          55,
+          61,
+          56
+        ]
+      },
+      "seen_outer_pct_fit": [
+        6.4,
+        5.3,
+        8.0,
+        9.6,
+        8.7
+      ],
+      "seen_outer_pct_trainpool": [
+        9.7,
+        9.8,
+        9.8,
+        9.6,
+        9.6
+      ],
+      "fit_internal_overlap_drugs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fit_outer_overlap_drugs": [
+        7,
+        6,
+        6,
+        8,
+        7
+      ],
+      "internal_outer_overlap_drugs": [
+        1,
+        2,
+        2,
+        0,
+        1
+      ]
+    }
+  },
+  "E": {
+    "threshold_records": 19,
+    "n_drugs_total": 3288,
+    "n_small_drugs": 3280,
+    "n_large_drugs": 8,
+    "small_records": 19825,
+    "large_records": 2123,
+    "small_records_pct": 90.3,
+    "large_records_pct": 9.7,
+    "small_drugs_per_fold": [
+      656,
+      656,
+      656,
+      656,
+      656
+    ],
+    "small_records_per_fold": [
+      3975,
+      3909,
+      3929,
+      3999,
+      4013
+    ],
+    "large_records_per_fold": [
+      425,
+      424,
+      425,
+      425,
+      424
+    ],
+    "large_details": [
+      {
+        "drug_id": "292ab2c28",
+        "n_records": 194,
+        "per_fold": {
+          "0": 39,
+          "1": 38,
+          "2": 40,
+          "3": 39,
+          "4": 38
+        }
+      },
+      {
+        "drug_id": "5628cb3ee",
+        "n_records": 202,
+        "per_fold": {
+          "0": 40,
+          "1": 40,
+          "2": 40,
+          "3": 41,
+          "4": 41
+        }
+      },
+      {
+        "drug_id": "87d714366",
+        "n_records": 718,
+        "per_fold": {
+          "0": 144,
+          "1": 143,
+          "2": 143,
+          "3": 144,
+          "4": 144
+        }
+      },
+      {
+        "drug_id": "8b87a7a83",
+        "n_records": 203,
+        "per_fold": {
+          "0": 41,
+          "1": 41,
+          "2": 41,
+          "3": 40,
+          "4": 40
+        }
+      },
+      {
+        "drug_id": "9f80f3f77",
+        "n_records": 246,
+        "per_fold": {
+          "0": 49,
+          "1": 50,
+          "2": 49,
+          "3": 49,
+          "4": 49
+        }
+      },
+      {
+        "drug_id": "d08af5d4b",
+        "n_records": 196,
+        "per_fold": {
+          "0": 39,
+          "1": 39,
+          "2": 40,
+          "3": 39,
+          "4": 39
+        }
+      },
+      {
+        "drug_id": "d1b47f29d",
+        "n_records": 178,
+        "per_fold": {
+          "0": 36,
+          "1": 36,
+          "2": 35,
+          "3": 36,
+          "4": 35
+        }
+      },
+      {
+        "drug_id": "d50f18348",
+        "n_records": 186,
+        "per_fold": {
+          "0": 37,
+          "1": 37,
+          "2": 37,
+          "3": 37,
+          "4": 38
+        }
+      }
+    ],
+    "large_roles": {
+      "round_0": {
+        "292ab2c28": {
+          "fit": 155,
+          "outer_val": 39
+        },
+        "5628cb3ee": {
+          "fit": 162,
+          "outer_val": 40
+        },
+        "87d714366": {
+          "internal_val": 574,
+          "outer_val": 144
+        },
+        "8b87a7a83": {
+          "fit": 162,
+          "outer_val": 41
+        },
+        "9f80f3f77": {
+          "fit": 197,
+          "outer_val": 49
+        },
+        "d08af5d4b": {
+          "fit": 157,
+          "outer_val": 39
+        },
+        "d1b47f29d": {
+          "fit": 142,
+          "outer_val": 36
+        },
+        "d50f18348": {
+          "fit": 149,
+          "outer_val": 37
+        }
+      },
+      "round_1": {
+        "292ab2c28": {
+          "fit": 156,
+          "outer_val": 38
+        },
+        "5628cb3ee": {
+          "fit": 162,
+          "outer_val": 40
+        },
+        "87d714366": {
+          "internal_val": 575,
+          "outer_val": 143
+        },
+        "8b87a7a83": {
+          "fit": 162,
+          "outer_val": 41
+        },
+        "9f80f3f77": {
+          "internal_val": 196,
+          "outer_val": 50
+        },
+        "d08af5d4b": {
+          "fit": 157,
+          "outer_val": 39
+        },
+        "d1b47f29d": {
+          "fit": 142,
+          "outer_val": 36
+        },
+        "d50f18348": {
+          "fit": 149,
+          "outer_val": 37
+        }
+      },
+      "round_2": {
+        "292ab2c28": {
+          "fit": 154,
+          "outer_val": 40
+        },
+        "5628cb3ee": {
+          "internal_val": 162,
+          "outer_val": 40
+        },
+        "87d714366": {
+          "fit": 575,
+          "outer_val": 143
+        },
+        "8b87a7a83": {
+          "fit": 162,
+          "outer_val": 41
+        },
+        "9f80f3f77": {
+          "fit": 197,
+          "outer_val": 49
+        },
+        "d08af5d4b": {
+          "fit": 156,
+          "outer_val": 40
+        },
+        "d1b47f29d": {
+          "fit": 143,
+          "outer_val": 35
+        },
+        "d50f18348": {
+          "internal_val": 149,
+          "outer_val": 37
+        }
+      },
+      "round_3": {
+        "292ab2c28": {
+          "fit": 155,
+          "outer_val": 39
+        },
+        "5628cb3ee": {
+          "fit": 161,
+          "outer_val": 41
+        },
+        "87d714366": {
+          "fit": 574,
+          "outer_val": 144
+        },
+        "8b87a7a83": {
+          "fit": 163,
+          "outer_val": 40
+        },
+        "9f80f3f77": {
+          "fit": 197,
+          "outer_val": 49
+        },
+        "d08af5d4b": {
+          "fit": 157,
+          "outer_val": 39
+        },
+        "d1b47f29d": {
+          "fit": 142,
+          "outer_val": 36
+        },
+        "d50f18348": {
+          "fit": 149,
+          "outer_val": 37
+        }
+      },
+      "round_4": {
+        "292ab2c28": {
+          "fit": 156,
+          "outer_val": 38
+        },
+        "5628cb3ee": {
+          "fit": 161,
+          "outer_val": 41
+        },
+        "87d714366": {
+          "fit": 574,
+          "outer_val": 144
+        },
+        "8b87a7a83": {
+          "internal_val": 163,
+          "outer_val": 40
+        },
+        "9f80f3f77": {
+          "fit": 197,
+          "outer_val": 49
+        },
+        "d08af5d4b": {
+          "fit": 157,
+          "outer_val": 39
+        },
+        "d1b47f29d": {
+          "fit": 143,
+          "outer_val": 35
+        },
+        "d50f18348": {
+          "fit": 148,
+          "outer_val": 38
+        }
+      }
+    },
+    "internal_by_round": [
+      {
+        "round": 0,
+        "n_fit": 14037,
+        "n_internal": 3511,
+        "n_outer": 4400,
+        "n_drugs": 492,
+        "n_small_drugs": 491,
+        "n_large_drugs": 1,
+        "n_large_records": 574,
+        "large_drug_ids": [
+          "87d714366"
+        ]
+      },
+      {
+        "round": 1,
+        "n_fit": 14092,
+        "n_internal": 3523,
+        "n_outer": 4333,
+        "n_drugs": 467,
+        "n_small_drugs": 465,
+        "n_large_drugs": 2,
+        "n_large_records": 771,
+        "large_drug_ids": [
+          "87d714366",
+          "9f80f3f77"
+        ]
+      },
+      {
+        "round": 2,
+        "n_fit": 14075,
+        "n_internal": 3519,
+        "n_outer": 4354,
+        "n_drugs": 533,
+        "n_small_drugs": 531,
+        "n_large_drugs": 2,
+        "n_large_records": 311,
+        "large_drug_ids": [
+          "5628cb3ee",
+          "d50f18348"
+        ]
+      },
+      {
+        "round": 3,
+        "n_fit": 14019,
+        "n_internal": 3505,
+        "n_outer": 4424,
+        "n_drugs": 586,
+        "n_small_drugs": 586,
+        "n_large_drugs": 0,
+        "n_large_records": 0,
+        "large_drug_ids": []
+      },
+      {
+        "round": 4,
+        "n_fit": 14009,
+        "n_internal": 3502,
+        "n_outer": 4437,
+        "n_drugs": 561,
+        "n_small_drugs": 560,
+        "n_large_drugs": 1,
+        "n_large_records": 163,
+        "large_drug_ids": [
+          "8b87a7a83"
+        ]
+      }
+    ],
+    "small_internal_round_counts": {
+      "0": 1333,
+      "1": 1369,
+      "2": 475,
+      "3": 98,
+      "4": 5
+    },
+    "small_outer_pos_per_fold": [
+      2746,
+      2670,
+      2762,
+      2860,
+      2787
+    ],
+    "large_outer_pos_pct": [
+      18.0,
+      18.4,
+      17.9,
+      17.4,
+      17.9
+    ]
+  },
+  "leakage": {
+    "B": {
+      "rounds": [
+        {
+          "round": 0,
+          "outer_records": 4389,
+          "fit_seen_records": 3497,
+          "pool_seen_records": 4358,
+          "fit_seen_rec_pct": 79.68,
+          "pool_seen_rec_pct": 99.29,
+          "outer_pos": 3356,
+          "fit_seen_pos": 2540,
+          "pool_seen_pos": 3337,
+          "fit_seen_pos_pct": 75.69,
+          "pool_seen_pos_pct": 99.43,
+          "outer_drugs": 2451,
+          "fit_seen_drugs": 2007,
+          "pool_seen_drugs": 2425
+        },
+        {
+          "round": 1,
+          "outer_records": 4390,
+          "fit_seen_records": 3474,
+          "pool_seen_records": 4365,
+          "fit_seen_rec_pct": 79.13,
+          "pool_seen_rec_pct": 99.43,
+          "outer_pos": 3385,
+          "fit_seen_pos": 2863,
+          "pool_seen_pos": 3368,
+          "fit_seen_pos_pct": 84.58,
+          "pool_seen_pos_pct": 99.5,
+          "outer_drugs": 2388,
+          "fit_seen_drugs": 1825,
+          "pool_seen_drugs": 2363
+        },
+        {
+          "round": 2,
+          "outer_records": 4390,
+          "fit_seen_records": 3491,
+          "pool_seen_records": 4364,
+          "fit_seen_rec_pct": 79.52,
+          "pool_seen_rec_pct": 99.41,
+          "outer_pos": 3352,
+          "fit_seen_pos": 2534,
+          "pool_seen_pos": 3337,
+          "fit_seen_pos_pct": 75.6,
+          "pool_seen_pos_pct": 99.55,
+          "outer_drugs": 2395,
+          "fit_seen_drugs": 1956,
+          "pool_seen_drugs": 2369
+        },
+        {
+          "round": 3,
+          "outer_records": 4390,
+          "fit_seen_records": 3531,
+          "pool_seen_records": 4364,
+          "fit_seen_rec_pct": 80.43,
+          "pool_seen_rec_pct": 99.41,
+          "outer_pos": 3374,
+          "fit_seen_pos": 2650,
+          "pool_seen_pos": 3346,
+          "fit_seen_pos_pct": 78.54,
+          "pool_seen_pos_pct": 99.17,
+          "outer_drugs": 2427,
+          "fit_seen_drugs": 1985,
+          "pool_seen_drugs": 2401
+        },
+        {
+          "round": 4,
+          "outer_records": 4389,
+          "fit_seen_records": 3532,
+          "pool_seen_records": 4362,
+          "fit_seen_rec_pct": 80.47,
+          "pool_seen_rec_pct": 99.38,
+          "outer_pos": 3377,
+          "fit_seen_pos": 2743,
+          "pool_seen_pos": 3356,
+          "fit_seen_pos_pct": 81.23,
+          "pool_seen_pos_pct": 99.38,
+          "outer_drugs": 2405,
+          "fit_seen_drugs": 1892,
+          "pool_seen_drugs": 2378
+        }
+      ],
+      "overall": {
+        "outer_records": 21948,
+        "fit_seen_records": 17525,
+        "pool_seen_records": 21813,
+        "fit_seen_rec_pct": 79.85,
+        "pool_seen_rec_pct": 99.38,
+        "outer_pos": 16844,
+        "fit_seen_pos": 13330,
+        "pool_seen_pos": 16744,
+        "fit_seen_pos_pct": 79.14,
+        "pool_seen_pos_pct": 99.41
+      }
+    },
+    "D": {
+      "rounds": [
+        {
+          "round": 0,
+          "outer_records": 5105,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 4504,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 658,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        },
+        {
+          "round": 1,
+          "outer_records": 4578,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 3302,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 657,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        },
+        {
+          "round": 2,
+          "outer_records": 3991,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 2765,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 658,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        },
+        {
+          "round": 3,
+          "outer_records": 4356,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 3497,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 657,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        },
+        {
+          "round": 4,
+          "outer_records": 3918,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 2776,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 658,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        }
+      ],
+      "overall": {
+        "outer_records": 21948,
+        "fit_seen_records": 0,
+        "pool_seen_records": 0,
+        "fit_seen_rec_pct": 0.0,
+        "pool_seen_rec_pct": 0.0,
+        "outer_pos": 16844,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      }
+    },
+    "Dplus": {
+      "rounds": [
+        {
+          "round": 0,
+          "outer_records": 4390,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 3552,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 662,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        },
+        {
+          "round": 1,
+          "outer_records": 4389,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 3141,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 689,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        },
+        {
+          "round": 2,
+          "outer_records": 4389,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 3012,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 670,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        },
+        {
+          "round": 3,
+          "outer_records": 4390,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 3237,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 654,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        },
+        {
+          "round": 4,
+          "outer_records": 4390,
+          "fit_seen_records": 0,
+          "pool_seen_records": 0,
+          "fit_seen_rec_pct": 0.0,
+          "pool_seen_rec_pct": 0.0,
+          "outer_pos": 3902,
+          "fit_seen_pos": 0,
+          "pool_seen_pos": 0,
+          "fit_seen_pos_pct": 0.0,
+          "pool_seen_pos_pct": 0.0,
+          "outer_drugs": 613,
+          "fit_seen_drugs": 0,
+          "pool_seen_drugs": 0
+        }
+      ],
+      "overall": {
+        "outer_records": 21948,
+        "fit_seen_records": 0,
+        "pool_seen_records": 0,
+        "fit_seen_rec_pct": 0.0,
+        "pool_seen_rec_pct": 0.0,
+        "outer_pos": 16844,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      }
+    },
+    "E": {
+      "rounds": [
+        {
+          "round": 0,
+          "outer_records": 4400,
+          "fit_seen_records": 281,
+          "pool_seen_records": 425,
+          "fit_seen_rec_pct": 6.39,
+          "pool_seen_rec_pct": 9.66,
+          "outer_pos": 3350,
+          "fit_seen_pos": 316,
+          "pool_seen_pos": 604,
+          "fit_seen_pos_pct": 9.43,
+          "pool_seen_pos_pct": 18.03,
+          "outer_drugs": 664,
+          "fit_seen_drugs": 7,
+          "pool_seen_drugs": 8
+        },
+        {
+          "round": 1,
+          "outer_records": 4333,
+          "fit_seen_records": 231,
+          "pool_seen_records": 424,
+          "fit_seen_rec_pct": 5.33,
+          "pool_seen_rec_pct": 9.79,
+          "outer_pos": 3273,
+          "fit_seen_pos": 267,
+          "pool_seen_pos": 603,
+          "fit_seen_pos_pct": 8.16,
+          "pool_seen_pos_pct": 18.42,
+          "outer_drugs": 664,
+          "fit_seen_drugs": 6,
+          "pool_seen_drugs": 8
+        },
+        {
+          "round": 2,
+          "outer_records": 4354,
+          "fit_seen_records": 348,
+          "pool_seen_records": 425,
+          "fit_seen_rec_pct": 7.99,
+          "pool_seen_rec_pct": 9.76,
+          "outer_pos": 3364,
+          "fit_seen_pos": 451,
+          "pool_seen_pos": 602,
+          "fit_seen_pos_pct": 13.41,
+          "pool_seen_pos_pct": 17.9,
+          "outer_drugs": 664,
+          "fit_seen_drugs": 6,
+          "pool_seen_drugs": 8
+        },
+        {
+          "round": 3,
+          "outer_records": 4424,
+          "fit_seen_records": 425,
+          "pool_seen_records": 425,
+          "fit_seen_rec_pct": 9.61,
+          "pool_seen_rec_pct": 9.61,
+          "outer_pos": 3464,
+          "fit_seen_pos": 604,
+          "pool_seen_pos": 604,
+          "fit_seen_pos_pct": 17.44,
+          "pool_seen_pos_pct": 17.44,
+          "outer_drugs": 664,
+          "fit_seen_drugs": 8,
+          "pool_seen_drugs": 8
+        },
+        {
+          "round": 4,
+          "outer_records": 4437,
+          "fit_seen_records": 384,
+          "pool_seen_records": 424,
+          "fit_seen_rec_pct": 8.65,
+          "pool_seen_rec_pct": 9.56,
+          "outer_pos": 3393,
+          "fit_seen_pos": 566,
+          "pool_seen_pos": 606,
+          "fit_seen_pos_pct": 16.68,
+          "pool_seen_pos_pct": 17.86,
+          "outer_drugs": 664,
+          "fit_seen_drugs": 7,
+          "pool_seen_drugs": 8
+        }
+      ],
+      "overall": {
+        "outer_records": 21948,
+        "fit_seen_records": 1669,
+        "pool_seen_records": 2123,
+        "fit_seen_rec_pct": 7.6,
+        "pool_seen_rec_pct": 9.67,
+        "outer_pos": 16844,
+        "fit_seen_pos": 2204,
+        "pool_seen_pos": 3019,
+        "fit_seen_pos_pct": 13.08,
+        "pool_seen_pos_pct": 17.92
+      }
+    }
+  },
+  "E_label_leakage": {
+    "n_labels_total": 206,
+    "n_labels_with_fit_seen_pos": 10,
+    "n_labels_with_pool_seen_pos": 10,
+    "top": [
+      {
+        "label": "proteasome_inhibitor",
+        "outer_pos": 726,
+        "fit_seen_pos": 431,
+        "pool_seen_pos": 718,
+        "fit_seen_pos_pct": 59.37,
+        "pool_seen_pos_pct": 98.9
+      },
+      {
+        "label": "hmgcr_inhibitor",
+        "outer_pos": 283,
+        "fit_seen_pos": 196,
+        "pool_seen_pos": 246,
+        "fit_seen_pos_pct": 69.26,
+        "pool_seen_pos_pct": 86.93
+      },
+      {
+        "label": "nfkb_inhibitor",
+        "outer_pos": 832,
+        "fit_seen_pos": 431,
+        "pool_seen_pos": 718,
+        "fit_seen_pos_pct": 51.8,
+        "pool_seen_pos_pct": 86.3
+      },
+      {
+        "label": "raf_inhibitor",
+        "outer_pos": 223,
+        "fit_seen_pos": 178,
+        "pool_seen_pos": 178,
+        "fit_seen_pos_pct": 79.82,
+        "pool_seen_pos_pct": 79.82
+      },
+      {
+        "label": "kit_inhibitor",
+        "outer_pos": 273,
+        "fit_seen_pos": 149,
+        "pool_seen_pos": 186,
+        "fit_seen_pos_pct": 54.58,
+        "pool_seen_pos_pct": 68.13
+      },
+      {
+        "label": "flt3_inhibitor",
+        "outer_pos": 279,
+        "fit_seen_pos": 149,
+        "pool_seen_pos": 186,
+        "fit_seen_pos_pct": 53.41,
+        "pool_seen_pos_pct": 66.67
+      },
+      {
+        "label": "pdgfr_inhibitor",
+        "outer_pos": 297,
+        "fit_seen_pos": 149,
+        "pool_seen_pos": 186,
+        "fit_seen_pos_pct": 50.17,
+        "pool_seen_pos_pct": 62.63
+      },
+      {
+        "label": "tubulin_inhibitor",
+        "outer_pos": 316,
+        "fit_seen_pos": 196,
+        "pool_seen_pos": 196,
+        "fit_seen_pos_pct": 62.03,
+        "pool_seen_pos_pct": 62.03
+      },
+      {
+        "label": "egfr_inhibitor",
+        "outer_pos": 336,
+        "fit_seen_pos": 162,
+        "pool_seen_pos": 202,
+        "fit_seen_pos_pct": 48.21,
+        "pool_seen_pos_pct": 60.12
+      },
+      {
+        "label": "cdk_inhibitor",
+        "outer_pos": 340,
+        "fit_seen_pos": 163,
+        "pool_seen_pos": 203,
+        "fit_seen_pos_pct": 47.94,
+        "pool_seen_pos_pct": 59.71
+      },
+      {
+        "label": "acat_inhibitor",
+        "outer_pos": 24,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      },
+      {
+        "label": "acetylcholine_receptor_agonist",
+        "outer_pos": 190,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      },
+      {
+        "label": "acetylcholine_receptor_antagonist",
+        "outer_pos": 301,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      },
+      {
+        "label": "5-alpha_reductase_inhibitor",
+        "outer_pos": 17,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      },
+      {
+        "label": "alk_inhibitor",
+        "outer_pos": 42,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      },
+      {
+        "label": "ampk_activator",
+        "outer_pos": 12,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      },
+      {
+        "label": "androgen_receptor_agonist",
+        "outer_pos": 48,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      },
+      {
+        "label": "analgesic",
+        "outer_pos": 12,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      },
+      {
+        "label": "anesthetic_-_local",
+        "outer_pos": 80,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      },
+      {
+        "label": "angiogenesis_inhibitor",
+        "outer_pos": 36,
+        "fit_seen_pos": 0,
+        "pool_seen_pos": 0,
+        "fit_seen_pos_pct": 0.0,
+        "pool_seen_pos_pct": 0.0
+      }
+    ]
+  },
+  "D_vs_Dplus": {
+    "drug_agreement": 0.189,
+    "record_agreement": 0.178
+  },
+  "original_drug_group_vs_package": {
+    "vs_D_drug_agreement": 0.208,
+    "vs_Dplus_drug_agreement": 0.196
+  }
+}

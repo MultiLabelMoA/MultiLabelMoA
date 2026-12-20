@@ -1,0 +1,54 @@
+# 虚拟环境 (体积大, 由 requirements.txt 重建)
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 安装/临时目录
+.tmp/
+.piptmp/
+.pipcache/
+.pydeps/
+.wheels/
+
+# 原始数据 (体积大, 从 Kaggle 重新下载)
+lish-moa/
+lish-moa.zip
+
+# LightGBM 交付包里的数据体 (约 102 MB, 由 src/pack_lightgbm_handoff.py 重建)
+handoff/lightgbm/features_*.npz
+handoff/lightgbm/folds.csv
+handoff/lightgbm/targets_*.csv
+handoff/lightgbm/lightgbm_results/
+
+# ---- 以下为体积大、可由流水线重建的实验中间产物 ----
+.scratch/
+
+# 每折特征缓存 (约 477 MB, 由 src/build_features.py 重建)
+results/features/
+
+# 网格搜索 / sweep 的中间结果 (数 GB, 由对应脚本重建)
+results/hpo/
+results/hpo_quick/
+results/split_sweep/
+results/split_sweep_quick/
+results/aux_sweep/
+results/aux_sweep_quick/
+results/extra_models/
+results/extra_models_quick/
+results/extra_models_quick_kpca48/
+
+# 压缩包 (内容已由目录或脚本覆盖)
+*.zip
+
+# 编辑器
+.vscode/
+.idea/
+
+# LaTeX 编译产物
+*.aux
+*.out
+*.toc
+*.synctex.gz
+MODELS_MATH.log

@@ -1,0 +1,2412 @@
+[11:53:41] 
+[11:53:41] ==============================================================================
+[11:53:41] MoA 整夜实验流水线启动
+[11:53:41] ==============================================================================
+[11:53:41] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[11:53:41] [setup] 工作目录: E:\Desktop\大三上\ML\MultiLabelsMoA
+[11:53:41] [setup] 结果目录: E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[11:53:41] [setup] 模式: 完整实验
+[11:53:41] [setup] 设备: cuda
+[11:53:41] [setup] 阶段: ['features', 'train', 'ablations', 'active_learning', 'summary']
+[11:53:41] [setup] 全局种子: 42
+[11:53:41] 
+[11:53:41] ==============================================================================
+[11:53:41] 阶段 [features] B 模块 | 特征工程
+[11:53:41] ==============================================================================
+[11:53:41] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[11:53:41] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\features.log
+[11:53:45] 
+[11:53:45] ==============================================================================
+[11:53:45] B 模块 | 特征工程 (build_features.py)
+[11:53:45] ==============================================================================
+[11:53:45] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[11:53:45] [input] 划分: 21,948 条处理组样本, 5 轮
+[11:53:46] [input] g- 特征 772 列, c- 特征 100 列
+[11:53:46] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[11:53:49] [stats] 行级统计特征 12 列
+[11:53:49] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[11:53:50] [round_0] 完成 (1.8s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[11:53:50] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[11:53:52] [round_1] 完成 (1.9s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[11:53:52] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[11:53:54] [round_2] 完成 (2.0s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[11:53:54] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[11:53:56] [round_3] 完成 (2.0s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[11:53:56] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[11:53:59] [round_4] 完成 (2.2s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[11:53:59] [pca] 达到 95% 解释方差所需主成分: g=-1 (上限 256), c=65 (上限 99)
+[11:54:00] [config] base             876 维  <- g + c + cond
+[11:54:00] [config] only_g           776 维  <- g + cond
+[11:54:00] [config] only_c           104 维  <- c + cond
+[11:54:00] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[11:54:00] [config] base_stats       888 维  <- g + c + cond + stats
+[11:54:00] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[11:54:00] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 14.2s)
+[11:54:00] [stage] features 完成, 耗时 0.3 分钟
+[11:54:00] 
+[11:54:00] ==============================================================================
+[11:54:00] 阶段 [train] C 模块 | 主模型五折训练
+[11:54:00] ==============================================================================
+[11:54:00] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[11:54:00] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\train.log
+[11:54:04] 
+[11:54:04] ==============================================================================
+[11:54:04] C 模块 | 主模型五折训练 (train_main.py)
+[11:54:04] ==============================================================================
+[11:54:04] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[11:54:04] [input] 处理组 21,948 条, 评分标签 206 个
+[11:54:04] 
+[11:54:04] ==============================================================================
+[11:54:04] 模型 lr
+[11:54:04] ==============================================================================
+[11:54:04] [cfg] lr 固定配置: {'lr': 0.001, 'weight_decay': 0.0001}
+[11:54:04] [fit] lr 开始 5 折训练 (epochs<=80)
+[11:54:11]     [round_0] internal=0.065604 outer=0.068506 epochs=80 time=7.2s
+[11:54:17]     [round_1] internal=0.065103 outer=0.065304 epochs=80 time=5.5s
+[11:54:22]     [round_2] internal=0.065300 outer=0.064615 epochs=80 time=5.2s
+[11:54:28]     [round_3] internal=0.065051 outer=0.065329 epochs=80 time=5.5s
+[11:54:33]     [round_4] internal=0.067845 outer=0.066508 epochs=80 time=5.3s
+[11:54:33] [done] lr: 参数量 180,662, fold 均值 0.066052±0.001370, OOF 0.066060, 单折均时 5.8s
+[11:54:33] 
+[11:54:33] ==============================================================================
+[11:54:33] 模型 mlp
+[11:54:33] ==============================================================================
+[11:54:37]     [round_0] internal=0.021141 outer=0.025487 epochs=20 time=3.7s
+[11:54:41]     [round_1] internal=0.019665 outer=0.021362 epochs=22 time=4.0s
+[11:54:46]     [round_2] internal=0.021611 outer=0.019142 epochs=26 time=4.6s
+[11:54:49]     [round_3] internal=0.020523 outer=0.022224 epochs=21 time=3.8s
+[11:54:54]     [round_4] internal=0.022838 outer=0.020935 epochs=26 time=4.6s
+[11:54:54]   [tune] mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.021156 outer=0.021830 (21s)
+[11:54:58]     [round_0] internal=0.021547 outer=0.024863 epochs=20 time=3.7s
+[11:55:01]     [round_1] internal=0.019704 outer=0.021506 epochs=17 time=3.2s
+[11:55:05]     [round_2] internal=0.021627 outer=0.019251 epochs=23 time=4.3s
+[11:55:08]     [round_3] internal=0.021231 outer=0.023280 epochs=14 time=2.7s
+[11:55:11]     [round_4] internal=0.023550 outer=0.021214 epochs=18 time=3.4s
+[11:55:11]   [tune] mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.021532 outer=0.022023 (17s)
+[11:55:16]     [round_0] internal=0.021747 outer=0.026342 epochs=24 time=4.4s
+[11:55:20]     [round_1] internal=0.020126 outer=0.021738 epochs=22 time=4.0s
+[11:55:24]     [round_2] internal=0.021733 outer=0.019372 epochs=22 time=4.1s
+[11:55:28]     [round_3] internal=0.021076 outer=0.022394 epochs=21 time=3.9s
+[11:55:33]     [round_4] internal=0.022611 outer=0.021743 epochs=30 time=5.5s
+[11:55:33]   [tune] mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.021459 outer=0.022318 (22s)
+[11:55:38]     [round_0] internal=0.021839 outer=0.025806 epochs=30 time=5.2s
+[11:55:44]     [round_1] internal=0.020764 outer=0.022156 epochs=30 time=5.4s
+[11:55:49]     [round_2] internal=0.023199 outer=0.020691 epochs=30 time=5.2s
+[11:55:54]     [round_3] internal=0.021838 outer=0.023415 epochs=30 time=5.3s
+[11:55:59]     [round_4] internal=0.024941 outer=0.022126 epochs=30 time=5.1s
+[11:55:59]   [tune] mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.022516 outer=0.022839 (26s)
+[11:55:59]   [tune] mlp 最优配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} (internal=0.021156)
+[11:55:59] [fit] mlp 开始 5 折训练 (epochs<=80)
+[11:56:04]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.3s
+[11:56:08]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[11:56:14]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[11:56:18]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[11:56:25]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=7.0s
+[11:56:26] [done] mlp: 参数量 1,084,622, fold 均值 0.022019±0.002039, OOF 0.022019, 单折均时 5.2s
+[11:56:26] 
+[11:56:26] ==============================================================================
+[11:56:26] 模型 res_mlp
+[11:56:26] ==============================================================================
+[11:56:29]     [round_0] internal=0.021331 outer=0.025516 epochs=15 time=3.5s
+[11:56:33]     [round_1] internal=0.019537 outer=0.021312 epochs=15 time=3.6s
+[11:56:36]     [round_2] internal=0.022274 outer=0.019296 epochs=14 time=3.4s
+[11:56:40]     [round_3] internal=0.020574 outer=0.022378 epochs=15 time=3.6s
+[11:56:43]     [round_4] internal=0.020302 outer=0.020407 epochs=14 time=3.2s
+[11:56:43]   [tune] res_mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.020804 outer=0.021782 (17s)
+[11:56:46]     [round_0] internal=0.021469 outer=0.025962 epochs=10 time=2.8s
+[11:56:49]     [round_1] internal=0.019728 outer=0.021564 epochs=12 time=3.2s
+[11:56:53]     [round_2] internal=0.021862 outer=0.019112 epochs=14 time=3.8s
+[11:56:56]     [round_3] internal=0.020616 outer=0.022424 epochs=12 time=3.2s
+[11:56:59]     [round_4] internal=0.020672 outer=0.020702 epochs=11 time=3.1s
+[11:56:59]   [tune] res_mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.020869 outer=0.021953 (16s)
+[11:57:02]     [round_0] internal=0.021207 outer=0.025032 epochs=12 time=3.3s
+[11:57:06]     [round_1] internal=0.019780 outer=0.021225 epochs=13 time=3.5s
+[11:57:09]     [round_2] internal=0.021897 outer=0.019124 epochs=14 time=3.7s
+[11:57:13]     [round_3] internal=0.020552 outer=0.022475 epochs=12 time=3.2s
+[11:57:16]     [round_4] internal=0.020260 outer=0.020632 epochs=14 time=3.7s
+[11:57:16]   [tune] res_mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.020739 outer=0.021697 (17s)
+[11:57:21]     [round_0] internal=0.021131 outer=0.024517 epochs=19 time=4.6s
+[11:57:26]     [round_1] internal=0.019765 outer=0.021213 epochs=20 time=4.8s
+[11:57:31]     [round_2] internal=0.022015 outer=0.019195 epochs=22 time=5.2s
+[11:57:35]     [round_3] internal=0.020605 outer=0.022611 epochs=17 time=4.1s
+[11:57:40]     [round_4] internal=0.020907 outer=0.020302 epochs=20 time=4.8s
+[11:57:40]   [tune] res_mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.020885 outer=0.021568 (23s)
+[11:57:40]   [tune] res_mlp 最优配置: {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} (internal=0.020739)
+[11:57:40] [fit] res_mlp 开始 5 折训练 (epochs<=80)
+[11:57:44]     [round_0] internal=0.021207 outer=0.025032 epochs=17 time=4.5s
+[11:57:49]     [round_1] internal=0.019780 outer=0.021225 epochs=18 time=4.7s
+[11:57:54]     [round_2] internal=0.021897 outer=0.019124 epochs=19 time=5.0s
+[11:57:59]     [round_3] internal=0.020552 outer=0.022475 epochs=17 time=4.5s
+[11:58:03]     [round_4] internal=0.020260 outer=0.020632 epochs=19 time=4.9s
+[11:58:04] [done] res_mlp: 参数量 5,322,958, fold 均值 0.021697±0.001985, OOF 0.021697, 单折均时 4.7s
+[11:58:04] 
+[11:58:04] ==============================================================================
+[11:58:04] 模型 proj_1dcnn
+[11:58:04] ==============================================================================
+[11:58:09]     [round_0] internal=0.020996 outer=0.024952 epochs=30 time=5.5s
+[11:58:14]     [round_1] internal=0.019435 outer=0.021045 epochs=30 time=5.0s
+[11:58:19]     [round_2] internal=0.021852 outer=0.019332 epochs=30 time=5.2s
+[11:58:24]     [round_3] internal=0.020353 outer=0.021933 epochs=30 time=5.1s
+[11:58:30]     [round_4] internal=0.024155 outer=0.020099 epochs=30 time=5.2s
+[11:58:30]   [tune] proj_1dcnn cfg0 {'lr': 0.001, 'dropout': 0.2} -> internal=0.021358 outer=0.021472 (26s)
+[11:58:35]     [round_0] internal=0.021162 outer=0.025903 epochs=30 time=5.1s
+[11:58:40]     [round_1] internal=0.019793 outer=0.021144 epochs=30 time=5.2s
+[11:58:45]     [round_2] internal=0.022165 outer=0.019498 epochs=30 time=5.1s
+[11:58:50]     [round_3] internal=0.020343 outer=0.022776 epochs=30 time=5.2s
+[11:58:55]     [round_4] internal=0.024476 outer=0.020235 epochs=30 time=5.1s
+[11:58:55]   [tune] proj_1dcnn cfg1 {'lr': 0.001, 'dropout': 0.4} -> internal=0.021588 outer=0.021911 (26s)
+[11:59:01]     [round_0] internal=0.022527 outer=0.026330 epochs=30 time=5.1s
+[11:59:06]     [round_1] internal=0.022013 outer=0.022577 epochs=30 time=5.1s
+[11:59:11]     [round_2] internal=0.023881 outer=0.021924 epochs=30 time=5.1s
+[11:59:16]     [round_3] internal=0.022261 outer=0.024232 epochs=30 time=5.0s
+[11:59:21]     [round_4] internal=0.026356 outer=0.022268 epochs=30 time=5.2s
+[11:59:21]   [tune] proj_1dcnn cfg2 {'lr': 0.0005, 'dropout': 0.2} -> internal=0.023407 outer=0.023466 (26s)
+[11:59:26]     [round_0] internal=0.022760 outer=0.026376 epochs=30 time=5.2s
+[11:59:31]     [round_1] internal=0.022429 outer=0.022784 epochs=30 time=5.1s
+[11:59:36]     [round_2] internal=0.024255 outer=0.022376 epochs=30 time=5.1s
+[11:59:42]     [round_3] internal=0.022658 outer=0.024304 epochs=30 time=5.2s
+[11:59:47]     [round_4] internal=0.026270 outer=0.022375 epochs=30 time=5.2s
+[11:59:47]   [tune] proj_1dcnn cfg3 {'lr': 0.0005, 'dropout': 0.4} -> internal=0.023675 outer=0.023643 (26s)
+[11:59:47]   [tune] proj_1dcnn 最优配置: {'lr': 0.001, 'dropout': 0.2} (internal=0.021358)
+[11:59:47] [fit] proj_1dcnn 开始 5 折训练 (epochs<=80)
+[11:59:54]     [round_0] internal=0.020960 outer=0.024894 epochs=44 time=7.6s
+[12:00:03]     [round_1] internal=0.019317 outer=0.020985 epochs=48 time=8.2s
+[12:00:11]     [round_2] internal=0.020998 outer=0.019035 epochs=49 time=8.3s
+[12:00:19]     [round_3] internal=0.020220 outer=0.021351 epochs=45 time=7.8s
+[12:00:26]     [round_4] internal=0.023941 outer=0.020078 epochs=45 time=7.6s
+[12:00:27] [done] proj_1dcnn: 参数量 1,001,166, fold 均值 0.021269±0.001982, OOF 0.021268, 单折均时 7.9s
+[12:00:27] 
+[12:00:27] ==============================================================================
+[12:00:27] 模型 direct_1dcnn
+[12:00:27] ==============================================================================
+[12:00:27] [cfg] direct_1dcnn 固定配置: {'lr': 0.001, 'dropout': 0.3}
+[12:00:27] [fit] direct_1dcnn 开始 5 折训练 (epochs<=80)
+[12:01:01]     [round_0] internal=0.022163 outer=0.028141 epochs=51 time=34.2s
+[12:01:54]     [round_1] internal=0.021222 outer=0.022171 epochs=80 time=53.2s
+[12:03:05]     [round_2] internal=0.023132 outer=0.021102 epochs=75 time=71.0s
+[12:04:24]     [round_3] internal=0.021604 outer=0.023355 epochs=80 time=78.9s
+[12:05:43]     [round_4] internal=0.023927 outer=0.021611 epochs=80 time=78.7s
+[12:05:43] [done] direct_1dcnn: 参数量 62,286, fold 均值 0.023276±0.002545, OOF 0.023276, 单折均时 63.2s
+[12:05:43] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[12:05:43] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[12:05:44] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[12:05:44] [done] C 模块完成, 耗时 700.0s
+[12:05:45] [stage] train 完成, 耗时 11.7 分钟
+[12:05:45] 
+[12:05:45] ==============================================================================
+[12:05:45] 阶段 [ablations] 模块 3 | 三类消融实验
+[12:05:45] ==============================================================================
+[12:05:45] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:05:45] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\ablations.log
+[12:05:49] 
+[12:05:49] ==============================================================================
+[12:05:49] 模块 3 | 消融实验 (run_ablations.py)
+[12:05:49] ==============================================================================
+[12:05:49] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:05:49] [cfg] 采用主实验 mlp 最优超参: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[12:05:49] 
+[12:05:49] ==============================================================================
+[12:05:49] 消融 1 | 特征组合 (6 组配置 × 5 折)
+[12:05:49] ==============================================================================
+[12:05:55]     [round_0] internal=0.021236 outer=0.024881 epochs=24 time=6.2s
+[12:06:00]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:06:05]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[12:06:10]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:06:17]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.8s
+[12:06:17] [feat] base            OOF=0.021898 (28s)
+[12:06:21]     [round_0] internal=0.021577 outer=0.025622 epochs=26 time=4.7s
+[12:06:26]     [round_1] internal=0.019994 outer=0.021453 epochs=27 time=4.8s
+[12:06:31]     [round_2] internal=0.022327 outer=0.019168 epochs=28 time=5.1s
+[12:06:35]     [round_3] internal=0.020506 outer=0.022744 epochs=23 time=4.0s
+[12:06:40]     [round_4] internal=0.023100 outer=0.020820 epochs=28 time=4.9s
+[12:06:40] [feat] only_g          OOF=0.021961 (24s)
+[12:06:46]     [round_0] internal=0.021443 outer=0.026275 epochs=31 time=5.3s
+[12:06:51]     [round_1] internal=0.019986 outer=0.021162 epochs=30 time=5.3s
+[12:06:57]     [round_2] internal=0.020030 outer=0.019545 epochs=35 time=6.0s
+[12:07:02]     [round_3] internal=0.020438 outer=0.020266 epochs=29 time=4.9s
+[12:07:11]     [round_4] internal=0.021437 outer=0.021478 epochs=54 time=9.2s
+[12:07:11] [feat] only_c          OOF=0.021745 (31s)
+[12:07:16]     [round_0] internal=0.021143 outer=0.025111 epochs=26 time=4.6s
+[12:07:21]     [round_1] internal=0.019614 outer=0.021118 epochs=26 time=4.7s
+[12:07:26]     [round_2] internal=0.021214 outer=0.018985 epochs=29 time=5.0s
+[12:07:31]     [round_3] internal=0.020472 outer=0.021586 epochs=28 time=4.9s
+[12:07:36]     [round_4] internal=0.022450 outer=0.020792 epochs=29 time=5.1s
+[12:07:36] [feat] base_pca        OOF=0.021518 (25s)
+[12:07:40]     [round_0] internal=0.021134 outer=0.024807 epochs=25 time=4.5s
+[12:07:45]     [round_1] internal=0.019654 outer=0.021179 epochs=28 time=4.9s
+[12:07:50]     [round_2] internal=0.021300 outer=0.019056 epochs=27 time=4.8s
+[12:07:55]     [round_3] internal=0.020416 outer=0.021735 epochs=26 time=4.6s
+[12:08:00]     [round_4] internal=0.022317 outer=0.020479 epochs=29 time=5.2s
+[12:08:00] [feat] base_stats      OOF=0.021451 (24s)
+[12:08:04]     [round_0] internal=0.021126 outer=0.024525 epochs=25 time=4.3s
+[12:08:09]     [round_1] internal=0.019840 outer=0.021107 epochs=26 time=4.6s
+[12:08:14]     [round_2] internal=0.020832 outer=0.018907 epochs=29 time=5.1s
+[12:08:18]     [round_3] internal=0.020370 outer=0.021946 epochs=23 time=4.1s
+[12:08:23]     [round_4] internal=0.022955 outer=0.020800 epochs=31 time=5.4s
+[12:08:24] [feat] base_pca_stats  OOF=0.021457 (24s)
+[12:08:24] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_features.csv
+[12:08:24] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\ablation_features.png
+[12:08:24] 
+[12:08:24] ==============================================================================
+[12:08:24] 消融 2 | 分折策略 (drug_id 分组 vs 随机)
+[12:08:24] ==============================================================================
+[12:08:29]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.5s
+[12:08:33]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:08:39]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.5s
+[12:08:43]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:08:50]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[12:08:50] [split] drug_group   OOF=0.022019
+[12:08:55]     [round_0] internal=0.017336 outer=0.017294 epochs=29 time=5.1s
+[12:09:01]     [round_1] internal=0.017359 outer=0.017262 epochs=29 time=5.1s
+[12:09:06]     [round_2] internal=0.017909 outer=0.017387 epochs=29 time=5.0s
+[12:09:11]     [round_3] internal=0.017455 outer=0.017965 epochs=30 time=5.2s
+[12:09:16]     [round_4] internal=0.017382 outer=0.017507 epochs=28 time=4.9s
+[12:09:16] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\preds\mlp_random_split_oof.npy
+[12:09:16] [split] random       OOF=0.017483
+[12:09:16] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_splits.csv
+[12:09:16] 
+[12:09:16] ==============================================================================
+[12:09:16] 消融 3 | 单任务 vs 多任务辅助标签
+[12:09:16] ==============================================================================
+[12:09:20]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.4s
+[12:09:25]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:09:30]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[12:09:35]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:09:42]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.8s
+[12:09:42] [task] scored     OOF=0.022019
+[12:09:48]     [round_0] internal=0.021082 outer=0.025813 epochs=36 time=6.4s
+[12:09:55]     [round_1] internal=0.019838 outer=0.021305 epochs=36 time=6.4s
+[12:10:02]     [round_2] internal=0.021625 outer=0.019047 epochs=41 time=7.1s
+[12:10:09]     [round_3] internal=0.020461 outer=0.022407 epochs=40 time=7.1s
+[12:10:16]     [round_4] internal=0.022092 outer=0.020655 epochs=38 time=6.7s
+[12:10:16] [task] multitask  OOF=0.021845
+[12:10:16] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_multitask.csv
+[12:10:16] [save] 多任务优于单任务, 已保存其 OOF 与测试预测供后续融合
+[12:10:16] [done] 消融实验完成, 耗时 267.4s
+[12:10:17] [stage] ablations 完成, 耗时 4.5 分钟
+[12:10:17] 
+[12:10:17] ==============================================================================
+[12:10:17] 阶段 [active_learning] 模块 4 | 主动学习模拟
+[12:10:17] ==============================================================================
+[12:10:17] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:10:17] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\active_learning.log
+[12:10:21] 
+[12:10:21] ==============================================================================
+[12:10:21] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[12:10:21] ==============================================================================
+[12:10:21] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:10:21] [input] 未标注药物池: 13,169 条样本, 考场 outer_val: 4,389 条
+[12:10:21] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[12:10:21] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[12:10:21]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[12:10:25]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035022
+[12:10:26]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[12:10:28]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[12:10:31]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.027994
+[12:10:34]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027434
+[12:10:38]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027019
+[12:10:41]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027335
+[12:10:45]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[12:10:48]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.026085
+[12:10:52]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.025540
+[12:10:56]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[12:11:00]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.025993
+[12:11:05]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[12:11:05]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[12:11:06]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:11:08]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[12:11:10]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028747
+[12:11:13]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028503
+[12:11:16]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027777
+[12:11:18]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027265
+[12:11:22]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.027558
+[12:11:25]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[12:11:29]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027304
+[12:11:33]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027089
+[12:11:37]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.026926
+[12:11:40]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.026841
+[12:11:44]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027230
+[12:11:44]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[12:11:46]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:11:47]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031281
+[12:11:50]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029553
+[12:11:52]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.028985
+[12:11:54]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.029445
+[12:11:57]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.027956
+[12:12:00]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.027747
+[12:12:03]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027491
+[12:12:06]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.027738
+[12:12:09]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.027321
+[12:12:13]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.027427
+[12:12:17]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[12:12:21]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.027461
+[12:12:21]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[12:12:23]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034878
+[12:12:24]     node=1 budget=15% drugs=299 samples=1,760 outer_logloss=0.031243
+[12:12:27]     node=2 budget=20% drugs=399 samples=2,322 outer_logloss=0.029327
+[12:12:30]     node=3 budget=25% drugs=498 samples=2,903 outer_logloss=0.028739
+[12:12:33]     node=4 budget=30% drugs=598 samples=3,489 outer_logloss=0.028332
+[12:12:36]     node=5 budget=35% drugs=698 samples=4,060 outer_logloss=0.028377
+[12:12:38]     node=6 budget=40% drugs=797 samples=4,689 outer_logloss=0.028781
+[12:12:43]     node=7 budget=45% drugs=897 samples=5,301 outer_logloss=0.027442
+[12:12:47]     node=8 budget=50% drugs=996 samples=5,927 outer_logloss=0.027466
+[12:12:51]     node=9 budget=55% drugs=1096 samples=6,527 outer_logloss=0.027037
+[12:12:56]     node=10 budget=60% drugs=1196 samples=7,127 outer_logloss=0.026679
+[12:12:59]     node=11 budget=65% drugs=1295 samples=7,752 outer_logloss=0.027349
+[12:13:04]     node=12 budget=70% drugs=1395 samples=8,400 outer_logloss=0.026544
+[12:13:04]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[12:13:05]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:13:07]     node=1 budget=15% drugs=299 samples=1,718 outer_logloss=0.031639
+[12:13:09]     node=2 budget=20% drugs=399 samples=2,284 outer_logloss=0.030181
+[12:13:12]     node=3 budget=25% drugs=498 samples=2,874 outer_logloss=0.028861
+[12:13:15]     node=4 budget=30% drugs=598 samples=3,481 outer_logloss=0.028670
+[12:13:18]     node=5 budget=35% drugs=698 samples=4,060 outer_logloss=0.028052
+[12:13:20]     node=6 budget=40% drugs=797 samples=4,665 outer_logloss=0.028537
+[12:13:23]     node=7 budget=45% drugs=897 samples=5,261 outer_logloss=0.028037
+[12:13:26]     node=8 budget=50% drugs=996 samples=5,879 outer_logloss=0.028300
+[12:13:30]     node=9 budget=55% drugs=1096 samples=6,507 outer_logloss=0.028040
+[12:13:34]     node=10 budget=60% drugs=1196 samples=7,133 outer_logloss=0.026852
+[12:13:39]     node=11 budget=65% drugs=1295 samples=7,755 outer_logloss=0.025620
+[12:13:43]     node=12 budget=70% drugs=1395 samples=8,380 outer_logloss=0.026562
+[12:13:43]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[12:13:45]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:13:46]     node=1 budget=15% drugs=299 samples=1,951 outer_logloss=0.031258
+[12:13:49]     node=2 budget=20% drugs=399 samples=2,516 outer_logloss=0.029710
+[12:13:51]     node=3 budget=25% drugs=498 samples=3,098 outer_logloss=0.029494
+[12:13:53]     node=4 budget=30% drugs=598 samples=3,871 outer_logloss=0.028506
+[12:13:57]     node=5 budget=35% drugs=698 samples=4,466 outer_logloss=0.028220
+[12:14:00]     node=6 budget=40% drugs=797 samples=5,075 outer_logloss=0.028272
+[12:14:03]     node=7 budget=45% drugs=897 samples=5,715 outer_logloss=0.027988
+[12:14:07]     node=8 budget=50% drugs=996 samples=6,287 outer_logloss=0.028257
+[12:14:10]     node=9 budget=55% drugs=1096 samples=6,894 outer_logloss=0.027897
+[12:14:14]     node=10 budget=60% drugs=1196 samples=7,692 outer_logloss=0.026991
+[12:14:17]     node=11 budget=65% drugs=1295 samples=8,327 outer_logloss=0.026819
+[12:14:20]     node=12 budget=70% drugs=1395 samples=8,933 outer_logloss=0.026554
+[12:14:20]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[12:14:22]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034878
+[12:14:24]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[12:14:26]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.026124
+[12:14:29]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025113
+[12:14:33]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.025356
+[12:14:37]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025094
+[12:14:42]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.025208
+[12:14:45]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.025225
+[12:14:49]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025609
+[12:14:54]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.025679
+[12:14:58]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025708
+[12:15:03]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025399
+[12:15:08]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025255
+[12:15:08]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[12:15:09]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:15:11]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027041
+[12:15:13]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.025763
+[12:15:16]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.026196
+[12:15:19]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.025713
+[12:15:22]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025678
+[12:15:25]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026202
+[12:15:29]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[12:15:32]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025609
+[12:15:37]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025866
+[12:15:42]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[12:15:45]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025149
+[12:15:50]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025017
+[12:15:50]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[12:15:51]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:15:54]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[12:15:56]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026647
+[12:15:59]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.025620
+[12:16:02]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025926
+[12:16:06]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025788
+[12:16:09]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.025912
+[12:16:12]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025588
+[12:16:16]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.026350
+[12:16:19]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.025554
+[12:16:24]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025841
+[12:16:28]     node=11 budget=65% drugs=1295 samples=8,690 outer_logloss=0.025867
+[12:16:32]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.025572
+[12:16:32] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\active_learning_curve.csv (117 行)
+[12:16:32] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\active_learning_curve.png
+[12:16:32] [summary] 各策略平均 outer Log Loss:
+[12:16:32]   random       10%:0.03454 15%:0.03066 20%:0.02878 25%:0.02849 30%:0.02822 35%:0.02741 40%:0.02755 45%:0.02683 50%:0.02704 55%:0.02665 60%:0.02666 65%:0.02668 70%:0.02692
+[12:16:32]   uncertainty  10%:0.03449 15%:0.03138 20%:0.02974 25%:0.02903 30%:0.02850 35%:0.02822 40%:0.02853 45%:0.02782 50%:0.02801 55%:0.02766 60%:0.02684 65%:0.02660 70%:0.02655
+[12:16:32]   diversity    10%:0.03449 15%:0.02698 20%:0.02618 25%:0.02564 30%:0.02566 35%:0.02552 40%:0.02577 45%:0.02526 50%:0.02586 55%:0.02570 60%:0.02568 65%:0.02547 70%:0.02528
+[12:16:32] [done] 主动学习模拟完成, 耗时 371.3s
+[12:16:33] [stage] active_learning 完成, 耗时 6.3 分钟
+[12:16:33] 
+[12:16:33] ==============================================================================
+[12:16:33] 阶段 [summary] 模块 5 | 汇总验收报告
+[12:16:33] ==============================================================================
+[12:16:33] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\summarize.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:16:33] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\summary.log
+[12:16:36] 
+[12:16:36] ==============================================================================
+[12:16:36] 模块 5 | 汇总报告 (summarize.py)
+[12:16:36] ==============================================================================
+[12:16:37] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md (142 行)
+[12:16:37] [done] 汇总完成
+[12:16:37] [stage] summary 完成, 耗时 0.1 分钟
+[12:16:37] 
+[12:16:37] ==============================================================================
+[12:16:37] 流水线结束
+[12:16:37] ==============================================================================
+[12:16:37] [status] features         ok            0.3 分钟  
+[12:16:37] [status] train            ok           11.7 分钟  
+[12:16:37] [status] ablations        ok            4.5 分钟  
+[12:16:37] [status] active_learning  ok            6.3 分钟  
+[12:16:37] [status] summary          ok            0.1 分钟  
+[12:16:37] [status] 总耗时 22.9 分钟, 成功 5/5 个阶段
+[12:16:37] [output] 验收报告: E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md
+[12:16:37] [output] 日志: E:\Desktop\大三上\ML\MultiLabelsMoA\results\overnight.log
+[12:18:08] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:18:17]     [round_0] internal=0.024550 outer=0.034327 epochs=100 time=8.5s
+[12:18:17]     [warn] lr1e-2_wd1e-4_100: 17559 个样本未被任何 outer_val 覆盖
+[12:18:30]     [round_0] internal=0.026540 outer=0.034762 epochs=200 time=13.2s
+[12:18:30]     [warn] lr1e-3_wd1e-2_200: 17559 个样本未被任何 outer_val 覆盖
+[12:18:37]     [round_0] internal=0.024688 outer=0.036387 epochs=100 time=6.6s
+[12:18:37]     [warn] lr1e-2_wd1e-3_100: 17559 个样本未被任何 outer_val 覆盖
+[12:18:47]     [round_0] internal=0.024671 outer=0.035197 epochs=150 time=9.9s
+[12:18:47]     [warn] lr5e-3_wd1e-3_150: 17559 个样本未被任何 outer_val 覆盖
+[12:19:06] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:19:13]     [round_0] internal=0.021841 outer=0.025508 epochs=25 time=6.3s
+[12:19:17]     [round_1] internal=0.019704 outer=0.021506 epochs=22 time=4.0s
+[12:19:17]     [warn] mlp_80ep_pat10: 13169 个样本未被任何 outer_val 覆盖
+[12:19:24]     [round_0] internal=0.021547 outer=0.024863 epochs=40 time=7.4s
+[12:19:31]     [round_1] internal=0.019704 outer=0.021506 epochs=37 time=6.8s
+[12:19:31]     [warn] mlp_200ep_pat25: 13169 个样本未被任何 outer_val 覆盖
+[12:20:07]     [round_0] internal=0.021546 outer=0.024859 epochs=200 time=35.8s
+[12:20:42]     [round_1] internal=0.019703 outer=0.021501 epochs=200 time=35.4s
+[12:20:42]     [warn] mlp_200ep_cosine: 13169 个样本未被任何 outer_val 覆盖
+[12:21:18]     [round_0] internal=0.021950 outer=0.025829 epochs=200 time=35.8s
+[12:21:53]     [round_1] internal=0.020000 outer=0.021793 epochs=200 time=35.0s
+[12:21:53]     [warn] mlp_200ep_cos_5e-4: 13169 个样本未被任何 outer_val 覆盖
+[12:22:34] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:22:49]     [round_0] internal=0.026522 outer=0.034807 epochs=200 time=14.9s
+[12:23:02]     [round_1] internal=0.025419 outer=0.026316 epochs=200 time=13.4s
+[12:23:16]     [round_2] internal=0.026606 outer=0.025030 epochs=200 time=13.3s
+[12:23:29]     [round_3] internal=0.026629 outer=0.026747 epochs=200 time=13.3s
+[12:23:42]     [round_4] internal=0.034376 outer=0.032594 epochs=184 time=12.4s
+[12:23:55]     [round_0] internal=0.024627 outer=0.034853 epochs=200 time=13.4s
+[12:24:08]     [round_1] internal=0.023142 outer=0.024120 epochs=200 time=13.3s
+[12:24:22]     [round_2] internal=0.024514 outer=0.022715 epochs=200 time=13.5s
+[12:24:35]     [round_3] internal=0.024825 outer=0.024831 epochs=200 time=13.4s
+[12:24:43]     [round_4] internal=0.033161 outer=0.031483 epochs=120 time=8.1s
+[12:24:50]     [round_0] internal=0.024704 outer=0.035485 epochs=97 time=6.6s
+[12:24:57]     [round_1] internal=0.022940 outer=0.023987 epochs=104 time=7.1s
+[12:25:03]     [round_2] internal=0.024530 outer=0.022502 epochs=91 time=6.1s
+[12:25:09]     [round_3] internal=0.024581 outer=0.024828 epochs=91 time=6.1s
+[12:25:14]     [round_4] internal=0.027737 outer=0.025764 epochs=69 time=4.7s
+[12:25:46] 
+[12:25:46] ==============================================================================
+[12:25:46] C 模块 | 主模型五折训练 (train_main.py)
+[12:25:46] ==============================================================================
+[12:25:46] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:25:46] [input] 处理组 21,948 条, 评分标签 206 个
+[12:25:46] 
+[12:25:46] ==============================================================================
+[12:25:46] 模型 lr
+[12:25:46] ==============================================================================
+[12:25:46] [cfg] lr 固定配置: {'lr': 0.01, 'weight_decay': 0.01}
+[12:25:46] [fit] lr 开始 5 折训练 (epochs<=80)
+[12:25:58]     [round_0] internal=0.024656 outer=0.035257 epochs=150 time=11.7s
+[12:26:05]     [round_1] internal=0.022940 outer=0.023987 epochs=104 time=7.0s
+[12:26:11]     [round_2] internal=0.024530 outer=0.022502 epochs=91 time=6.2s
+[12:26:17]     [round_3] internal=0.024581 outer=0.024828 epochs=91 time=6.2s
+[12:26:22]     [round_4] internal=0.027737 outer=0.025764 epochs=69 time=4.8s
+[12:26:22] [done] lr: 参数量 180,662, fold 均值 0.026468±0.004524, OOF 0.026485, 单折均时 7.1s
+[12:26:23] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[12:26:23] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[12:26:23] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[12:26:23] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[12:26:23] [done] C 模块完成, 耗时 37.1s
+[12:26:50] 
+[12:26:50] ==============================================================================
+[12:26:50] C 模块 | 主模型五折训练 (train_main.py)
+[12:26:50] ==============================================================================
+[12:26:50] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:26:50] [input] 处理组 21,948 条, 评分标签 206 个
+[12:26:50] 
+[12:26:50] ==============================================================================
+[12:26:50] 模型 lr
+[12:26:50] ==============================================================================
+[12:26:50] [cfg] lr 复用配置: {'lr': 0.01, 'weight_decay': 0.01}
+[12:26:50] [fit] lr 开始 5 折训练 (epochs<=80)
+[12:26:58]     [round_0] internal=0.024710 outer=0.035627 epochs=97 time=8.1s
+[12:27:05]     [round_1] internal=0.022940 outer=0.023987 epochs=104 time=7.1s
+[12:27:12]     [round_2] internal=0.024530 outer=0.022502 epochs=91 time=6.3s
+[12:27:18]     [round_3] internal=0.024581 outer=0.024828 epochs=91 time=6.2s
+[12:27:23]     [round_4] internal=0.027737 outer=0.025764 epochs=69 time=4.8s
+[12:27:23] [done] lr: 参数量 180,662, fold 均值 0.026542±0.004668, OOF 0.026559, 单折均时 6.5s
+[12:27:23] 
+[12:27:23] ==============================================================================
+[12:27:23] 模型 mlp
+[12:27:23] ==============================================================================
+[12:27:23] [cfg] mlp 复用配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[12:27:23] [fit] mlp 开始 5 折训练 (epochs<=80)
+[12:27:27]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.6s
+[12:27:32]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.9s
+[12:27:38]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[12:27:42]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:27:49]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[12:27:49] [done] mlp: 参数量 1,084,622, fold 均值 0.022019±0.002039, OOF 0.022019, 单折均时 5.2s
+[12:27:49] 
+[12:27:49] ==============================================================================
+[12:27:49] 模型 res_mlp
+[12:27:49] ==============================================================================
+[12:27:49] [cfg] res_mlp 复用配置: {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024}
+[12:27:49] [fit] res_mlp 开始 5 折训练 (epochs<=80)
+[12:27:54]     [round_0] internal=0.021207 outer=0.025032 epochs=17 time=4.7s
+[12:27:59]     [round_1] internal=0.019780 outer=0.021225 epochs=18 time=4.9s
+[12:28:04]     [round_2] internal=0.021897 outer=0.019124 epochs=19 time=5.3s
+[12:28:09]     [round_3] internal=0.020552 outer=0.022475 epochs=17 time=4.7s
+[12:28:14]     [round_4] internal=0.020260 outer=0.020632 epochs=19 time=5.2s
+[12:28:14] [done] res_mlp: 参数量 5,322,958, fold 均值 0.021697±0.001985, OOF 0.021697, 单折均时 5.0s
+[12:28:14] 
+[12:28:14] ==============================================================================
+[12:28:14] 模型 proj_1dcnn
+[12:28:14] ==============================================================================
+[12:28:14] [cfg] proj_1dcnn 复用配置: {'lr': 0.001, 'dropout': 0.2}
+[12:28:14] [fit] proj_1dcnn 开始 5 折训练 (epochs<=80)
+[12:28:22]     [round_0] internal=0.020960 outer=0.024894 epochs=44 time=7.9s
+[12:28:30]     [round_1] internal=0.019317 outer=0.020985 epochs=48 time=8.2s
+[12:28:39]     [round_2] internal=0.020998 outer=0.019035 epochs=49 time=8.2s
+[12:28:46]     [round_3] internal=0.020220 outer=0.021351 epochs=45 time=7.7s
+[12:28:54]     [round_4] internal=0.023941 outer=0.020078 epochs=45 time=7.7s
+[12:28:54] [done] proj_1dcnn: 参数量 1,001,166, fold 均值 0.021269±0.001982, OOF 0.021268, 单折均时 7.9s
+[12:28:54] 
+[12:28:54] ==============================================================================
+[12:28:54] 模型 direct_1dcnn
+[12:28:54] ==============================================================================
+[12:28:54] [cfg] direct_1dcnn 复用配置: {'lr': 0.001, 'dropout': 0.3}
+[12:28:54] [fit] direct_1dcnn 开始 5 折训练 (epochs<=80)
+[12:29:41]     [round_0] internal=0.022163 outer=0.028141 epochs=51 time=46.8s
+[12:30:59]     [round_1] internal=0.021222 outer=0.022171 epochs=80 time=78.4s
+[12:32:13]     [round_2] internal=0.023132 outer=0.021102 epochs=75 time=73.9s
+[12:33:32]     [round_3] internal=0.021604 outer=0.023355 epochs=80 time=78.8s
+[12:34:51]     [round_4] internal=0.023927 outer=0.021611 epochs=80 time=78.8s
+[12:34:51] [done] direct_1dcnn: 参数量 62,286, fold 均值 0.023276±0.002545, OOF 0.023276, 单折均时 71.3s
+[12:34:52] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[12:34:52] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[12:34:52] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[12:34:53] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[12:34:53] [done] C 模块完成, 耗时 482.7s
+[12:35:00] 
+[12:35:00] ==============================================================================
+[12:35:00] 模块 5 | 汇总报告 (summarize.py)
+[12:35:00] ==============================================================================
+[12:35:00] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md (151 行)
+[12:35:00] [done] 汇总完成
+[12:35:40] 
+[12:35:40] ==============================================================================
+[12:35:40] MoA 整夜实验流水线启动
+[12:35:40] ==============================================================================
+[12:35:40] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:35:40] [setup] 工作目录: E:\Desktop\大三上\ML\MultiLabelsMoA
+[12:35:40] [setup] 结果目录: E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:35:40] [setup] 模式: 完整实验
+[12:35:40] [setup] 设备: cuda
+[12:35:40] [setup] 阶段: ['features']
+[12:35:40] [setup] 全局种子: 42
+[12:35:40] 
+[12:35:40] ==============================================================================
+[12:35:40] 阶段 [features] B 模块 | 特征工程
+[12:35:40] ==============================================================================
+[12:35:40] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:35:40] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\features.log
+[12:35:45] 
+[12:35:45] ==============================================================================
+[12:35:45] B 模块 | 特征工程 (build_features.py)
+[12:35:45] ==============================================================================
+[12:35:45] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[12:35:45] [input] 划分: 21,948 条处理组样本, 5 轮
+[12:35:46] [input] g- 特征 772 列, c- 特征 100 列
+[12:35:46] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[12:35:49] [stats] 行级统计特征 12 列
+[12:35:49] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:35:50] [round_0] 完成 (1.7s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[12:35:50] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[12:35:52] [round_1] 完成 (1.8s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[12:35:52] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:35:54] [round_2] 完成 (2.0s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[12:35:54] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:35:56] [round_3] 完成 (1.8s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[12:35:56] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:35:58] [round_4] 完成 (1.7s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[12:35:58] [pca] 达到 95% 解释方差所需主成分: g=-1 (上限 256), c=65 (上限 99)
+[12:35:59] [config] base             876 维  <- g + c + cond
+[12:35:59] [config] only_g           776 维  <- g + cond
+[12:35:59] [config] only_c           104 维  <- c + cond
+[12:35:59] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[12:35:59] [config] base_stats       888 维  <- g + c + cond + stats
+[12:35:59] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[12:35:59] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 13.4s)
+[12:35:59] [stage] features 完成, 耗时 0.3 分钟
+[12:35:59] 
+[12:35:59] ==============================================================================
+[12:35:59] 流水线结束
+[12:35:59] ==============================================================================
+[12:35:59] [status] features         ok            0.3 分钟  
+[12:35:59] [status] 总耗时 0.3 分钟, 成功 1/1 个阶段
+[12:35:59] [output] 验收报告: E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md
+[12:35:59] [output] 日志: E:\Desktop\大三上\ML\MultiLabelsMoA\results\overnight.log
+[12:36:11] 
+[12:36:11] ==============================================================================
+[12:36:11] MoA 整夜实验流水线启动
+[12:36:11] ==============================================================================
+[12:36:11] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:36:11] [setup] 工作目录: E:\Desktop\大三上\ML\MultiLabelsMoA
+[12:36:11] [setup] 结果目录: E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:36:11] [setup] 模式: 完整实验
+[12:36:11] [setup] 设备: cuda
+[12:36:11] [setup] 阶段: ['features', 'train', 'ablations', 'active_learning', 'summary']
+[12:36:11] [setup] 全局种子: 42
+[12:36:11] 
+[12:36:11] ==============================================================================
+[12:36:11] 阶段 [features] B 模块 | 特征工程
+[12:36:11] ==============================================================================
+[12:36:11] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:36:11] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\features.log
+[12:36:15] 
+[12:36:15] ==============================================================================
+[12:36:15] B 模块 | 特征工程 (build_features.py)
+[12:36:15] ==============================================================================
+[12:36:15] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[12:36:15] [input] 划分: 21,948 条处理组样本, 5 轮
+[12:36:16] [input] g- 特征 772 列, c- 特征 100 列
+[12:36:16] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[12:36:19] [stats] 行级统计特征 12 列
+[12:36:19] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:36:21] [round_0] 完成 (2.8s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[12:36:21] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[12:36:23] [round_1] 完成 (1.9s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[12:36:23] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:36:25] [round_2] 完成 (2.1s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[12:36:25] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:36:27] [round_3] 完成 (2.1s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[12:36:27] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[12:36:30] [round_4] 完成 (2.3s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[12:36:30] [pca] 达到 95% 解释方差所需主成分: g=-1 (上限 256), c=65 (上限 99)
+[12:36:31] [config] base             876 维  <- g + c + cond
+[12:36:31] [config] only_g           776 维  <- g + cond
+[12:36:31] [config] only_c           104 维  <- c + cond
+[12:36:31] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[12:36:31] [config] base_stats       888 维  <- g + c + cond + stats
+[12:36:31] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[12:36:31] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 15.3s)
+[12:36:31] [stage] features 完成, 耗时 0.3 分钟
+[12:36:31] 
+[12:36:31] ==============================================================================
+[12:36:31] 阶段 [train] C 模块 | 主模型五折训练
+[12:36:31] ==============================================================================
+[12:36:31] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:36:31] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\train.log
+[12:36:35] 
+[12:36:35] ==============================================================================
+[12:36:35] C 模块 | 主模型五折训练 (train_main.py)
+[12:36:35] ==============================================================================
+[12:36:35] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:36:35] [input] 处理组 21,948 条, 评分标签 206 个
+[12:36:35] 
+[12:36:35] ==============================================================================
+[12:36:35] 模型 lr
+[12:36:35] ==============================================================================
+[12:36:35] [cfg] lr 复用配置: {'lr': 0.01, 'weight_decay': 0.01}
+[12:36:35] [fit] lr 开始 5 折训练 (epochs<=80)
+[12:36:44]     [round_0] internal=0.024665 outer=0.035246 epochs=107 time=8.9s
+[12:36:51]     [round_1] internal=0.022940 outer=0.023987 epochs=104 time=6.8s
+[12:36:57]     [round_2] internal=0.024530 outer=0.022502 epochs=91 time=6.1s
+[12:37:03]     [round_3] internal=0.024581 outer=0.024828 epochs=91 time=6.1s
+[12:37:08]     [round_4] internal=0.027737 outer=0.025764 epochs=69 time=4.8s
+[12:37:08] [done] lr: 参数量 180,662, fold 均值 0.026465±0.004519, OOF 0.026483, 单折均时 6.5s
+[12:37:08] 
+[12:37:08] ==============================================================================
+[12:37:08] 模型 mlp
+[12:37:08] ==============================================================================
+[12:37:12]     [round_0] internal=0.021141 outer=0.025487 epochs=20 time=3.7s
+[12:37:16]     [round_1] internal=0.019665 outer=0.021362 epochs=22 time=3.8s
+[12:37:20]     [round_2] internal=0.021611 outer=0.019142 epochs=26 time=4.6s
+[12:37:24]     [round_3] internal=0.020523 outer=0.022224 epochs=21 time=3.7s
+[12:37:29]     [round_4] internal=0.022838 outer=0.020935 epochs=26 time=4.5s
+[12:37:29]   [tune] mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.021156 outer=0.021830 (20s)
+[12:37:32]     [round_0] internal=0.021547 outer=0.024863 epochs=20 time=3.9s
+[12:37:36]     [round_1] internal=0.019704 outer=0.021506 epochs=17 time=3.2s
+[12:37:40]     [round_2] internal=0.021627 outer=0.019251 epochs=23 time=4.3s
+[12:37:43]     [round_3] internal=0.021231 outer=0.023280 epochs=14 time=2.7s
+[12:37:46]     [round_4] internal=0.023550 outer=0.021214 epochs=18 time=3.3s
+[12:37:46]   [tune] mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.021532 outer=0.022023 (17s)
+[12:37:50]     [round_0] internal=0.021747 outer=0.026342 epochs=24 time=4.5s
+[12:37:54]     [round_1] internal=0.020126 outer=0.021738 epochs=22 time=4.0s
+[12:37:59]     [round_2] internal=0.021733 outer=0.019372 epochs=22 time=4.1s
+[12:38:02]     [round_3] internal=0.021076 outer=0.022394 epochs=21 time=3.9s
+[12:38:08]     [round_4] internal=0.022611 outer=0.021743 epochs=30 time=5.5s
+[12:38:08]   [tune] mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.021459 outer=0.022318 (22s)
+[12:38:13]     [round_0] internal=0.021839 outer=0.025806 epochs=30 time=5.1s
+[12:38:18]     [round_1] internal=0.020764 outer=0.022156 epochs=30 time=5.2s
+[12:38:24]     [round_2] internal=0.023199 outer=0.020691 epochs=30 time=5.2s
+[12:38:29]     [round_3] internal=0.021838 outer=0.023415 epochs=30 time=5.1s
+[12:38:34]     [round_4] internal=0.024941 outer=0.022126 epochs=30 time=5.0s
+[12:38:34]   [tune] mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.022516 outer=0.022839 (26s)
+[12:38:34]   [tune] mlp 最优配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} (internal=0.021156)
+[12:38:34] [fit] mlp 开始 5 折训练 (epochs<=80)
+[12:38:38]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.5s
+[12:38:43]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:38:48]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.5s
+[12:38:53]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:39:00]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[12:39:00] [done] mlp: 参数量 1,084,622, fold 均值 0.022019±0.002039, OOF 0.022019, 单折均时 5.2s
+[12:39:00] 
+[12:39:00] ==============================================================================
+[12:39:00] 模型 res_mlp
+[12:39:00] ==============================================================================
+[12:39:04]     [round_0] internal=0.021331 outer=0.025516 epochs=15 time=3.6s
+[12:39:07]     [round_1] internal=0.019537 outer=0.021312 epochs=15 time=3.5s
+[12:39:10]     [round_2] internal=0.022274 outer=0.019296 epochs=14 time=3.3s
+[12:39:14]     [round_3] internal=0.020574 outer=0.022378 epochs=15 time=3.5s
+[12:39:17]     [round_4] internal=0.020302 outer=0.020407 epochs=14 time=3.3s
+[12:39:17]   [tune] res_mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.020804 outer=0.021782 (17s)
+[12:39:20]     [round_0] internal=0.021469 outer=0.025962 epochs=10 time=2.9s
+[12:39:23]     [round_1] internal=0.019728 outer=0.021564 epochs=12 time=3.4s
+[12:39:27]     [round_2] internal=0.021862 outer=0.019112 epochs=14 time=3.9s
+[12:39:31]     [round_3] internal=0.020616 outer=0.022424 epochs=12 time=3.3s
+[12:39:34]     [round_4] internal=0.020672 outer=0.020702 epochs=11 time=3.1s
+[12:39:34]   [tune] res_mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.020869 outer=0.021953 (17s)
+[12:39:37]     [round_0] internal=0.021207 outer=0.025032 epochs=12 time=3.3s
+[12:39:41]     [round_1] internal=0.019780 outer=0.021225 epochs=13 time=3.6s
+[12:39:45]     [round_2] internal=0.021897 outer=0.019124 epochs=14 time=3.9s
+[12:39:48]     [round_3] internal=0.020552 outer=0.022475 epochs=12 time=3.4s
+[12:39:52]     [round_4] internal=0.020260 outer=0.020632 epochs=14 time=3.9s
+[12:39:52]   [tune] res_mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.020739 outer=0.021697 (18s)
+[12:39:57]     [round_0] internal=0.021131 outer=0.024517 epochs=19 time=4.7s
+[12:40:01]     [round_1] internal=0.019765 outer=0.021213 epochs=20 time=4.7s
+[12:40:07]     [round_2] internal=0.022015 outer=0.019195 epochs=22 time=5.2s
+[12:40:11]     [round_3] internal=0.020605 outer=0.022611 epochs=17 time=4.0s
+[12:40:15]     [round_4] internal=0.020907 outer=0.020302 epochs=20 time=4.7s
+[12:40:15]   [tune] res_mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.020885 outer=0.021568 (23s)
+[12:40:15]   [tune] res_mlp 最优配置: {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} (internal=0.020739)
+[12:40:15] [fit] res_mlp 开始 5 折训练 (epochs<=80)
+[12:40:20]     [round_0] internal=0.021207 outer=0.025032 epochs=17 time=4.7s
+[12:40:25]     [round_1] internal=0.019780 outer=0.021225 epochs=18 time=5.0s
+[12:40:30]     [round_2] internal=0.021897 outer=0.019124 epochs=19 time=5.2s
+[12:40:35]     [round_3] internal=0.020552 outer=0.022475 epochs=17 time=4.7s
+[12:40:40]     [round_4] internal=0.020260 outer=0.020632 epochs=19 time=5.2s
+[12:40:40] [done] res_mlp: 参数量 5,322,958, fold 均值 0.021697±0.001985, OOF 0.021697, 单折均时 4.9s
+[12:40:40] 
+[12:40:40] ==============================================================================
+[12:40:40] 模型 proj_1dcnn
+[12:40:40] ==============================================================================
+[12:40:46]     [round_0] internal=0.020996 outer=0.024952 epochs=30 time=5.5s
+[12:40:51]     [round_1] internal=0.019435 outer=0.021045 epochs=30 time=5.2s
+[12:40:56]     [round_2] internal=0.021852 outer=0.019332 epochs=30 time=5.2s
+[12:41:01]     [round_3] internal=0.020353 outer=0.021933 epochs=30 time=5.2s
+[12:41:07]     [round_4] internal=0.024155 outer=0.020099 epochs=30 time=5.2s
+[12:41:07]   [tune] proj_1dcnn cfg0 {'lr': 0.001, 'dropout': 0.2} -> internal=0.021358 outer=0.021472 (26s)
+[12:41:12]     [round_0] internal=0.021162 outer=0.025903 epochs=30 time=5.1s
+[12:41:17]     [round_1] internal=0.019793 outer=0.021144 epochs=30 time=5.2s
+[12:41:22]     [round_2] internal=0.022165 outer=0.019498 epochs=30 time=5.2s
+[12:41:27]     [round_3] internal=0.020343 outer=0.022776 epochs=30 time=5.2s
+[12:41:32]     [round_4] internal=0.024476 outer=0.020235 epochs=30 time=5.2s
+[12:41:32]   [tune] proj_1dcnn cfg1 {'lr': 0.001, 'dropout': 0.4} -> internal=0.021588 outer=0.021911 (26s)
+[12:41:38]     [round_0] internal=0.022527 outer=0.026330 epochs=30 time=5.2s
+[12:41:43]     [round_1] internal=0.022013 outer=0.022577 epochs=30 time=5.2s
+[12:41:48]     [round_2] internal=0.023881 outer=0.021924 epochs=30 time=5.2s
+[12:41:53]     [round_3] internal=0.022261 outer=0.024232 epochs=30 time=5.2s
+[12:41:58]     [round_4] internal=0.026356 outer=0.022268 epochs=30 time=5.1s
+[12:41:58]   [tune] proj_1dcnn cfg2 {'lr': 0.0005, 'dropout': 0.2} -> internal=0.023407 outer=0.023466 (26s)
+[12:42:04]     [round_0] internal=0.022760 outer=0.026376 epochs=30 time=5.3s
+[12:42:09]     [round_1] internal=0.022429 outer=0.022784 epochs=30 time=5.3s
+[12:42:14]     [round_2] internal=0.024255 outer=0.022376 epochs=30 time=5.2s
+[12:42:19]     [round_3] internal=0.022658 outer=0.024304 epochs=30 time=5.3s
+[12:42:24]     [round_4] internal=0.026270 outer=0.022375 epochs=30 time=5.2s
+[12:42:24]   [tune] proj_1dcnn cfg3 {'lr': 0.0005, 'dropout': 0.4} -> internal=0.023675 outer=0.023643 (26s)
+[12:42:24]   [tune] proj_1dcnn 最优配置: {'lr': 0.001, 'dropout': 0.2} (internal=0.021358)
+[12:42:24] [fit] proj_1dcnn 开始 5 折训练 (epochs<=80)
+[12:42:32]     [round_0] internal=0.020960 outer=0.024894 epochs=44 time=7.7s
+[12:42:40]     [round_1] internal=0.019317 outer=0.020985 epochs=48 time=8.1s
+[12:42:49]     [round_2] internal=0.020998 outer=0.019035 epochs=49 time=8.3s
+[12:42:56]     [round_3] internal=0.020220 outer=0.021351 epochs=45 time=7.6s
+[12:43:04]     [round_4] internal=0.023941 outer=0.020078 epochs=45 time=7.6s
+[12:43:04] [done] proj_1dcnn: 参数量 1,001,166, fold 均值 0.021269±0.001982, OOF 0.021268, 单折均时 7.9s
+[12:43:04] 
+[12:43:04] ==============================================================================
+[12:43:04] 模型 direct_1dcnn
+[12:43:04] ==============================================================================
+[12:43:04] [cfg] direct_1dcnn 复用配置: {'lr': 0.001, 'dropout': 0.3}
+[12:43:04] [fit] direct_1dcnn 开始 5 折训练 (epochs<=80)
+[12:43:53]     [round_0] internal=0.022163 outer=0.028141 epochs=51 time=48.9s
+[12:45:12]     [round_1] internal=0.021222 outer=0.022171 epochs=80 time=79.0s
+[12:46:26]     [round_2] internal=0.023132 outer=0.021102 epochs=75 time=74.0s
+[12:47:45]     [round_3] internal=0.021604 outer=0.023355 epochs=80 time=78.9s
+[12:49:04]     [round_4] internal=0.023927 outer=0.021611 epochs=80 time=78.9s
+[12:49:04] [done] direct_1dcnn: 参数量 62,286, fold 均值 0.023276±0.002545, OOF 0.023276, 单折均时 71.9s
+[12:49:04] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[12:49:04] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[12:49:04] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[12:49:05] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[12:49:05] [done] C 模块完成, 耗时 750.3s
+[12:49:06] [stage] train 完成, 耗时 12.6 分钟
+[12:49:06] 
+[12:49:06] ==============================================================================
+[12:49:06] 阶段 [ablations] 模块 3 | 三类消融实验
+[12:49:06] ==============================================================================
+[12:49:06] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:49:06] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\ablations.log
+[12:49:10] 
+[12:49:10] ==============================================================================
+[12:49:10] 模块 3 | 消融实验 (run_ablations.py)
+[12:49:10] ==============================================================================
+[12:49:10] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:49:10] [cfg] 采用主实验 mlp 最优超参: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[12:49:10] 
+[12:49:10] ==============================================================================
+[12:49:10] 消融 1 | 特征组合 (6 组配置 × 5 折)
+[12:49:10] ==============================================================================
+[12:49:16]     [round_0] internal=0.021195 outer=0.025147 epochs=24 time=6.0s
+[12:49:21]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:49:26]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.2s
+[12:49:31]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.5s
+[12:49:37]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.6s
+[12:49:38] [feat] base            OOF=0.021951 (27s)
+[12:49:42]     [round_0] internal=0.021577 outer=0.025622 epochs=26 time=4.6s
+[12:49:47]     [round_1] internal=0.019994 outer=0.021453 epochs=27 time=4.8s
+[12:49:52]     [round_2] internal=0.022327 outer=0.019168 epochs=28 time=4.9s
+[12:49:56]     [round_3] internal=0.020506 outer=0.022744 epochs=23 time=4.0s
+[12:50:01]     [round_4] internal=0.023100 outer=0.020820 epochs=28 time=4.9s
+[12:50:01] [feat] only_g          OOF=0.021961 (23s)
+[12:50:06]     [round_0] internal=0.021443 outer=0.026275 epochs=31 time=5.2s
+[12:50:11]     [round_1] internal=0.019986 outer=0.021162 epochs=30 time=5.1s
+[12:50:17]     [round_2] internal=0.020030 outer=0.019545 epochs=35 time=5.9s
+[12:50:22]     [round_3] internal=0.020438 outer=0.020266 epochs=29 time=5.1s
+[12:50:32]     [round_4] internal=0.021437 outer=0.021478 epochs=54 time=9.3s
+[12:50:32] [feat] only_c          OOF=0.021745 (31s)
+[12:50:36]     [round_0] internal=0.021143 outer=0.025111 epochs=26 time=4.6s
+[12:50:41]     [round_1] internal=0.019614 outer=0.021118 epochs=26 time=4.6s
+[12:50:46]     [round_2] internal=0.021214 outer=0.018985 epochs=29 time=5.1s
+[12:50:51]     [round_3] internal=0.020472 outer=0.021586 epochs=28 time=4.9s
+[12:50:56]     [round_4] internal=0.022450 outer=0.020792 epochs=29 time=5.1s
+[12:50:56] [feat] base_pca        OOF=0.021518 (25s)
+[12:51:01]     [round_0] internal=0.021134 outer=0.024807 epochs=25 time=4.6s
+[12:51:06]     [round_1] internal=0.019654 outer=0.021179 epochs=28 time=4.9s
+[12:51:11]     [round_2] internal=0.021300 outer=0.019056 epochs=27 time=4.8s
+[12:51:15]     [round_3] internal=0.020416 outer=0.021735 epochs=26 time=4.6s
+[12:51:20]     [round_4] internal=0.022317 outer=0.020479 epochs=29 time=4.9s
+[12:51:20] [feat] base_stats      OOF=0.021451 (24s)
+[12:51:25]     [round_0] internal=0.021126 outer=0.024525 epochs=25 time=4.4s
+[12:51:29]     [round_1] internal=0.019840 outer=0.021107 epochs=26 time=4.5s
+[12:51:34]     [round_2] internal=0.020832 outer=0.018907 epochs=29 time=5.1s
+[12:51:39]     [round_3] internal=0.020370 outer=0.021946 epochs=23 time=4.2s
+[12:51:44]     [round_4] internal=0.022955 outer=0.020800 epochs=31 time=5.5s
+[12:51:44] [feat] base_pca_stats  OOF=0.021457 (24s)
+[12:51:44] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_features.csv
+[12:51:45] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\ablation_features.png
+[12:51:45] 
+[12:51:45] ==============================================================================
+[12:51:45] 消融 2 | 分折策略 (drug_id 分组 vs 随机)
+[12:51:45] ==============================================================================
+[12:51:49]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.5s
+[12:51:54]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[12:51:59]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.3s
+[12:52:04]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:52:11]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.8s
+[12:52:11] [split] drug_group   OOF=0.022019
+[12:52:16]     [round_0] internal=0.017336 outer=0.017294 epochs=29 time=5.1s
+[12:52:21]     [round_1] internal=0.017359 outer=0.017262 epochs=29 time=5.2s
+[12:52:26]     [round_2] internal=0.017909 outer=0.017387 epochs=29 time=5.0s
+[12:52:31]     [round_3] internal=0.017455 outer=0.017965 epochs=30 time=5.2s
+[12:52:36]     [round_4] internal=0.017382 outer=0.017507 epochs=28 time=4.9s
+[12:52:37] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\preds\mlp_random_split_oof.npy
+[12:52:37] [split] random       OOF=0.017483
+[12:52:37] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_splits.csv
+[12:52:37] 
+[12:52:37] ==============================================================================
+[12:52:37] 消融 3 | 单任务 vs 多任务辅助标签
+[12:52:37] ==============================================================================
+[12:52:41]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.4s
+[12:52:46]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.8s
+[12:52:51]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.5s
+[12:52:56]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[12:53:03]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.8s
+[12:53:03] [task] scored     OOF=0.022019
+[12:53:09]     [round_0] internal=0.021082 outer=0.025813 epochs=36 time=6.6s
+[12:53:16]     [round_1] internal=0.019838 outer=0.021305 epochs=36 time=6.3s
+[12:53:23]     [round_2] internal=0.021625 outer=0.019047 epochs=41 time=7.3s
+[12:53:30]     [round_3] internal=0.020461 outer=0.022407 epochs=40 time=7.0s
+[12:53:37]     [round_4] internal=0.022092 outer=0.020655 epochs=38 time=6.8s
+[12:53:37] [task] multitask  OOF=0.021845
+[12:53:37] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_multitask.csv
+[12:53:37] [save] 多任务优于单任务, 已保存其 OOF 与测试预测供后续融合
+[12:53:37] [done] 消融实验完成, 耗时 266.9s
+[12:53:38] [stage] ablations 完成, 耗时 4.5 分钟
+[12:53:38] 
+[12:53:38] ==============================================================================
+[12:53:38] 阶段 [active_learning] 模块 4 | 主动学习模拟
+[12:53:38] ==============================================================================
+[12:53:38] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:53:38] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\active_learning.log
+[12:53:42] 
+[12:53:42] ==============================================================================
+[12:53:42] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[12:53:42] ==============================================================================
+[12:53:42] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:53:42] [input] 未标注药物池: 13,169 条样本, 考场 outer_val: 4,389 条
+[12:53:42] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[12:53:42] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[12:53:42]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[12:53:45]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034755
+[12:53:47]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[12:53:49]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[12:53:52]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.027994
+[12:53:55]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027434
+[12:53:59]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027019
+[12:54:02]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027335
+[12:54:05]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[12:54:09]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.026085
+[12:54:13]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.025540
+[12:54:17]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[12:54:21]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.025993
+[12:54:25]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[12:54:25]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[12:54:26]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:54:28]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[12:54:31]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028747
+[12:54:34]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028503
+[12:54:36]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027777
+[12:54:39]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027265
+[12:54:42]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.027558
+[12:54:46]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[12:54:50]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027304
+[12:54:54]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027089
+[12:54:58]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.026926
+[12:55:01]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.026841
+[12:55:05]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027230
+[12:55:05]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[12:55:07]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:55:08]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031281
+[12:55:11]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029553
+[12:55:13]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.028985
+[12:55:15]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.029445
+[12:55:18]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.027956
+[12:55:21]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.027747
+[12:55:24]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027491
+[12:55:28]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.027738
+[12:55:31]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.027321
+[12:55:34]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.027427
+[12:55:38]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[12:55:42]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.027461
+[12:55:42]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[12:55:44]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034878
+[12:55:45]     node=1 budget=15% drugs=299 samples=1,760 outer_logloss=0.031243
+[12:55:48]     node=2 budget=20% drugs=399 samples=2,322 outer_logloss=0.029327
+[12:55:51]     node=3 budget=25% drugs=498 samples=2,903 outer_logloss=0.028739
+[12:55:54]     node=4 budget=30% drugs=598 samples=3,489 outer_logloss=0.028332
+[12:55:57]     node=5 budget=35% drugs=698 samples=4,060 outer_logloss=0.028377
+[12:56:00]     node=6 budget=40% drugs=797 samples=4,689 outer_logloss=0.028781
+[12:56:04]     node=7 budget=45% drugs=897 samples=5,301 outer_logloss=0.027442
+[12:56:08]     node=8 budget=50% drugs=996 samples=5,927 outer_logloss=0.027466
+[12:56:13]     node=9 budget=55% drugs=1096 samples=6,527 outer_logloss=0.027037
+[12:56:17]     node=10 budget=60% drugs=1196 samples=7,127 outer_logloss=0.026679
+[12:56:21]     node=11 budget=65% drugs=1295 samples=7,752 outer_logloss=0.027349
+[12:56:25]     node=12 budget=70% drugs=1395 samples=8,400 outer_logloss=0.026544
+[12:56:25]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[12:56:26]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:56:28]     node=1 budget=15% drugs=299 samples=1,718 outer_logloss=0.031639
+[12:56:31]     node=2 budget=20% drugs=399 samples=2,284 outer_logloss=0.030181
+[12:56:33]     node=3 budget=25% drugs=498 samples=2,874 outer_logloss=0.028861
+[12:56:36]     node=4 budget=30% drugs=598 samples=3,481 outer_logloss=0.028670
+[12:56:39]     node=5 budget=35% drugs=698 samples=4,060 outer_logloss=0.028052
+[12:56:42]     node=6 budget=40% drugs=797 samples=4,665 outer_logloss=0.028537
+[12:56:45]     node=7 budget=45% drugs=897 samples=5,261 outer_logloss=0.028037
+[12:56:48]     node=8 budget=50% drugs=996 samples=5,879 outer_logloss=0.028300
+[12:56:52]     node=9 budget=55% drugs=1096 samples=6,507 outer_logloss=0.028040
+[12:56:56]     node=10 budget=60% drugs=1196 samples=7,133 outer_logloss=0.026852
+[12:57:01]     node=11 budget=65% drugs=1295 samples=7,755 outer_logloss=0.025620
+[12:57:05]     node=12 budget=70% drugs=1395 samples=8,380 outer_logloss=0.026562
+[12:57:05]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[12:57:06]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:57:08]     node=1 budget=15% drugs=299 samples=1,951 outer_logloss=0.031258
+[12:57:10]     node=2 budget=20% drugs=399 samples=2,516 outer_logloss=0.029710
+[12:57:13]     node=3 budget=25% drugs=498 samples=3,098 outer_logloss=0.029494
+[12:57:15]     node=4 budget=30% drugs=598 samples=3,871 outer_logloss=0.028506
+[12:57:19]     node=5 budget=35% drugs=698 samples=4,466 outer_logloss=0.028220
+[12:57:22]     node=6 budget=40% drugs=797 samples=5,075 outer_logloss=0.028272
+[12:57:25]     node=7 budget=45% drugs=897 samples=5,715 outer_logloss=0.027988
+[12:57:28]     node=8 budget=50% drugs=996 samples=6,287 outer_logloss=0.028257
+[12:57:31]     node=9 budget=55% drugs=1096 samples=6,894 outer_logloss=0.027897
+[12:57:35]     node=10 budget=60% drugs=1196 samples=7,692 outer_logloss=0.026991
+[12:57:39]     node=11 budget=65% drugs=1295 samples=8,327 outer_logloss=0.026819
+[12:57:42]     node=12 budget=70% drugs=1395 samples=8,933 outer_logloss=0.026554
+[12:57:42]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[12:57:43]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034878
+[12:57:45]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[12:57:47]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.026124
+[12:57:51]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025113
+[12:57:55]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.025356
+[12:57:58]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025094
+[12:58:03]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.025208
+[12:58:07]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.025225
+[12:58:11]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025609
+[12:58:15]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.025679
+[12:58:20]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025708
+[12:58:24]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025399
+[12:58:29]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025255
+[12:58:29]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[12:58:30]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:58:32]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027041
+[12:58:35]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.025763
+[12:58:37]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.026196
+[12:58:41]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.025713
+[12:58:44]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025678
+[12:58:47]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026202
+[12:58:51]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[12:58:54]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025609
+[12:58:59]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025866
+[12:59:03]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[12:59:07]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025149
+[12:59:12]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025017
+[12:59:12]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[12:59:13]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:59:15]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[12:59:18]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026647
+[12:59:21]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.025620
+[12:59:24]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025926
+[12:59:27]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025788
+[12:59:30]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.025912
+[12:59:34]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025588
+[12:59:38]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.026350
+[12:59:41]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.025554
+[12:59:46]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025841
+[12:59:50]     node=11 budget=65% drugs=1295 samples=8,690 outer_logloss=0.025867
+[12:59:54]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.025572
+[12:59:54] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\active_learning_curve.csv (117 行)
+[12:59:54] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\active_learning_curve.png
+[12:59:54] [summary] 各策略平均 outer Log Loss:
+[12:59:54]   random       10%:0.03445 15%:0.03066 20%:0.02878 25%:0.02849 30%:0.02822 35%:0.02741 40%:0.02755 45%:0.02683 50%:0.02704 55%:0.02665 60%:0.02666 65%:0.02668 70%:0.02692
+[12:59:54]   uncertainty  10%:0.03449 15%:0.03138 20%:0.02974 25%:0.02903 30%:0.02850 35%:0.02822 40%:0.02853 45%:0.02782 50%:0.02801 55%:0.02766 60%:0.02684 65%:0.02660 70%:0.02655
+[12:59:54]   diversity    10%:0.03449 15%:0.02698 20%:0.02618 25%:0.02564 30%:0.02566 35%:0.02552 40%:0.02577 45%:0.02526 50%:0.02586 55%:0.02570 60%:0.02568 65%:0.02547 70%:0.02528
+[12:59:54] [done] 主动学习模拟完成, 耗时 372.5s
+[12:59:55] [stage] active_learning 完成, 耗时 6.3 分钟
+[12:59:55] 
+[12:59:55] ==============================================================================
+[12:59:55] 阶段 [summary] 模块 5 | 汇总验收报告
+[12:59:55] ==============================================================================
+[12:59:55] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\summarize.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[12:59:55] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\summary.log
+[12:59:58] 
+[12:59:58] ==============================================================================
+[12:59:58] 模块 5 | 汇总报告 (summarize.py)
+[12:59:58] ==============================================================================
+[12:59:59] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md (151 行)
+[12:59:59] [done] 汇总完成
+[12:59:59] [stage] summary 完成, 耗时 0.1 分钟
+[12:59:59] 
+[12:59:59] ==============================================================================
+[12:59:59] 流水线结束
+[12:59:59] ==============================================================================
+[12:59:59] [status] features         ok            0.3 分钟  
+[12:59:59] [status] train            ok           12.6 分钟  
+[12:59:59] [status] ablations        ok            4.5 分钟  
+[12:59:59] [status] active_learning  ok            6.3 分钟  
+[12:59:59] [status] summary          ok            0.1 分钟  
+[12:59:59] [status] 总耗时 23.8 分钟, 成功 5/5 个阶段
+[12:59:59] [output] 验收报告: E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md
+[12:59:59] [output] 日志: E:\Desktop\大三上\ML\MultiLabelsMoA\results\overnight.log
+[13:02:05] 
+[13:02:05] ==============================================================================
+[13:02:05] C 模块 | 主模型五折训练 (train_main.py)
+[13:02:05] ==============================================================================
+[13:02:05] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:05] [input] 处理组 21,948 条, 评分标签 206 个
+[13:02:05] 
+[13:02:05] ==============================================================================
+[13:02:05] 模型 mlp
+[13:02:05] ==============================================================================
+[13:02:05] [cfg] mlp 复用配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[13:02:05] [fit] mlp 开始 5 折训练 (epochs<=80)
+[13:02:10] 
+[13:02:10] ==============================================================================
+[13:02:10] C 模块 | 主模型五折训练 (train_main.py)
+[13:02:10] ==============================================================================
+[13:02:10] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:10] [input] 处理组 21,948 条, 评分标签 206 个
+[13:02:10] 
+[13:02:10] ==============================================================================
+[13:02:10] 模型 mlp
+[13:02:10] ==============================================================================
+[13:02:10] [cfg] mlp 复用配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[13:02:10] [fit] mlp 开始 5 折训练 (epochs<=80)
+[13:02:17] 
+[13:02:17] ==============================================================================
+[13:02:17] MoA 整夜实验流水线启动
+[13:02:17] ==============================================================================
+[13:02:17] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:17] [setup] 工作目录: E:\Desktop\大三上\ML\MultiLabelsMoA
+[13:02:17] [setup] 结果目录: E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:02:17] [setup] 模式: 完整实验
+[13:02:17] [setup] 设备: cuda
+[13:02:17] [setup] 阶段: ['features', 'train', 'ablations', 'active_learning', 'summary']
+[13:02:17] [setup] 全局种子: 42
+[13:02:17] 
+[13:02:17] ==============================================================================
+[13:02:17] 阶段 [features] B 模块 | 特征工程
+[13:02:17] ==============================================================================
+[13:02:17] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:02:17] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\features.log
+[13:02:22] 
+[13:02:22] ==============================================================================
+[13:02:22] B 模块 | 特征工程 (build_features.py)
+[13:02:22] ==============================================================================
+[13:02:22] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[13:02:22] [input] 划分: 21,948 条处理组样本, 5 轮
+[13:02:23] [input] g- 特征 772 列, c- 特征 100 列
+[13:02:23] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[13:02:26] [stats] 行级统计特征 12 列
+[13:02:26] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:02:28] [round_0] 完成 (2.2s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[13:02:28] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[13:02:30] [round_1] 完成 (1.8s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[13:02:30] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:02:32] [round_2] 完成 (2.3s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[13:02:32] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:02:35] [round_3] 完成 (2.8s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[13:02:35] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:02:37] [round_4] 完成 (2.5s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[13:02:37] [pca] 达到 95% 解释方差所需主成分: g=-1 (上限 256), c=65 (上限 99)
+[13:02:38] [config] base             876 维  <- g + c + cond
+[13:02:38] [config] only_g           776 维  <- g + cond
+[13:02:38] [config] only_c           104 维  <- c + cond
+[13:02:38] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[13:02:38] [config] base_stats       888 维  <- g + c + cond + stats
+[13:02:38] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[13:02:38] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 15.8s)
+[13:02:39] [stage] features 完成, 耗时 0.4 分钟
+[13:02:39] 
+[13:02:39] ==============================================================================
+[13:02:39] 阶段 [train] C 模块 | 主模型五折训练
+[13:02:39] ==============================================================================
+[13:02:39] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:02:39] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\train.log
+[13:02:43] 
+[13:02:43] ==============================================================================
+[13:02:43] C 模块 | 主模型五折训练 (train_main.py)
+[13:02:43] ==============================================================================
+[13:02:43] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:43] [input] 处理组 21,948 条, 评分标签 206 个
+[13:02:43] 
+[13:02:43] ==============================================================================
+[13:02:43] 模型 lr
+[13:02:43] ==============================================================================
+[13:02:43] [cfg] lr 复用配置: {'lr': 0.01, 'weight_decay': 0.01}
+[13:02:43] [fit] lr 开始 5 折训练 (epochs<=80)
+[13:02:44] [stage] train 失败: 子进程退出码 1
+[13:02:44] [stage] train 日志末尾 (E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\train.log):
+[13:02:44]     [13:02:43] ==============================================================================
+[13:02:44]     [13:02:43] C 模块 | 主模型五折训练 (train_main.py)
+[13:02:44]     [13:02:43] ==============================================================================
+[13:02:44]     [13:02:43] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:44]     [13:02:43] [input] 处理组 21,948 条, 评分标签 206 个
+[13:02:44]     [13:02:43] 
+[13:02:44]     [13:02:43] ==============================================================================
+[13:02:44]     [13:02:43] 模型 lr
+[13:02:44]     [13:02:43] ==============================================================================
+[13:02:44]     [13:02:43] [cfg] lr 复用配置: {'lr': 0.01, 'weight_decay': 0.01}
+[13:02:44]     [13:02:43] [fit] lr 开始 5 折训练 (epochs<=80)
+[13:02:44]     Traceback (most recent call last):
+[13:02:44]       File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py", line 379, in <module>
+[13:02:44]         raise SystemExit(main())
+[13:02:44]                          ~~~~^^
+[13:02:44]       File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py", line 301, in main
+[13:02:44]         result = common.run_cv(
+[13:02:44]             model_name,
+[13:02:44]         ...<6 lines>...
+[13:02:44]             tag=model_name,
+[13:02:44]         )
+[13:02:44]       File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\common.py", line 403, in run_cv
+[13:02:44]         set_seed(seed)
+[13:02:44]                  ^^^^
+[13:02:44]     NameError: name 'seed' is not defined
+[13:02:44] 
+[13:02:44] ==============================================================================
+[13:02:44] 阶段 [ablations] 模块 3 | 三类消融实验
+[13:02:44] ==============================================================================
+[13:02:44] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:02:44] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\ablations.log
+[13:02:47] 
+[13:02:47] ==============================================================================
+[13:02:47] 模块 3 | 消融实验 (run_ablations.py)
+[13:02:47] ==============================================================================
+[13:02:47] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:48] [cfg] 采用主实验 mlp 最优超参: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[13:02:48] 
+[13:02:48] ==============================================================================
+[13:02:48] 消融 1 | 特征组合 (6 组配置 × 5 折)
+[13:02:48] ==============================================================================
+[13:02:49] [stage] ablations 失败: 子进程退出码 1
+[13:02:49] [stage] ablations 日志末尾 (E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\ablations.log):
+[13:02:49]     ==============================================================================
+[13:02:49]     [13:02:47] 
+[13:02:49]     [13:02:47] ==============================================================================
+[13:02:49]     [13:02:47] 模块 3 | 消融实验 (run_ablations.py)
+[13:02:49]     [13:02:47] ==============================================================================
+[13:02:49]     [13:02:47] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:49]     [13:02:48] [cfg] 采用主实验 mlp 最优超参: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[13:02:49]     [13:02:48] 
+[13:02:49]     [13:02:48] ==============================================================================
+[13:02:49]     [13:02:48] 消融 1 | 特征组合 (6 组配置 × 5 折)
+[13:02:49]     [13:02:48] ==============================================================================
+[13:02:49]     Traceback (most recent call last):
+[13:02:49]       File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py", line 232, in <module>
+[13:02:49]         raise SystemExit(main())
+[13:02:49]                          ~~~~^^
+[13:02:49]       File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py", line 220, in main
+[13:02:49]         feature_table = ablation_features(folds, y_scored, cfg, device)
+[13:02:49]       File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py", line 56, in ablation_features
+[13:02:49]         result = common.run_cv(
+[13:02:49]             "mlp", cfg, config, folds, y_scored, device=device, collect_test=False, tag=f"feat:{config}"
+[13:02:49]         )
+[13:02:49]       File "E:\Desktop\大三上\ML\MultiLabelsMoA\src\common.py", line 403, in run_cv
+[13:02:49]         set_seed(seed)
+[13:02:49]                  ^^^^
+[13:02:49]     NameError: name 'seed' is not defined
+[13:02:49] 
+[13:02:49] ==============================================================================
+[13:02:49] 阶段 [active_learning] 模块 4 | 主动学习模拟
+[13:02:49] ==============================================================================
+[13:02:49] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:02:49] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\active_learning.log
+[13:02:53] 
+[13:02:53] ==============================================================================
+[13:02:53] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[13:02:53] ==============================================================================
+[13:02:53] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:53] [input] 未标注药物池: 13,169 条样本, 考场 outer_val: 4,389 条
+[13:02:53] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[13:02:53] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[13:02:53]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[13:02:56]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:02:58]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[13:03:00]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[13:03:03]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.027994
+[13:03:06]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027434
+[13:03:09]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027019
+[13:03:13]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027335
+[13:03:16]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[13:03:20]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.026085
+[13:03:24]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.025540
+[13:03:28]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[13:03:32]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.025993
+[13:03:34] 
+[13:03:34] ==============================================================================
+[13:03:34] B 模块 | 特征工程 (build_features.py)
+[13:03:34] ==============================================================================
+[13:03:34] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[13:03:34] [input] 划分: 21,948 条处理组样本, 5 轮
+[13:03:35] [input] g- 特征 772 列, c- 特征 100 列
+[13:03:35] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[13:03:37]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[13:03:37]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[13:03:38] [stats] 行级统计特征 12 列
+[13:03:38] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:03:38]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:03:40] [round_0] 完成 (2.6s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[13:03:40] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[13:03:41]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[13:03:43] [round_1] 完成 (2.4s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[13:03:43] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:03:44]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028747
+[13:03:45] [round_2] 完成 (2.6s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[13:03:45] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:03:47]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028503
+[13:03:48] [round_3] 完成 (2.8s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[13:03:48] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:03:51]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027777
+[13:03:51] [round_4] 完成 (2.6s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[13:03:51] [pca] 在 round_0 fit 集上计算完整解释方差谱 (全部分量)
+[13:03:54]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027265
+[13:03:58]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.027558
+[13:04:01] [pca] 全谱计算完成 (10s): g 772 个分量, c 100 个分量
+[13:04:01] [pca] 达到 95% 解释方差所需主成分: g=549 (共 772), c=65 (共 100)
+[13:04:02]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[13:04:02] [config] base             876 维  <- g + c + cond
+[13:04:02] [config] only_g           776 维  <- g + cond
+[13:04:02] [config] only_c           104 维  <- c + cond
+[13:04:02] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[13:04:02] [config] base_stats       888 维  <- g + c + cond + stats
+[13:04:02] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[13:04:02] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 28.3s)
+[13:04:06]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027304
+[13:04:10]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027089
+[13:04:14]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.026926
+[13:04:17]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.026841
+[13:04:21]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027230
+[13:04:21]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[13:04:22]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:04:24]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031281
+[13:04:26]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029553
+[13:04:29]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.028985
+[13:04:31]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.029445
+[13:04:34]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.027956
+[13:04:37]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.027747
+[13:04:40]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027491
+[13:04:40] 
+[13:04:40] ==============================================================================
+[13:04:40] B 模块 | 特征工程 (build_features.py)
+[13:04:40] ==============================================================================
+[13:04:40] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[13:04:40] [input] 划分: 21,948 条处理组样本, 5 轮
+[13:04:41] [input] g- 特征 772 列, c- 特征 100 列
+[13:04:41] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[13:04:44]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.027738
+[13:04:44] [stats] 行级统计特征 12 列
+[13:04:44] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:04:47]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.027321
+[13:04:52]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.027427
+[13:04:56] [round_0] 完成 (11.7s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[13:04:56] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[13:04:57]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[13:05:02]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.027461
+[13:05:02]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[13:05:03]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:05:06]     node=1 budget=15% drugs=299 samples=1,730 outer_logloss=0.030572
+[13:05:08] [round_1] 完成 (12.0s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[13:05:08] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:05:09]     node=2 budget=20% drugs=399 samples=2,308 outer_logloss=0.030247
+[13:05:13]     node=3 budget=25% drugs=498 samples=3,059 outer_logloss=0.027356
+[13:05:17]     node=4 budget=30% drugs=598 samples=3,656 outer_logloss=0.027477
+[13:05:19] [round_2] 完成 (10.9s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[13:05:19] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:05:22]     node=5 budget=35% drugs=698 samples=4,242 outer_logloss=0.027153
+[13:05:26]     node=6 budget=40% drugs=797 samples=4,839 outer_logloss=0.026869
+[13:05:29] [round_3] 完成 (10.7s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[13:05:29] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:05:31]     node=7 budget=45% drugs=897 samples=5,440 outer_logloss=0.026849
+[13:05:36]     node=8 budget=50% drugs=996 samples=6,264 outer_logloss=0.026641
+[13:05:40] [round_4] 完成 (10.7s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[13:05:40] [pca] round_0 完整方差谱: g 772 个分量, c 100 个分量
+[13:05:40] [pca] 达到 95% 解释方差所需主成分: g=549 (共 772), c=65 (共 100)
+[13:05:41]     node=9 budget=55% drugs=1096 samples=7,075 outer_logloss=0.026901
+[13:05:42] [config] base             876 维  <- g + c + cond
+[13:05:42] [config] only_g           776 维  <- g + cond
+[13:05:42] [config] only_c           104 维  <- c + cond
+[13:05:42] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[13:05:42] [config] base_stats       888 维  <- g + c + cond + stats
+[13:05:42] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[13:05:42] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 61.1s)
+[13:05:46]     node=10 budget=60% drugs=1196 samples=7,690 outer_logloss=0.026304
+[13:05:50]     node=11 budget=65% drugs=1295 samples=8,320 outer_logloss=0.026372
+[13:05:53] 
+[13:05:53] ==============================================================================
+[13:05:53] MoA 整夜实验流水线启动
+[13:05:53] ==============================================================================
+[13:05:53] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:05:53] [setup] 工作目录: E:\Desktop\大三上\ML\MultiLabelsMoA
+[13:05:53] [setup] 结果目录: E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:05:53] [setup] 模式: 完整实验
+[13:05:53] [setup] 设备: cuda
+[13:05:53] [setup] 阶段: ['features', 'train', 'ablations', 'active_learning', 'summary']
+[13:05:53] [setup] 全局种子: 42
+[13:05:53] 
+[13:05:53] ==============================================================================
+[13:05:53] 阶段 [features] B 模块 | 特征工程
+[13:05:53] ==============================================================================
+[13:05:53] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\build_features.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:05:53] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\features.log
+[13:05:55]     node=12 budget=70% drugs=1395 samples=8,962 outer_logloss=0.026442
+[13:05:55]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[13:05:56]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:05:58]     node=1 budget=15% drugs=299 samples=1,719 outer_logloss=0.031680
+[13:05:58] 
+[13:05:58] ==============================================================================
+[13:05:58] B 模块 | 特征工程 (build_features.py)
+[13:05:58] ==============================================================================
+[13:05:58] [input] 原始数据: E:\Desktop\大三上\ML\MultiLabelsMoA\lish-moa
+[13:05:58] [input] 划分: 21,948 条处理组样本, 5 轮
+[13:05:59] [input] g- 特征 772 列, c- 特征 100 列
+[13:05:59] [input] 处理组 21,948 条 / 测试集 3,982 条 (其中 trt_cp 3,624 条)
+[13:06:00]     node=2 budget=20% drugs=399 samples=2,291 outer_logloss=0.030010
+[13:06:02] [stats] 行级统计特征 12 列
+[13:06:02] [round_0] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:06:03]     node=3 budget=25% drugs=498 samples=2,883 outer_logloss=0.030098
+[13:06:07]     node=4 budget=30% drugs=598 samples=3,482 outer_logloss=0.029574
+[13:06:10]     node=5 budget=35% drugs=698 samples=4,097 outer_logloss=0.029777
+[13:06:13] [round_0] 完成 (11.1s): g_pca 前 50 主成分累计解释方差 0.5604, c_pca 前 15 累计 0.8025
+[13:06:13] [round_1] fit 样本 13,168 条 -> 拟合 StandardScaler / PCA
+[13:06:13]     node=6 budget=40% drugs=797 samples=4,706 outer_logloss=0.028715
+[13:06:18]     node=7 budget=45% drugs=897 samples=5,312 outer_logloss=0.026808
+[13:06:23]     node=8 budget=50% drugs=996 samples=5,896 outer_logloss=0.027358
+[13:06:24] [round_1] 完成 (10.9s): g_pca 前 50 主成分累计解释方差 0.6465, c_pca 前 15 累计 0.9286
+[13:06:24] [round_2] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:06:28]     node=9 budget=55% drugs=1096 samples=6,516 outer_logloss=0.026887
+[13:06:33]     node=10 budget=60% drugs=1196 samples=7,147 outer_logloss=0.027449
+[13:06:36] [round_2] 完成 (11.6s): g_pca 前 50 主成分累计解释方差 0.6490, c_pca 前 15 累计 0.9297
+[13:06:36] [round_3] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:06:38]     node=11 budget=65% drugs=1295 samples=7,764 outer_logloss=0.026688
+[13:06:44]     node=12 budget=70% drugs=1395 samples=8,588 outer_logloss=0.026738
+[13:06:44]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[13:06:45]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:06:46] [round_3] 完成 (10.2s): g_pca 前 50 主成分累计解释方差 0.6476, c_pca 前 15 累计 0.9290
+[13:06:46] [round_4] fit 样本 13,169 条 -> 拟合 StandardScaler / PCA
+[13:06:48]     node=1 budget=15% drugs=299 samples=1,933 outer_logloss=0.030031
+[13:06:51]     node=2 budget=20% drugs=399 samples=2,538 outer_logloss=0.029531
+[13:06:54]     node=3 budget=25% drugs=498 samples=3,104 outer_logloss=0.028439
+[13:06:57]     node=4 budget=30% drugs=598 samples=3,718 outer_logloss=0.028521
+[13:07:00] [round_4] 完成 (14.5s): g_pca 前 50 主成分累计解释方差 0.5471, c_pca 前 15 累计 0.7802
+[13:07:00] [pca] round_0 完整方差谱: g 772 个分量, c 100 个分量
+[13:07:00] [pca] 达到 95% 解释方差所需主成分: g=549 (共 772), c=65 (共 100)
+[13:07:02]     node=5 budget=35% drugs=698 samples=4,286 outer_logloss=0.028992
+[13:07:02] [config] base             876 维  <- g + c + cond
+[13:07:02] [config] only_g           776 维  <- g + cond
+[13:07:02] [config] only_c           104 维  <- c + cond
+[13:07:02] [config] base_pca         941 维  <- g + c + cond + pca_g + pca_c
+[13:07:02] [config] base_stats       888 维  <- g + c + cond + stats
+[13:07:02] [config] base_pca_stats   953 维  <- g + c + cond + pca_g + pca_c + stats
+[13:07:02] [done] 特征缓存与配置已写入 E:\Desktop\大三上\ML\MultiLabelsMoA\results (耗时 63.6s)
+[13:07:03] [stage] features 完成, 耗时 1.2 分钟
+[13:07:03] 
+[13:07:03] ==============================================================================
+[13:07:03] 阶段 [train] C 模块 | 主模型五折训练
+[13:07:03] ==============================================================================
+[13:07:03] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\train_main.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:07:03] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\train.log
+[13:07:05]     node=6 budget=40% drugs=797 samples=4,886 outer_logloss=0.028895
+[13:07:07] 
+[13:07:07] ==============================================================================
+[13:07:07] C 模块 | 主模型五折训练 (train_main.py)
+[13:07:07] ==============================================================================
+[13:07:07] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:07:07] [input] 处理组 21,948 条, 评分标签 206 个
+[13:07:07] 
+[13:07:07] ==============================================================================
+[13:07:07] 模型 lr
+[13:07:07] ==============================================================================
+[13:07:07] [cfg] lr 复用配置: {'lr': 0.01, 'weight_decay': 0.01}
+[13:07:07] [fit] lr 开始 5 折训练 (epochs<=80)
+[13:07:08]     node=7 budget=45% drugs=897 samples=5,679 outer_logloss=0.028301
+[13:07:11]     node=8 budget=50% drugs=996 samples=6,478 outer_logloss=0.026659
+[13:07:16]     node=9 budget=55% drugs=1096 samples=7,109 outer_logloss=0.026903
+[13:07:16]     [round_0] internal=0.024704 outer=0.035485 epochs=97 time=8.7s
+[13:07:20]     node=10 budget=60% drugs=1196 samples=7,723 outer_logloss=0.026721
+[13:07:23]     [round_1] internal=0.022940 outer=0.023987 epochs=104 time=7.0s
+[13:07:25]     node=11 budget=65% drugs=1295 samples=8,329 outer_logloss=0.026645
+[13:07:29]     node=12 budget=70% drugs=1395 samples=8,946 outer_logloss=0.026111
+[13:07:29]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[13:07:29]     [round_2] internal=0.024530 outer=0.022502 epochs=91 time=6.1s
+[13:07:30]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:07:32]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[13:07:34]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.026124
+[13:07:35]     [round_3] internal=0.024581 outer=0.024828 epochs=91 time=6.1s
+[13:07:37]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025113
+[13:07:40]     [round_4] internal=0.027737 outer=0.025764 epochs=69 time=4.6s
+[13:07:40] [done] lr: 参数量 180,662, fold 均值 0.026513±0.004612, OOF 0.026531, 单折均时 6.5s
+[13:07:40] 
+[13:07:40] ==============================================================================
+[13:07:40] 模型 mlp
+[13:07:40] ==============================================================================
+[13:07:41]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.025356
+[13:07:43]     [round_0] internal=0.021141 outer=0.025487 epochs=20 time=3.5s
+[13:07:44]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025094
+[13:07:47]     [round_1] internal=0.019665 outer=0.021362 epochs=22 time=3.8s
+[13:07:49]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.025208
+[13:07:52]     [round_2] internal=0.021611 outer=0.019142 epochs=26 time=4.6s
+[13:07:52]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.025225
+[13:07:55]     [round_3] internal=0.020523 outer=0.022224 epochs=21 time=3.7s
+[13:07:56]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025609
+[13:08:00]     [round_4] internal=0.022838 outer=0.020935 epochs=26 time=4.5s
+[13:08:00]   [tune] mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.021156 outer=0.021830 (20s)
+[13:08:01]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.025679
+[13:08:04]     [round_0] internal=0.021547 outer=0.024863 epochs=20 time=3.8s
+[13:08:05]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025708
+[13:08:07]     [round_1] internal=0.019704 outer=0.021506 epochs=17 time=3.4s
+[13:08:10]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025399
+[13:08:11]     [round_2] internal=0.021627 outer=0.019251 epochs=23 time=4.5s
+[13:08:14]     [round_3] internal=0.021231 outer=0.023280 epochs=14 time=2.8s
+[13:08:15]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025255
+[13:08:15]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[13:08:16]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:08:18]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027041
+[13:08:18]     [round_4] internal=0.023550 outer=0.021214 epochs=18 time=3.5s
+[13:08:18]   [tune] mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.021532 outer=0.022023 (18s)
+[13:08:20]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.025763
+[13:08:22]     [round_0] internal=0.021747 outer=0.026342 epochs=24 time=4.7s
+[13:08:23]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.026196
+[13:08:26]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.025713
+[13:08:27]     [round_1] internal=0.020126 outer=0.021738 epochs=22 time=4.3s
+[13:08:29]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025678
+[13:08:31]     [round_2] internal=0.021733 outer=0.019372 epochs=22 time=4.3s
+[13:08:33]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026202
+[13:08:35]     [round_3] internal=0.021076 outer=0.022394 epochs=21 time=4.0s
+[13:08:36]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[13:08:40]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025609
+[13:08:41]     [round_4] internal=0.022611 outer=0.021743 epochs=30 time=5.9s
+[13:08:41]   [tune] mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.021459 outer=0.022318 (23s)
+[13:08:45]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025866
+[13:08:46]     [round_0] internal=0.021839 outer=0.025806 epochs=30 time=5.1s
+[13:08:49]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[13:08:51]     [round_1] internal=0.020764 outer=0.022156 epochs=30 time=5.2s
+[13:08:53]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025149
+[13:08:57]     [round_2] internal=0.023199 outer=0.020691 epochs=30 time=5.3s
+[13:08:57]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025017
+[13:08:57]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[13:08:59]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:09:01]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[13:09:02]     [round_3] internal=0.021838 outer=0.023415 epochs=30 time=5.1s
+[13:09:03]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026647
+[13:09:06]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.025620
+[13:09:07]     [round_4] internal=0.024941 outer=0.022126 epochs=30 time=5.2s
+[13:09:07]   [tune] mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.022516 outer=0.022839 (26s)
+[13:09:07]   [tune] mlp 最优配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} (internal=0.021156)
+[13:09:07] [fit] mlp 开始 5 折训练 (epochs<=80)
+[13:09:09]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025926
+[13:09:11]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.4s
+[13:09:12]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025788
+[13:09:15]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.025912
+[13:09:16]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.8s
+[13:09:19]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025588
+[13:09:21]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.3s
+[13:09:22]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.026350
+[13:09:26]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.025554
+[13:09:26]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[13:09:30]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025841
+[13:09:33]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.6s
+[13:09:33] [done] mlp: 参数量 1,084,622, fold 均值 0.022019±0.002039, OOF 0.022019, 单折均时 5.1s
+[13:09:33] 
+[13:09:33] ==============================================================================
+[13:09:33] 模型 res_mlp
+[13:09:33] ==============================================================================
+[13:09:34]     node=11 budget=65% drugs=1295 samples=8,690 outer_logloss=0.025867
+[13:09:36]     [round_0] internal=0.021331 outer=0.025516 epochs=15 time=3.5s
+[13:09:38]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.025572
+[13:09:38] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\active_learning_curve.csv (117 行)
+[13:09:38] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\active_learning_curve.png
+[13:09:38] [summary] 各策略平均 outer Log Loss:
+[13:09:38]   random       10%:0.03520 15%:0.03066 20%:0.02878 25%:0.02849 30%:0.02822 35%:0.02741 40%:0.02755 45%:0.02683 50%:0.02704 55%:0.02665 60%:0.02666 65%:0.02668 70%:0.02692
+[13:09:38]   uncertainty  10%:0.03520 15%:0.03076 20%:0.02993 25%:0.02863 30%:0.02852 35%:0.02864 40%:0.02816 45%:0.02732 50%:0.02689 55%:0.02690 60%:0.02682 65%:0.02657 70%:0.02643
+[13:09:38]   diversity    10%:0.03520 15%:0.02698 20%:0.02618 25%:0.02564 30%:0.02566 35%:0.02552 40%:0.02577 45%:0.02526 50%:0.02586 55%:0.02570 60%:0.02568 65%:0.02547 70%:0.02528
+[13:09:38] [done] 主动学习模拟完成, 耗时 406.0s
+[13:09:40] [stage] active_learning 完成, 耗时 6.9 分钟
+[13:09:40] 
+[13:09:40] ==============================================================================
+[13:09:40] 阶段 [summary] 模块 5 | 汇总验收报告
+[13:09:40] ==============================================================================
+[13:09:40] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\summarize.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:09:40] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\summary.log
+[13:09:40]     [round_1] internal=0.019537 outer=0.021312 epochs=15 time=3.6s
+[13:09:43] 
+[13:09:43] ==============================================================================
+[13:09:43] 模块 5 | 汇总报告 (summarize.py)
+[13:09:43] ==============================================================================
+[13:09:43] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md (151 行)
+[13:09:43] [done] 汇总完成
+[13:09:43]     [round_2] internal=0.022274 outer=0.019296 epochs=14 time=3.4s
+[13:09:44] [stage] summary 完成, 耗时 0.1 分钟
+[13:09:44] 
+[13:09:44] ==============================================================================
+[13:09:44] 流水线结束
+[13:09:44] ==============================================================================
+[13:09:44] [status] features         ok            0.4 分钟  
+[13:09:44] [status] train            failed        0.1 分钟  子进程退出码 1
+[13:09:44] [status] ablations        failed        0.1 分钟  子进程退出码 1
+[13:09:44] [status] active_learning  ok            6.8 分钟  
+[13:09:44] [status] summary          ok            0.1 分钟  
+[13:09:44] [status] 总耗时 7.4 分钟, 成功 3/5 个阶段
+[13:09:44] [output] 验收报告: E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md
+[13:09:44] [output] 日志: E:\Desktop\大三上\ML\MultiLabelsMoA\results\overnight.log
+[13:09:47]     [round_3] internal=0.020574 outer=0.022378 epochs=15 time=3.7s
+[13:09:51]     [round_4] internal=0.020302 outer=0.020407 epochs=14 time=3.5s
+[13:09:51]   [tune] res_mlp cfg0 {'lr': 0.001, 'dropout': 0.2, 'hidden': 512} -> internal=0.020804 outer=0.021782 (18s)
+[13:09:54]     [round_0] internal=0.021469 outer=0.025962 epochs=10 time=2.9s
+[13:09:57]     [round_1] internal=0.019728 outer=0.021564 epochs=12 time=3.4s
+[13:10:01]     [round_2] internal=0.021862 outer=0.019112 epochs=14 time=3.9s
+[13:10:04]     [round_3] internal=0.020616 outer=0.022424 epochs=12 time=3.4s
+[13:10:07]     [round_4] internal=0.020672 outer=0.020702 epochs=11 time=3.2s
+[13:10:07]   [tune] res_mlp cfg1 {'lr': 0.001, 'dropout': 0.4, 'hidden': 1024} -> internal=0.020869 outer=0.021953 (17s)
+[13:10:11]     [round_0] internal=0.021207 outer=0.025032 epochs=12 time=3.4s
+[13:10:14]     [round_1] internal=0.019780 outer=0.021225 epochs=13 time=3.6s
+[13:10:18]     [round_2] internal=0.021897 outer=0.019124 epochs=14 time=4.0s
+[13:10:22]     [round_3] internal=0.020552 outer=0.022475 epochs=12 time=3.4s
+[13:10:26]     [round_4] internal=0.020260 outer=0.020632 epochs=14 time=4.0s
+[13:10:26]   [tune] res_mlp cfg2 {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} -> internal=0.020739 outer=0.021697 (18s)
+[13:10:30]     [round_0] internal=0.021131 outer=0.024517 epochs=19 time=4.4s
+[13:10:35]     [round_1] internal=0.019765 outer=0.021213 epochs=20 time=4.8s
+[13:10:40]     [round_2] internal=0.022015 outer=0.019195 epochs=22 time=5.2s
+[13:10:44]     [round_3] internal=0.020605 outer=0.022611 epochs=17 time=4.2s
+[13:10:49]     [round_4] internal=0.020907 outer=0.020302 epochs=20 time=4.7s
+[13:10:49]   [tune] res_mlp cfg3 {'lr': 0.0005, 'dropout': 0.4, 'hidden': 512} -> internal=0.020885 outer=0.021568 (23s)
+[13:10:49]   [tune] res_mlp 最优配置: {'lr': 0.0005, 'dropout': 0.2, 'hidden': 1024} (internal=0.020739)
+[13:10:49] [fit] res_mlp 开始 5 折训练 (epochs<=80)
+[13:10:54]     [round_0] internal=0.021207 outer=0.025032 epochs=17 time=4.7s
+[13:10:59]     [round_1] internal=0.019780 outer=0.021225 epochs=18 time=4.9s
+[13:11:04]     [round_2] internal=0.021897 outer=0.019124 epochs=19 time=5.2s
+[13:11:08]     [round_3] internal=0.020552 outer=0.022475 epochs=17 time=4.6s
+[13:11:14]     [round_4] internal=0.020260 outer=0.020632 epochs=19 time=5.2s
+[13:11:14] [done] res_mlp: 参数量 5,322,958, fold 均值 0.021697±0.001985, OOF 0.021697, 单折均时 4.9s
+[13:11:14] 
+[13:11:14] ==============================================================================
+[13:11:14] 模型 proj_1dcnn
+[13:11:14] ==============================================================================
+[13:11:19]     [round_0] internal=0.020996 outer=0.024952 epochs=30 time=5.5s
+[13:11:25]     [round_1] internal=0.019435 outer=0.021045 epochs=30 time=5.3s
+[13:11:30]     [round_2] internal=0.021852 outer=0.019332 epochs=30 time=5.1s
+[13:11:35]     [round_3] internal=0.020353 outer=0.021933 epochs=30 time=5.2s
+[13:11:40]     [round_4] internal=0.024155 outer=0.020099 epochs=30 time=5.2s
+[13:11:40]   [tune] proj_1dcnn cfg0 {'lr': 0.001, 'dropout': 0.2} -> internal=0.021358 outer=0.021472 (26s)
+[13:11:45]     [round_0] internal=0.021162 outer=0.025903 epochs=30 time=5.3s
+[13:11:51]     [round_1] internal=0.019793 outer=0.021144 epochs=30 time=5.3s
+[13:11:56]     [round_2] internal=0.022165 outer=0.019498 epochs=30 time=5.2s
+[13:12:01]     [round_3] internal=0.020343 outer=0.022776 epochs=30 time=5.2s
+[13:12:06]     [round_4] internal=0.024476 outer=0.020235 epochs=30 time=5.2s
+[13:12:06]   [tune] proj_1dcnn cfg1 {'lr': 0.001, 'dropout': 0.4} -> internal=0.021588 outer=0.021911 (26s)
+[13:12:12]     [round_0] internal=0.022527 outer=0.026330 epochs=30 time=5.3s
+[13:12:17]     [round_1] internal=0.022013 outer=0.022577 epochs=30 time=5.1s
+[13:12:22]     [round_2] internal=0.023881 outer=0.021924 epochs=30 time=5.2s
+[13:12:27]     [round_3] internal=0.022261 outer=0.024232 epochs=30 time=5.2s
+[13:12:32]     [round_4] internal=0.026356 outer=0.022268 epochs=30 time=5.2s
+[13:12:32]   [tune] proj_1dcnn cfg2 {'lr': 0.0005, 'dropout': 0.2} -> internal=0.023407 outer=0.023466 (26s)
+[13:12:38]     [round_0] internal=0.022760 outer=0.026376 epochs=30 time=5.1s
+[13:12:43]     [round_1] internal=0.022429 outer=0.022784 epochs=30 time=5.2s
+[13:12:48]     [round_2] internal=0.024255 outer=0.022376 epochs=30 time=5.2s
+[13:12:53]     [round_3] internal=0.022658 outer=0.024304 epochs=30 time=5.3s
+[13:12:58]     [round_4] internal=0.026270 outer=0.022375 epochs=30 time=5.2s
+[13:12:58]   [tune] proj_1dcnn cfg3 {'lr': 0.0005, 'dropout': 0.4} -> internal=0.023675 outer=0.023643 (26s)
+[13:12:58]   [tune] proj_1dcnn 最优配置: {'lr': 0.001, 'dropout': 0.2} (internal=0.021358)
+[13:12:58] [fit] proj_1dcnn 开始 5 折训练 (epochs<=80)
+[13:13:06]     [round_0] internal=0.020960 outer=0.024894 epochs=44 time=7.5s
+[13:13:14]     [round_1] internal=0.019317 outer=0.020985 epochs=48 time=8.2s
+[13:13:22]     [round_2] internal=0.020998 outer=0.019035 epochs=49 time=8.3s
+[13:13:30]     [round_3] internal=0.020220 outer=0.021351 epochs=45 time=7.7s
+[13:13:38]     [round_4] internal=0.023941 outer=0.020078 epochs=45 time=7.8s
+[13:13:38] [done] proj_1dcnn: 参数量 1,001,166, fold 均值 0.021269±0.001982, OOF 0.021268, 单折均时 7.9s
+[13:13:38] 
+[13:13:38] ==============================================================================
+[13:13:38] 模型 direct_1dcnn
+[13:13:38] ==============================================================================
+[13:13:38] [cfg] direct_1dcnn 复用配置: {'lr': 0.001, 'dropout': 0.3}
+[13:13:38] [fit] direct_1dcnn 开始 5 折训练 (epochs<=80)
+[13:14:27]     [round_0] internal=0.022163 outer=0.028141 epochs=51 time=48.6s
+[13:15:46]     [round_1] internal=0.021222 outer=0.022171 epochs=80 time=78.8s
+[13:17:00]     [round_2] internal=0.023132 outer=0.021102 epochs=75 time=73.9s
+[13:18:18]     [round_3] internal=0.021604 outer=0.023355 epochs=80 time=78.9s
+[13:19:37]     [round_4] internal=0.023927 outer=0.021611 epochs=80 time=78.8s
+[13:19:37] [done] direct_1dcnn: 参数量 62,286, fold 均值 0.023276±0.002545, OOF 0.023276, 单折均时 71.8s
+[13:19:38] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[13:19:38] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[13:19:38] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[13:19:39] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[13:19:39] [done] C 模块完成, 耗时 752.2s
+[13:19:40] [stage] train 完成, 耗时 12.6 分钟
+[13:19:40] 
+[13:19:40] ==============================================================================
+[13:19:40] 阶段 [ablations] 模块 3 | 三类消融实验
+[13:19:40] ==============================================================================
+[13:19:40] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_ablations.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:19:40] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\ablations.log
+[13:19:44] 
+[13:19:44] ==============================================================================
+[13:19:44] 模块 3 | 消融实验 (run_ablations.py)
+[13:19:44] ==============================================================================
+[13:19:44] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:19:44] [cfg] 采用主实验 mlp 最优超参: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[13:19:44] 
+[13:19:44] ==============================================================================
+[13:19:44] 消融 1 | 特征组合 (6 组配置 × 5 折)
+[13:19:44] ==============================================================================
+[13:19:50]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=6.2s
+[13:19:55]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.8s
+[13:20:00]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.3s
+[13:20:05]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.5s
+[13:20:12]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.6s
+[13:20:12] [feat] base            OOF=0.022019 (28s)
+[13:20:16]     [round_0] internal=0.021577 outer=0.025622 epochs=26 time=4.5s
+[13:20:21]     [round_1] internal=0.019994 outer=0.021453 epochs=27 time=4.8s
+[13:20:26]     [round_2] internal=0.022327 outer=0.019168 epochs=28 time=4.8s
+[13:20:30]     [round_3] internal=0.020506 outer=0.022744 epochs=23 time=4.0s
+[13:20:35]     [round_4] internal=0.023100 outer=0.020820 epochs=28 time=5.0s
+[13:20:35] [feat] only_g          OOF=0.021961 (23s)
+[13:20:40]     [round_0] internal=0.021443 outer=0.026275 epochs=31 time=5.4s
+[13:20:46]     [round_1] internal=0.019986 outer=0.021162 epochs=30 time=5.1s
+[13:20:51]     [round_2] internal=0.020030 outer=0.019545 epochs=35 time=5.9s
+[13:20:56]     [round_3] internal=0.020438 outer=0.020266 epochs=29 time=5.0s
+[13:21:05]     [round_4] internal=0.021437 outer=0.021478 epochs=54 time=9.0s
+[13:21:06] [feat] only_c          OOF=0.021745 (31s)
+[13:21:10]     [round_0] internal=0.021144 outer=0.025116 epochs=26 time=4.7s
+[13:21:15]     [round_1] internal=0.019613 outer=0.021119 epochs=26 time=4.5s
+[13:21:20]     [round_2] internal=0.021157 outer=0.018979 epochs=29 time=5.1s
+[13:21:24]     [round_3] internal=0.020471 outer=0.021630 epochs=26 time=4.5s
+[13:21:31]     [round_4] internal=0.022580 outer=0.021074 epochs=37 time=6.4s
+[13:21:31] [feat] base_pca        OOF=0.021583 (25s)
+[13:21:35]     [round_0] internal=0.021134 outer=0.024807 epochs=25 time=4.4s
+[13:21:40]     [round_1] internal=0.019654 outer=0.021179 epochs=28 time=4.9s
+[13:21:45]     [round_2] internal=0.021300 outer=0.019056 epochs=27 time=4.8s
+[13:21:49]     [round_3] internal=0.020416 outer=0.021735 epochs=26 time=4.4s
+[13:21:54]     [round_4] internal=0.022317 outer=0.020479 epochs=29 time=5.0s
+[13:21:55] [feat] base_stats      OOF=0.021451 (24s)
+[13:21:59]     [round_0] internal=0.021127 outer=0.024520 epochs=25 time=4.4s
+[13:22:04]     [round_1] internal=0.019843 outer=0.021108 epochs=26 time=4.6s
+[13:22:09]     [round_2] internal=0.020821 outer=0.018913 epochs=29 time=5.1s
+[13:22:13]     [round_3] internal=0.020372 outer=0.021945 epochs=23 time=4.1s
+[13:22:18]     [round_4] internal=0.022950 outer=0.020358 epochs=27 time=4.9s
+[13:22:18] [feat] base_pca_stats  OOF=0.021368 (23s)
+[13:22:18] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_features.csv
+[13:22:18] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\ablation_features.png
+[13:22:18] 
+[13:22:18] ==============================================================================
+[13:22:18] 消融 2 | 分折策略 (drug_id 分组 vs 随机)
+[13:22:18] ==============================================================================
+[13:22:23]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.6s
+[13:22:28]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.9s
+[13:22:33]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[13:22:38]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.5s
+[13:22:44]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[13:22:44] [split] drug_group   OOF=0.022019
+[13:22:49]     [round_0] internal=0.017336 outer=0.017294 epochs=29 time=5.0s
+[13:22:55]     [round_1] internal=0.017359 outer=0.017262 epochs=29 time=5.2s
+[13:23:00]     [round_2] internal=0.017909 outer=0.017387 epochs=29 time=5.0s
+[13:23:05]     [round_3] internal=0.017455 outer=0.017965 epochs=30 time=5.2s
+[13:23:10]     [round_4] internal=0.017382 outer=0.017507 epochs=28 time=4.8s
+[13:23:10] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\preds\mlp_random_split_oof.npy
+[13:23:10] [split] random       OOF=0.017483
+[13:23:10] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_splits.csv
+[13:23:10] 
+[13:23:10] ==============================================================================
+[13:23:10] 消融 3 | 单任务 vs 多任务辅助标签
+[13:23:10] ==============================================================================
+[13:23:14]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=4.2s
+[13:23:19]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[13:23:24]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[13:23:29]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[13:23:35]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[13:23:36] [task] scored     OOF=0.022019
+[13:23:42]     [round_0] internal=0.021082 outer=0.025813 epochs=36 time=6.5s
+[13:23:49]     [round_1] internal=0.019838 outer=0.021305 epochs=36 time=6.4s
+[13:23:56]     [round_2] internal=0.021625 outer=0.019047 epochs=41 time=7.3s
+[13:24:03]     [round_3] internal=0.020461 outer=0.022407 epochs=40 time=6.9s
+[13:24:10]     [round_4] internal=0.022092 outer=0.020655 epochs=38 time=6.8s
+[13:24:10] [task] multitask  OOF=0.021845
+[13:24:10] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\ablation_multitask.csv
+[13:24:10] [save] 多任务优于单任务, 已保存其 OOF 与测试预测供后续融合
+[13:24:10] [done] 消融实验完成, 耗时 266.2s
+[13:24:11] [stage] ablations 完成, 耗时 4.5 分钟
+[13:24:11] 
+[13:24:11] ==============================================================================
+[13:24:11] 阶段 [active_learning] 模块 4 | 主动学习模拟
+[13:24:11] ==============================================================================
+[13:24:11] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:24:11] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\active_learning.log
+[13:24:15] 
+[13:24:15] ==============================================================================
+[13:24:15] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[13:24:15] ==============================================================================
+[13:24:15] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:24:15] [input] 未标注药物池: 13,169 条样本, 考场 outer_val: 4,389 条
+[13:24:15] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[13:24:15] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[13:24:15]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[13:24:18]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:24:20]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[13:24:22]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[13:24:25]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.027994
+[13:24:28]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027434
+[13:24:31]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027019
+[13:24:34]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027335
+[13:24:38]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[13:24:42]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.026085
+[13:24:45]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.025540
+[13:24:49]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[13:24:54]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.025993
+[13:24:58]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[13:24:58]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[13:24:59]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:25:01]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[13:25:04]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028747
+[13:25:06]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028503
+[13:25:09]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027777
+[13:25:12]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027265
+[13:25:15]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.027558
+[13:25:19]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[13:25:23]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027304
+[13:25:26]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027089
+[13:25:30]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.026926
+[13:25:33]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.026841
+[13:25:38]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027230
+[13:25:38]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[13:25:39]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:25:41]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031281
+[13:25:43]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029553
+[13:25:45]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.028985
+[13:25:48]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.029445
+[13:25:51]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.027956
+[13:25:54]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.027747
+[13:25:57]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027491
+[13:26:00]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.027738
+[13:26:03]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.027321
+[13:26:07]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.027427
+[13:26:11]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[13:26:15]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.027461
+[13:26:15]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[13:26:16]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:26:18]     node=1 budget=15% drugs=299 samples=1,730 outer_logloss=0.030572
+[13:26:21]     node=2 budget=20% drugs=399 samples=2,308 outer_logloss=0.030247
+[13:26:23]     node=3 budget=25% drugs=498 samples=3,059 outer_logloss=0.027356
+[13:26:27]     node=4 budget=30% drugs=598 samples=3,656 outer_logloss=0.027477
+[13:26:30]     node=5 budget=35% drugs=698 samples=4,242 outer_logloss=0.027153
+[13:26:34]     node=6 budget=40% drugs=797 samples=4,839 outer_logloss=0.026869
+[13:26:38]     node=7 budget=45% drugs=897 samples=5,440 outer_logloss=0.026849
+[13:26:42]     node=8 budget=50% drugs=996 samples=6,264 outer_logloss=0.026641
+[13:26:46]     node=9 budget=55% drugs=1096 samples=7,075 outer_logloss=0.026901
+[13:26:51]     node=10 budget=60% drugs=1196 samples=7,690 outer_logloss=0.026304
+[13:26:55]     node=11 budget=65% drugs=1295 samples=8,320 outer_logloss=0.026372
+[13:27:00]     node=12 budget=70% drugs=1395 samples=8,962 outer_logloss=0.026442
+[13:27:00]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[13:27:01]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:27:03]     node=1 budget=15% drugs=299 samples=1,719 outer_logloss=0.031680
+[13:27:05]     node=2 budget=20% drugs=399 samples=2,291 outer_logloss=0.030010
+[13:27:08]     node=3 budget=25% drugs=498 samples=2,883 outer_logloss=0.030098
+[13:27:11]     node=4 budget=30% drugs=598 samples=3,482 outer_logloss=0.029574
+[13:27:13]     node=5 budget=35% drugs=698 samples=4,097 outer_logloss=0.029777
+[13:27:16]     node=6 budget=40% drugs=797 samples=4,706 outer_logloss=0.028715
+[13:27:20]     node=7 budget=45% drugs=897 samples=5,312 outer_logloss=0.026808
+[13:27:24]     node=8 budget=50% drugs=996 samples=5,896 outer_logloss=0.027358
+[13:27:28]     node=9 budget=55% drugs=1096 samples=6,516 outer_logloss=0.026887
+[13:27:32]     node=10 budget=60% drugs=1196 samples=7,147 outer_logloss=0.027449
+[13:27:36]     node=11 budget=65% drugs=1295 samples=7,764 outer_logloss=0.026688
+[13:27:40]     node=12 budget=70% drugs=1395 samples=8,588 outer_logloss=0.026738
+[13:27:40]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[13:27:42]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:27:44]     node=1 budget=15% drugs=299 samples=1,933 outer_logloss=0.030031
+[13:27:46]     node=2 budget=20% drugs=399 samples=2,538 outer_logloss=0.029531
+[13:27:49]     node=3 budget=25% drugs=498 samples=3,104 outer_logloss=0.028439
+[13:27:52]     node=4 budget=30% drugs=598 samples=3,718 outer_logloss=0.028521
+[13:27:55]     node=5 budget=35% drugs=698 samples=4,286 outer_logloss=0.028992
+[13:27:59]     node=6 budget=40% drugs=797 samples=4,886 outer_logloss=0.028895
+[13:28:01]     node=7 budget=45% drugs=897 samples=5,679 outer_logloss=0.028301
+[13:28:05]     node=8 budget=50% drugs=996 samples=6,478 outer_logloss=0.026659
+[13:28:09]     node=9 budget=55% drugs=1096 samples=7,109 outer_logloss=0.026903
+[13:28:14]     node=10 budget=60% drugs=1196 samples=7,723 outer_logloss=0.026721
+[13:28:19]     node=11 budget=65% drugs=1295 samples=8,329 outer_logloss=0.026645
+[13:28:23]     node=12 budget=70% drugs=1395 samples=8,946 outer_logloss=0.026111
+[13:28:23]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[13:28:25]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:28:26]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[13:28:29]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.026124
+[13:28:32]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025113
+[13:28:36]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.025356
+[13:28:40]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025094
+[13:28:45]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.025208
+[13:28:48]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.025742
+[13:28:52]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025609
+[13:28:56]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.025679
+[13:29:01]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025190
+[13:29:06]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025399
+[13:29:11]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025828
+[13:29:11]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[13:29:12]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:29:14]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027041
+[13:29:17]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.025763
+[13:29:20]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.025583
+[13:29:23]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.025713
+[13:29:27]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025678
+[13:29:30]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026202
+[13:29:33]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[13:29:37]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025628
+[13:29:42]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025866
+[13:29:46]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[13:29:50]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025149
+[13:29:55]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025084
+[13:29:55]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[13:29:56]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:29:58]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[13:30:01]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026647
+[13:30:04]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.025620
+[13:30:07]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025926
+[13:30:10]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025804
+[13:30:14]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.025912
+[13:30:17]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025589
+[13:30:22]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.025420
+[13:30:26]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.025566
+[13:30:31]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025059
+[13:30:35]     node=11 budget=65% drugs=1295 samples=8,689 outer_logloss=0.025670
+[13:30:40]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.025572
+[13:30:40] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\active_learning_curve.csv (117 行)
+[13:30:40] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\active_learning_curve.png
+[13:30:40] [summary] 各策略平均 outer Log Loss:
+[13:30:40]   random       10%:0.03520 15%:0.03066 20%:0.02878 25%:0.02849 30%:0.02822 35%:0.02741 40%:0.02755 45%:0.02683 50%:0.02704 55%:0.02665 60%:0.02666 65%:0.02668 70%:0.02692
+[13:30:40]   uncertainty  10%:0.03520 15%:0.03076 20%:0.02993 25%:0.02863 30%:0.02852 35%:0.02864 40%:0.02816 45%:0.02732 50%:0.02689 55%:0.02690 60%:0.02682 65%:0.02657 70%:0.02643
+[13:30:40]   diversity    10%:0.03520 15%:0.02698 20%:0.02618 25%:0.02544 30%:0.02566 35%:0.02553 40%:0.02577 45%:0.02544 50%:0.02555 55%:0.02570 60%:0.02525 65%:0.02541 70%:0.02549
+[13:30:40] [done] 主动学习模拟完成, 耗时 385.2s
+[13:30:41] [stage] active_learning 完成, 耗时 6.5 分钟
+[13:30:41] 
+[13:30:41] ==============================================================================
+[13:30:41] 阶段 [summary] 模块 5 | 汇总验收报告
+[13:30:41] ==============================================================================
+[13:30:41] [stage] 命令: E:\Desktop\大三上\ML\MultiLabelsMoA\venv\Scripts\python.exe E:\Desktop\大三上\ML\MultiLabelsMoA\src\summarize.py --results-dir E:\Desktop\大三上\ML\MultiLabelsMoA\results
+[13:30:41] [stage] 子进程输出: E:\Desktop\大三上\ML\MultiLabelsMoA\results\logs\summary.log
+[13:30:44] 
+[13:30:44] ==============================================================================
+[13:30:44] 模块 5 | 汇总报告 (summarize.py)
+[13:30:44] ==============================================================================
+[13:30:44] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md (151 行)
+[13:30:44] [done] 汇总完成
+[13:30:45] [stage] summary 完成, 耗时 0.1 分钟
+[13:30:45] 
+[13:30:45] ==============================================================================
+[13:30:45] 流水线结束
+[13:30:45] ==============================================================================
+[13:30:45] [status] features         ok            1.2 分钟  
+[13:30:45] [status] train            ok           12.6 分钟  
+[13:30:45] [status] ablations        ok            4.5 分钟  
+[13:30:45] [status] active_learning  ok            6.5 分钟  
+[13:30:45] [status] summary          ok            0.1 分钟  
+[13:30:45] [status] 总耗时 24.9 分钟, 成功 5/5 个阶段
+[13:30:45] [output] 验收报告: E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md
+[13:30:45] [output] 日志: E:\Desktop\大三上\ML\MultiLabelsMoA\results\overnight.log
+[13:34:19] 
+[13:34:19] ==============================================================================
+[13:34:19] C 模块 | 主模型五折训练 (train_main.py)
+[13:34:19] ==============================================================================
+[13:34:19] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:34:19] [input] 处理组 21,948 条, 评分标签 206 个
+[13:34:19] 
+[13:34:19] ==============================================================================
+[13:34:19] 模型 mlp
+[13:34:19] ==============================================================================
+[13:34:19] [cfg] mlp 复用配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[13:34:19] [fit] mlp 开始 5 折训练 (epochs<=80)
+[13:34:26]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=6.5s
+[13:34:30]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.7s
+[13:34:36]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[13:34:40]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[13:34:47]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[13:34:47] [done] mlp: 参数量 1,084,622, fold 均值 0.022019±0.002039, OOF 0.022019, 单折均时 5.6s
+[13:34:48] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[13:34:48] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[13:34:49] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[13:34:49] [done] C 模块完成, 耗时 30.0s
+[13:34:53] 
+[13:34:53] ==============================================================================
+[13:34:53] C 模块 | 主模型五折训练 (train_main.py)
+[13:34:53] ==============================================================================
+[13:34:54] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:34:54] [input] 处理组 21,948 条, 评分标签 206 个
+[13:34:54] 
+[13:34:54] ==============================================================================
+[13:34:54] 模型 mlp
+[13:34:54] ==============================================================================
+[13:34:54] [cfg] mlp 复用配置: {'lr': 0.001, 'dropout': 0.2, 'hidden': 512}
+[13:34:54] [fit] mlp 开始 5 折训练 (epochs<=80)
+[13:35:00]     [round_0] internal=0.021141 outer=0.025487 epochs=25 time=6.2s
+[13:35:05]     [round_1] internal=0.019665 outer=0.021362 epochs=27 time=4.6s
+[13:35:10]     [round_2] internal=0.021611 outer=0.019142 epochs=31 time=5.4s
+[13:35:15]     [round_3] internal=0.020523 outer=0.022224 epochs=26 time=4.6s
+[13:35:21]     [round_4] internal=0.022725 outer=0.021880 epochs=39 time=6.7s
+[13:35:22] [done] mlp: 参数量 1,084,622, fold 均值 0.022019±0.002039, OOF 0.022019, 单折均时 5.5s
+[13:35:22] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[13:35:22] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[13:35:23] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[13:35:23] [done] C 模块完成, 耗时 29.6s
+[13:35:31] 
+[13:35:31] ==============================================================================
+[13:35:31] 模块 5 | 汇总报告 (summarize.py)
+[13:35:31] ==============================================================================
+[13:35:31] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md (151 行)
+[13:35:31] [done] 汇总完成
+[05:55:34] 
+[05:55:34] ==============================================================================
+[05:55:34] C 模块 | 主模型五折训练 (train_main.py)
+[05:55:34] ==============================================================================
+[05:55:34] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[05:55:34] [input] 处理组 21,948 条, 评分标签 206 个
+[05:55:34] 
+[05:55:34] ==============================================================================
+[05:55:34] 模型 proj_1dcnn
+[05:55:34] ==============================================================================
+[05:55:41]     [round_0] internal=0.021202 outer=0.025575 epochs=30 time=7.2s
+[05:55:46]     [round_1] internal=0.019995 outer=0.021140 epochs=30 time=4.8s
+[05:55:51]     [round_2] internal=0.021971 outer=0.019711 epochs=30 time=4.7s
+[05:55:55]     [round_3] internal=0.020462 outer=0.022170 epochs=30 time=4.7s
+[05:56:00]     [round_4] internal=0.024550 outer=0.020298 epochs=30 time=4.7s
+[05:56:00]   [tune] proj_1dcnn cfg0 {'lr': 0.001, 'dropout': 0.2, 'proj_channels': 32, 'proj_length': 16} -> internal=0.021636 outer=0.021779 (26s)
+[05:56:05]     [round_0] internal=0.021162 outer=0.025903 epochs=30 time=4.8s
+[05:56:10]     [round_1] internal=0.019793 outer=0.021144 epochs=30 time=4.7s
+[05:56:14]     [round_2] internal=0.022165 outer=0.019498 epochs=30 time=4.7s
+[05:56:19]     [round_3] internal=0.020343 outer=0.022776 epochs=30 time=4.7s
+[05:56:24]     [round_4] internal=0.024476 outer=0.020235 epochs=30 time=4.7s
+[05:56:24]   [tune] proj_1dcnn cfg1 {'lr': 0.001, 'dropout': 0.4, 'proj_channels': 64, 'proj_length': 16} -> internal=0.021588 outer=0.021911 (24s)
+[05:56:29]     [round_0] internal=0.022527 outer=0.026330 epochs=30 time=4.8s
+[05:56:33]     [round_1] internal=0.022013 outer=0.022577 epochs=30 time=4.7s
+[05:56:38]     [round_2] internal=0.023881 outer=0.021924 epochs=30 time=4.7s
+[05:56:43]     [round_3] internal=0.022261 outer=0.024232 epochs=30 time=4.7s
+[05:56:47]     [round_4] internal=0.026356 outer=0.022268 epochs=30 time=4.7s
+[05:56:47]   [tune] proj_1dcnn cfg2 {'lr': 0.0005, 'dropout': 0.2, 'proj_channels': 64, 'proj_length': 16} -> internal=0.023407 outer=0.023466 (24s)
+[05:56:52]     [round_0] internal=0.022619 outer=0.026358 epochs=30 time=4.6s
+[05:56:57]     [round_1] internal=0.022622 outer=0.022928 epochs=30 time=4.6s
+[05:57:01]     [round_2] internal=0.024337 outer=0.022502 epochs=30 time=4.7s
+[05:57:06]     [round_3] internal=0.022612 outer=0.024319 epochs=30 time=4.8s
+[05:57:11]     [round_4] internal=0.026573 outer=0.022575 epochs=30 time=4.7s
+[05:57:11]   [tune] proj_1dcnn cfg3 {'lr': 0.0005, 'dropout': 0.4, 'proj_channels': 32, 'proj_length': 16} -> internal=0.023752 outer=0.023736 (23s)
+[05:57:11]   [tune] proj_1dcnn 最优配置: {'lr': 0.001, 'dropout': 0.4, 'proj_channels': 64, 'proj_length': 16} (internal=0.021588)
+[05:57:11] [fit] proj_1dcnn 开始 5 折训练 (epochs<=80)
+[05:57:18]     [round_0] internal=0.020976 outer=0.025150 epochs=46 time=7.1s
+[05:57:27]     [round_1] internal=0.019153 outer=0.021063 epochs=56 time=8.8s
+[05:57:36]     [round_2] internal=0.020865 outer=0.019066 epochs=62 time=9.7s
+[05:57:43]     [round_3] internal=0.020149 outer=0.022134 epochs=45 time=7.0s
+[05:57:53]     [round_4] internal=0.024055 outer=0.020259 epochs=64 time=10.0s
+[05:57:54] [done] proj_1dcnn: 参数量 1,001,166, fold 均值 0.021534±0.002068, OOF 0.021534, 单折均时 8.5s
+[05:57:54] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[05:57:54] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[05:57:54] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[05:57:55] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[05:57:55] [done] C 模块完成, 耗时 141.6s
+[05:58:28] 
+[05:58:28] ==============================================================================
+[05:58:28] C 模块 | 主模型五折训练 (train_main.py)
+[05:58:28] ==============================================================================
+[05:58:28] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[05:58:28] [input] 处理组 21,948 条, 评分标签 206 个
+[05:58:28] 
+[05:58:28] ==============================================================================
+[05:58:28] 模型 proj_1dcnn
+[05:58:28] ==============================================================================
+[05:58:35]     [round_0] internal=0.020996 outer=0.024952 epochs=30 time=6.7s
+[05:58:39]     [round_1] internal=0.019435 outer=0.021045 epochs=30 time=4.6s
+[05:58:44]     [round_2] internal=0.021852 outer=0.019332 epochs=30 time=4.7s
+[05:58:49]     [round_3] internal=0.020353 outer=0.021933 epochs=30 time=4.7s
+[05:58:54]     [round_4] internal=0.024155 outer=0.020099 epochs=30 time=4.8s
+[05:58:54]   [tune] proj_1dcnn cfg0 {'lr': 0.001, 'dropout': 0.2, 'proj_channels': 64, 'proj_length': 16} -> internal=0.021358 outer=0.021472 (25s)
+[05:58:58]     [round_0] internal=0.021307 outer=0.025882 epochs=30 time=4.7s
+[05:59:03]     [round_1] internal=0.020406 outer=0.021264 epochs=30 time=4.6s
+[05:59:08]     [round_2] internal=0.022569 outer=0.020053 epochs=30 time=4.8s
+[05:59:12]     [round_3] internal=0.020598 outer=0.022748 epochs=30 time=4.9s
+[05:59:17]     [round_4] internal=0.024567 outer=0.020411 epochs=30 time=4.6s
+[05:59:17]   [tune] proj_1dcnn cfg1 {'lr': 0.001, 'dropout': 0.4, 'proj_channels': 32, 'proj_length': 16} -> internal=0.021889 outer=0.022072 (24s)
+[05:59:22]     [round_0] internal=0.022596 outer=0.026435 epochs=30 time=4.7s
+[05:59:27]     [round_1] internal=0.022430 outer=0.022762 epochs=30 time=4.7s
+[05:59:31]     [round_2] internal=0.023920 outer=0.022016 epochs=30 time=4.7s
+[05:59:36]     [round_3] internal=0.022543 outer=0.024263 epochs=30 time=4.7s
+[05:59:40]     [round_4] internal=0.026048 outer=0.022199 epochs=30 time=4.5s
+[05:59:40]   [tune] proj_1dcnn cfg2 {'lr': 0.0005, 'dropout': 0.2, 'proj_channels': 32, 'proj_length': 16} -> internal=0.023508 outer=0.023535 (23s)
+[05:59:45]     [round_0] internal=0.022760 outer=0.026376 epochs=30 time=4.7s
+[05:59:50]     [round_1] internal=0.022429 outer=0.022784 epochs=30 time=4.5s
+[05:59:54]     [round_2] internal=0.024255 outer=0.022376 epochs=30 time=4.6s
+[05:59:59]     [round_3] internal=0.022658 outer=0.024304 epochs=30 time=4.8s
+[06:00:04]     [round_4] internal=0.026270 outer=0.022375 epochs=30 time=4.8s
+[06:00:04]   [tune] proj_1dcnn cfg3 {'lr': 0.0005, 'dropout': 0.4, 'proj_channels': 64, 'proj_length': 16} -> internal=0.023675 outer=0.023643 (23s)
+[06:00:04]   [tune] proj_1dcnn 最优配置: {'lr': 0.001, 'dropout': 0.2, 'proj_channels': 64, 'proj_length': 16} (internal=0.021358)
+[06:00:04] [fit] proj_1dcnn 开始 5 折训练 (epochs<=80)
+[06:00:11]     [round_0] internal=0.020960 outer=0.024894 epochs=44 time=6.9s
+[06:00:18]     [round_1] internal=0.019317 outer=0.020985 epochs=48 time=7.4s
+[06:00:26]     [round_2] internal=0.020998 outer=0.019035 epochs=49 time=7.6s
+[06:00:33]     [round_3] internal=0.020220 outer=0.021351 epochs=45 time=6.8s
+[06:00:39]     [round_4] internal=0.023941 outer=0.020078 epochs=45 time=6.9s
+[06:00:40] [done] proj_1dcnn: 参数量 1,001,166, fold 均值 0.021269±0.001982, OOF 0.021268, 单折均时 7.1s
+[06:00:40] [baseline] 常数基线 (fit 集标签阳性率): OOF=0.028984
+[06:00:40] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\hparam_tuning.csv (62 行)
+[06:00:40] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\main_models_comparison.csv
+[06:00:41] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\training_curves.png
+[06:00:41] [done] C 模块完成, 耗时 133.3s
+[06:01:10] 
+[06:01:10] ==============================================================================
+[06:01:10] 模块 5 | 汇总报告 (summarize.py)
+[06:01:10] ==============================================================================
+[06:01:10] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\OVERNIGHT_SUMMARY.md (151 行)
+[06:01:10] [done] 汇总完成
+[11:44:34] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[11:45:42] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[11:50:22] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[11:52:12] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[11:56:40] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:02:07] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:08:00] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:08:51] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:10:24] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:21:18] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:26:44] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:33:16] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:37:35] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:39:18] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:42:00] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:44:50] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:48:49] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[07:00:54] 
+[07:00:54] ==============================================================================
+[07:00:54] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[07:00:54] ==============================================================================
+[07:00:54] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[07:00:54] [input] 未标注药物池: 13,169 条样本, 早停 internal_val: 4,390 条, 考场 outer_val: 4,389 条
+[07:00:55] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[07:00:55] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[07:00:55]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[07:00:58]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034643
+[07:00:59]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[07:01:01]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[07:01:04]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.028268
+[07:01:06]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027414
+[07:01:09]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027578
+[07:01:12]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027531
+[07:01:16]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[07:01:19]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.025915
+[07:01:23]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.026096
+[07:01:27]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[07:01:31]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.026065
+[07:01:35]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[07:01:35]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[07:01:36]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[07:01:38]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[07:01:40]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028749
+[07:01:43]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028075
+[07:01:46]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027941
+[07:01:49]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027402
+[07:01:52]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.028290
+[07:01:56]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[07:01:59]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027684
+[07:02:03]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027439
+[07:02:07]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.027329
+[07:02:11]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.027147
+[07:02:16]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027307
+[07:02:16]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[07:02:17]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033858
+[07:02:19]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031774
+[07:02:21]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029233
+[07:02:24]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.029051
+[07:02:27]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.030551
+[07:02:30]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.028048
+[07:02:34]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.028837
+[07:02:37]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027286
+[07:02:41]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.028154
+[07:02:45]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.028369
+[07:02:50]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.028757
+[07:02:53]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[07:02:58]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.028000
+[07:02:58]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[07:02:59]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034643
+[07:03:01]     node=1 budget=15% drugs=299 samples=1,729 outer_logloss=0.031303
+[07:03:03]     node=2 budget=20% drugs=399 samples=2,317 outer_logloss=0.028748
+[07:03:06]     node=3 budget=25% drugs=498 samples=2,899 outer_logloss=0.027902
+[07:03:09]     node=4 budget=30% drugs=598 samples=3,491 outer_logloss=0.028629
+[07:03:12]     node=5 budget=35% drugs=698 samples=4,104 outer_logloss=0.027847
+[07:03:16]     node=6 budget=40% drugs=797 samples=4,869 outer_logloss=0.026299
+[07:03:20]     node=7 budget=45% drugs=897 samples=5,471 outer_logloss=0.027084
+[07:03:23]     node=8 budget=50% drugs=996 samples=6,100 outer_logloss=0.026959
+[07:03:27]     node=9 budget=55% drugs=1096 samples=6,727 outer_logloss=0.027194
+[07:03:31]     node=10 budget=60% drugs=1196 samples=7,373 outer_logloss=0.026885
+[07:03:35]     node=11 budget=65% drugs=1295 samples=7,977 outer_logloss=0.026328
+[07:03:39]     node=12 budget=70% drugs=1395 samples=9,127 outer_logloss=0.026708
+[07:03:39]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[07:03:40]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[07:03:42]     node=1 budget=15% drugs=299 samples=1,719 outer_logloss=0.031680
+[07:03:44]     node=2 budget=20% drugs=399 samples=2,291 outer_logloss=0.030267
+[07:03:46]     node=3 budget=25% drugs=498 samples=2,896 outer_logloss=0.029938
+[07:03:49]     node=4 budget=30% drugs=598 samples=3,489 outer_logloss=0.027706
+[07:03:52]     node=5 budget=35% drugs=698 samples=4,078 outer_logloss=0.028342
+[07:03:55]     node=6 budget=40% drugs=797 samples=4,663 outer_logloss=0.027582
+[07:03:59]     node=7 budget=45% drugs=897 samples=5,295 outer_logloss=0.027907
+[07:04:03]     node=8 budget=50% drugs=996 samples=5,896 outer_logloss=0.027140
+[07:04:07]     node=9 budget=55% drugs=1096 samples=6,518 outer_logloss=0.026638
+[07:04:11]     node=10 budget=60% drugs=1196 samples=7,129 outer_logloss=0.027089
+[07:04:15]     node=11 budget=65% drugs=1295 samples=7,733 outer_logloss=0.026575
+[07:04:20]     node=12 budget=70% drugs=1395 samples=8,364 outer_logloss=0.026257
+[07:04:20]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[07:04:21]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033858
+[07:04:23]     node=1 budget=15% drugs=299 samples=1,932 outer_logloss=0.030726
+[07:04:25]     node=2 budget=20% drugs=399 samples=2,494 outer_logloss=0.029611
+[07:04:28]     node=3 budget=25% drugs=498 samples=3,086 outer_logloss=0.029624
+[07:04:31]     node=4 budget=30% drugs=598 samples=3,688 outer_logloss=0.030229
+[07:04:34]     node=5 budget=35% drugs=698 samples=4,270 outer_logloss=0.030316
+[07:04:38]     node=6 budget=40% drugs=797 samples=4,871 outer_logloss=0.029410
+[07:04:42]     node=7 budget=45% drugs=897 samples=5,484 outer_logloss=0.027183
+[07:04:45]     node=8 budget=50% drugs=996 samples=6,092 outer_logloss=0.027417
+[07:04:49]     node=9 budget=55% drugs=1096 samples=6,703 outer_logloss=0.027006
+[07:04:53]     node=10 budget=60% drugs=1196 samples=7,698 outer_logloss=0.026603
+[07:04:57]     node=11 budget=65% drugs=1295 samples=8,321 outer_logloss=0.027067
+[07:05:01]     node=12 budget=70% drugs=1395 samples=9,136 outer_logloss=0.026567
+[07:05:01]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[07:05:03]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034643
+[07:05:04]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[07:05:07]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.025744
+[07:05:10]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025577
+[07:05:13]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.026104
+[07:05:16]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025548
+[07:05:20]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.026923
+[07:05:24]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.026333
+[07:05:27]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025680
+[07:05:32]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.026149
+[07:05:36]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025190
+[07:05:40]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025688
+[07:05:45]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025889
+[07:05:45]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[07:05:46]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[07:05:48]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027217
+[07:05:50]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.026079
+[07:05:53]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.025945
+[07:05:55]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.026082
+[07:05:59]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025888
+[07:06:03]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026332
+[07:06:07]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[07:06:10]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025628
+[07:06:13]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025886
+[07:06:18]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[07:06:22]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025832
+[07:06:26]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025084
+[07:06:26]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[07:06:28]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033858
+[07:06:30]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[07:06:32]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026730
+[07:06:35]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.026227
+[07:06:37]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025971
+[07:06:41]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025968
+[07:06:44]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.026341
+[07:06:47]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025608
+[07:06:51]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.025440
+[07:06:55]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.026369
+[07:06:59]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025761
+[07:07:02]     node=11 budget=65% drugs=1295 samples=8,689 outer_logloss=0.025844
+[07:07:07]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.026103
+[07:07:07] [save] results\tables\active_learning_curve.csv (117 行)
+[07:07:07] [save] results\figures\active_learning_curve.png
+[07:07:07] [summary] 各策略平均 outer Log Loss:
+[07:07:07]   random       10%:0.03478 15%:0.03082 20%:0.02868 25%:0.02846 30%:0.02864 35%:0.02768 40%:0.02822 45%:0.02676 50%:0.02725 55%:0.02730 60%:0.02724 65%:0.02681 70%:0.02712
+[07:07:07]   uncertainty  10%:0.03478 15%:0.03124 20%:0.02954 25%:0.02915 30%:0.02885 35%:0.02884 40%:0.02776 45%:0.02739 50%:0.02717 55%:0.02695 60%:0.02686 65%:0.02666 70%:0.02651
+[07:07:07]   diversity    10%:0.03478 15%:0.02704 20%:0.02618 25%:0.02592 30%:0.02605 35%:0.02580 40%:0.02653 45%:0.02564 50%:0.02558 55%:0.02613 60%:0.02548 65%:0.02579 70%:0.02569
+[07:07:07] [done] 主动学习模拟完成, 耗时 373.1s
+[10:06:13] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[10:07:28] 
+[10:07:28] ==============================================================================
+[10:07:28] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[10:07:28] ==============================================================================
+[10:07:28] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[10:07:28] [input] 未标注药物池: 13,169 条样本, 早停 internal_val: 4,390 条, 考场 outer_val: 4,389 条
+[10:07:28] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[10:07:28] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[10:07:28]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[10:07:31]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034643
+[10:07:33]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[10:07:35]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[10:07:37]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.028268
+[10:07:40]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027414
+[10:07:43]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027578
+[10:07:46]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027531
+[10:07:50]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[10:07:54]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.025915
+[10:07:57]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.026096
+[10:08:01]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[10:08:06]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.026065
+[10:08:10]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[10:08:10]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[10:08:12]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[10:08:14]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[10:08:16]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028749
+[10:08:19]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028075
+[10:08:22]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027941
+[10:08:25]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027402
+[10:08:29]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.028290
+[10:08:32]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[10:08:36]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027684
+[10:08:40]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027439
+[10:08:45]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.027329
+[10:08:49]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.027147
+[10:08:54]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027307
+[10:08:54]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[10:08:55]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033858
+[10:08:57]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031774
+[10:08:59]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029233
+[10:09:02]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.029051
+[10:09:05]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.030551
+[10:09:09]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.028048
+[10:09:13]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.028837
+[10:09:16]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027286
+[10:09:21]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.028154
+[10:09:25]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.028369
+[10:09:30]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.028757
+[10:09:33]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[10:09:38]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.028000
+[10:09:38]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[10:09:40]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034643
+[10:09:41]     node=1 budget=15% drugs=299 samples=1,729 outer_logloss=0.031303
+[10:09:44]     node=2 budget=20% drugs=399 samples=2,317 outer_logloss=0.028748
+[10:09:47]     node=3 budget=25% drugs=498 samples=2,899 outer_logloss=0.027902
+[10:09:50]     node=4 budget=30% drugs=598 samples=3,491 outer_logloss=0.028629
+[10:09:53]     node=5 budget=35% drugs=698 samples=4,104 outer_logloss=0.027847
+[10:09:57]     node=6 budget=40% drugs=797 samples=4,869 outer_logloss=0.026299
+[10:10:01]     node=7 budget=45% drugs=897 samples=5,471 outer_logloss=0.027084
+[10:10:05]     node=8 budget=50% drugs=996 samples=6,100 outer_logloss=0.026959
+[10:10:09]     node=9 budget=55% drugs=1096 samples=6,727 outer_logloss=0.027194
+[10:10:13]     node=10 budget=60% drugs=1196 samples=7,373 outer_logloss=0.026885
+[10:10:17]     node=11 budget=65% drugs=1295 samples=7,977 outer_logloss=0.026328
+[10:10:21]     node=12 budget=70% drugs=1395 samples=9,127 outer_logloss=0.026708
+[10:10:21]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[10:10:22]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[10:10:24]     node=1 budget=15% drugs=299 samples=1,719 outer_logloss=0.031680
+[10:10:26]     node=2 budget=20% drugs=399 samples=2,291 outer_logloss=0.030267
+[10:10:29]     node=3 budget=25% drugs=498 samples=2,896 outer_logloss=0.029938
+[10:10:32]     node=4 budget=30% drugs=598 samples=3,489 outer_logloss=0.027706
+[10:10:35]     node=5 budget=35% drugs=698 samples=4,078 outer_logloss=0.028342
+[10:10:39]     node=6 budget=40% drugs=797 samples=4,663 outer_logloss=0.027582
+[10:10:42]     node=7 budget=45% drugs=897 samples=5,295 outer_logloss=0.027907
+[10:10:46]     node=8 budget=50% drugs=996 samples=5,896 outer_logloss=0.027140
+[10:10:50]     node=9 budget=55% drugs=1096 samples=6,518 outer_logloss=0.026638
+[10:10:55]     node=10 budget=60% drugs=1196 samples=7,129 outer_logloss=0.027089
+[10:10:59]     node=11 budget=65% drugs=1295 samples=7,733 outer_logloss=0.026575
+[10:11:04]     node=12 budget=70% drugs=1395 samples=8,364 outer_logloss=0.026257
+[10:11:04]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[10:11:06]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033858
+[10:11:08]     node=1 budget=15% drugs=299 samples=1,932 outer_logloss=0.030726
+[10:11:10]     node=2 budget=20% drugs=399 samples=2,494 outer_logloss=0.029611
+[10:11:13]     node=3 budget=25% drugs=498 samples=3,086 outer_logloss=0.029624
+[10:11:16]     node=4 budget=30% drugs=598 samples=3,688 outer_logloss=0.030229
+[10:11:20]     node=5 budget=35% drugs=698 samples=4,270 outer_logloss=0.030316
+[10:11:24]     node=6 budget=40% drugs=797 samples=4,871 outer_logloss=0.029410
+[10:11:29]     node=7 budget=45% drugs=897 samples=5,484 outer_logloss=0.027183
+[10:11:32]     node=8 budget=50% drugs=996 samples=6,092 outer_logloss=0.027417
+[10:11:36]     node=9 budget=55% drugs=1096 samples=6,703 outer_logloss=0.027006
+[10:11:40]     node=10 budget=60% drugs=1196 samples=7,698 outer_logloss=0.026603
+[10:11:45]     node=11 budget=65% drugs=1295 samples=8,321 outer_logloss=0.027067
+[10:11:49]     node=12 budget=70% drugs=1395 samples=9,136 outer_logloss=0.026567
+[10:11:49]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[10:11:50]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034643
+[10:11:52]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[10:11:55]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.025744
+[10:11:58]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025577
+[10:12:01]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.026104
+[10:12:04]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025548
+[10:12:09]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.026923
+[10:12:13]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.026333
+[10:12:16]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025680
+[10:12:21]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.026149
+[10:12:26]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025190
+[10:12:30]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025688
+[10:12:35]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025889
+[10:12:35]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[10:12:36]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[10:12:38]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027217
+[10:12:40]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.026079
+[10:12:43]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.025945
+[10:12:45]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.026082
+[10:12:49]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025888
+[10:12:54]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026332
+[10:12:57]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[10:13:00]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025628
+[10:13:04]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025886
+[10:13:09]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[10:13:13]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025832
+[10:13:18]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025084
+[10:13:18]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[10:13:19]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033858
+[10:13:21]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[10:13:24]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026730
+[10:13:26]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.026227
+[10:13:29]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025971
+[10:13:33]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025968
+[10:13:36]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.026341
+[10:13:40]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025608
+[10:13:44]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.025440
+[10:13:48]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.026369
+[10:13:52]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025761
+[10:13:56]     node=11 budget=65% drugs=1295 samples=8,689 outer_logloss=0.025844
+[10:14:00]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.026103
+[10:14:06]   [full budget seed=42] outer_logloss=0.025991 time=5.37s
+[10:14:12]   [full budget seed=43] outer_logloss=0.026751 time=6.05s
+[10:14:17]   [full budget seed=44] outer_logloss=0.026581 time=5.53s
+[10:14:17] [save] results\tables\active_learning_full_budget.csv (3 行)
+[10:14:17] [save] results\tables\active_learning_curve.csv (117 行)
+[10:14:18] [save] results\figures\active_learning_curve.png
+[10:14:18] [summary] 各策略平均 outer Log Loss:
+[10:14:18]   random       10%:0.03478 15%:0.03082 20%:0.02868 25%:0.02846 30%:0.02864 35%:0.02768 40%:0.02822 45%:0.02676 50%:0.02725 55%:0.02730 60%:0.02724 65%:0.02681 70%:0.02712
+[10:14:18]   uncertainty  10%:0.03478 15%:0.03124 20%:0.02954 25%:0.02915 30%:0.02885 35%:0.02884 40%:0.02776 45%:0.02739 50%:0.02717 55%:0.02695 60%:0.02686 65%:0.02666 70%:0.02651
+[10:14:18]   diversity    10%:0.03478 15%:0.02704 20%:0.02618 25%:0.02592 30%:0.02605 35%:0.02580 40%:0.02653 45%:0.02564 50%:0.02558 55%:0.02613 60%:0.02548 65%:0.02579 70%:0.02569
+[10:14:18] [done] 主动学习模拟完成, 耗时 409.9s

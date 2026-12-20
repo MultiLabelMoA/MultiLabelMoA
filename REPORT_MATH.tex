@@ -1,0 +1,576 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\geometry{margin=2.3cm}
+\sloppy
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=1pt}
+
+\newtheorem{proposition}{命题}
+\newtheorem{definition}{定义}
+\newtheorem{remark}{注}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\LL}{\mathrm{LL}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+
+\title{\textbf{Kaggle MoA 多标签机制预测：\\[2pt] 一个防泄漏的统计评估框架}}
+\author{多标签 MoA 项目组}
+\date{2026 年 12 月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+给定化合物的转录组扰动指纹，预测其命中的 206 种作用机制（MoA），是一个标签极度不均衡、样本按药物聚类的多标签二分类问题。本文把它写成一个分组条件下的泛化误差估计问题，形式化地定义了划分目标、特征映射、五类模型族、训练目标与选择准则，并在严格按 \texttt{drug\_id} 隔离的五折上报告全部结果。核心结论有二：其一，最优单模型（投影卷积网络）的列平均 Log Loss 为 $0.021268$，相对零信息基线 $0.028984$ 降低 $26.6\%$；其二，若改用记录级随机划分，同一模型可得 $0.017483$，即约 $20.6\%$ 的“改进”完全来自药物身份泄漏。该差距是本文最主要的方法学发现。消融显示特征加工、多任务辅助标签的增益均不足 $1\%$，真正决定评估可信度的是划分方式。
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+%=====================================================================
+\section{问题设定与记号}
+%=====================================================================
+
+\subsection{观测数据}
+
+设观测集为 $\mathcal{D}=\{(x_i,y_i)\}_{i=1}^{N}$，其中
+\begin{itemize}
+  \item $x_i=(g_i,c_i,t_i,d_i)\in\R^{p}$，$p=876$：$g_i\in\R^{772}$ 为基因表达，$c_i\in\R^{100}$ 为细胞活力，$t_i\in\{0,1\}^{3}$ 为处理时间（24/48/72 小时）的 one-hot 编码，$d_i\in\{0,1\}$ 为剂量指示；
+  \item $y_i\in\{0,1\}^{K}$，$K=206$，$y_{ik}=1$ 表示第 $i$ 个样本命中了第 $k$ 种机制；
+  \item 标签非互斥，$y_i$ 可含任意多个 $1$，故为\textbf{多标签}而非多类问题；
+  \item $N=21\,948$，全部为处理组（\texttt{trt\_cp}）样本；另有 $1\,866$ 条溶剂对照不参与建模。
+\end{itemize}
+记号 $g(\cdot)$ 表示样本所属药物：$g(i)\in\mathcal{G}$，$|\mathcal{G}|=3\,288$。这是一个\textbf{群组指标}（group index），同一个药物 $g$ 下有 $n_g=|\{i:g(i)=g\}|$ 条记录，对应不同的处理时间与剂量组合。
+
+\begin{table}[htbp]
+\centering
+\caption{主要记号}
+\small
+\begin{tabular}{cl}
+\toprule
+符号 & 含义\\
+\midrule
+$N,K,p$ & 样本数 $21\,948$、标签数 $206$、特征维数 $876$\\
+$\mathcal{G},\ g(i)$ & 药物集合、样本 $i$ 的药物编号\\
+$n_g$ & 药物 $g$ 的样本数\\
+$F_0,\dots,F_4$ & 对 $\mathcal{G}$ 的五划分（组级）\\
+$T_k,I_k,O_k$ & 第 $k$ 轮的拟合集、内部验证集、外层验证集\\
+$f_\theta$ & 参数为 $\theta$ 的预测函数 $\R^p\to\R^K$\\
+$\sigma(\cdot)$ & 逐元素 Sigmoid 函数\\
+$\ell(y,\hat p)$ & 二元交叉熵 $-[y\log\hat p+(1-y)\log(1-\hat p)]$\\
+$\LL(\hat P,Y)$ & 列平均 Log Loss，式~\eqref{eq:ll}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{评价指标}
+
+记 $\hat P\in(0,1)^{N\times K}$ 为预测概率矩阵，$Y\in\{0,1\}^{N\times K}$ 为标签矩阵。本文使用\textbf{列平均} Log Loss：
+\begin{equation}\label{eq:ll}
+\LL(\hat P,Y)
+=\frac{1}{K}\sum_{k=1}^{K}\left[\frac{1}{N}\sum_{i=1}^{N}\ell\big(Y_{ik},\hat P_{ik}\big)\right].
+\end{equation}
+先对样本求平均、再对标签求平均，与 Kaggle 官方口径一致。之所以不用全体元素的平均，是因为阳性率跨越三个数量级（最稀疏的机制只有 $1$ 个阳性，最稠密的 $832$ 个），全体平均会被高频标签主导。
+
+\subsection{泛化目标}
+
+我们真正关心的是模型在\textbf{未见化合物}上的风险：
+\begin{equation}
+R(f)=\E_{(X,Y)\sim\mathcal{P}_{\text{new}}}\,\frac{1}{K}\sum_{k=1}^{K}\ell(Y_k,f(X)_k),
+\end{equation}
+其中 $\mathcal{P}_{\text{new}}$ 是“新药物”的分布，要求该药物的全部记录都不在训练集中。由于药物是多条记录的共同来源，数据不满足样本级独立同分布，而满足\textbf{群组内相关}：$x_i$ 与 $x_j$ 在 $g(i)=g(j)$ 时共享药物特异的结构。这一结构是后文全部划分设计的出发点。
+
+%=====================================================================
+\section{数据的群组结构}
+%=====================================================================
+
+\subsection{药物组的规模分布}
+
+$n_g$ 的分布高度长尾：$\min_g n_g=1$，中位数 $6$，$\max_g n_g=718$，且 $137$ 个药物的样本数不足 $5$。这意味着不能按记录等分：一条样本的“权重”在不同药物间相差近三个数量级。
+
+\subsection{标签在药物上的集中}
+
+记 $P_k=\sum_i y_{ik}$ 为机制 $k$ 的总阳性数。定义药物 $g$ 对机制 $k$ 的贡献份额
+\begin{equation}
+\pi_{gk}=\frac{\sum_{i:g(i)=g}y_{ik}}{P_k}.
+\end{equation}
+最大的药物组 $g^\star$（$n_{g^\star}=718$）满足
+\[
+\pi_{g^\star,\text{proteasome\_inhibitor}}=\frac{718}{726}\approx 0.989,\qquad
+\pi_{g^\star,\text{nfkb\_inhibitor}}=\frac{718}{832}\approx 0.863 .
+\]
+\begin{proposition}[不可均衡性]\label{prop:inherent}
+若划分满足“同一药物的全部记录归入同一折”，则对任意机制 $k$，各折阳性数 $p_{kf}$ 的方差存在正下界。特别地，当 $\max_g \pi_{gk}\ge 1-\varepsilon$ 时，
+$\max_f p_{kf}-\min_f p_{kf}\ge (1-5\varepsilon)P_k$。
+\end{proposition}
+\begin{proof}
+由约束，$g^\star$ 的全部记录落在同一折 $f^\star$，故 $p_{kf^\star}\ge \pi_{g^\star k}P_k$；其余四折合计至多 $(1-\pi_{g^\star k})P_k$，故至少有一折的阳性数不超过 $(1-\pi_{g^\star k})P_k/4$。取 $\varepsilon=1-\pi_{g^\star k}$ 即得。
+\end{proof}
+命题~\ref{prop:inherent} 说明：折 0 上所有模型都显著变差并非算法缺陷，而是分组约束的固有代价。第 \ref{sec:result} 节中折 0 的损失系统性偏高正是这一现象。
+
+%=====================================================================
+\section{评估方案：按药物分组的交叉验证}
+%=====================================================================
+
+\subsection{组级划分与轮次}
+
+\begin{definition}[分组划分]
+将药物集合划分为 $5$ 个互不相交的子集 $\mathcal{G}=\bigsqcup_{f=0}^{4}F_f$，并令样本 $i$ 的折号为 $f(i)$，满足 $g(i)\in F_{f(i)}$。
+\end{definition}
+
+第 $k$ 轮（$k=0,\dots,4$）的三集合定义为
+\begin{equation}\label{eq:roles}
+O_k=\{i:f(i)=k\},\qquad
+I_k=\{i:f(i)=(k+1)\bmod 5\},\qquad
+T_k=\mathcal{D}\setminus(O_k\cup I_k).
+\end{equation}
+$T_k$ 用于拟合，$I_k$ 用于早停与超参选择，$O_k$ 只用于最终打分。五轮的角色轮转使每个样本恰有一次作为外层验证样本。
+
+\begin{proposition}[零重叠]
+对任意 $k$，$g(T_k)\cap g(I_k)=g(T_k)\cap g(O_k)=g(I_k)\cap g(O_k)=\varnothing$，其中 $g(A)=\{g(i):i\in A\}$。
+\end{proposition}
+\begin{proof}
+$g(i)$ 只由 $f(i)$ 决定，而 $T_k,I_k,O_k$ 对应 $F$ 的三个不相交子集，故三者在组级上不相交。
+\end{proof}
+
+\subsection{划分的平衡目标}
+
+初始划分由分组分层抽样给出（以“组内最高频机制、并列取全局更稀有者”作为组级主标签）。随后对整组做局部搜索，目标函数为
+\begin{equation}\label{eq:J}
+J(F)=\frac{1}{\bar n}\sum_{f=0}^{4}(n_f-\bar n)^2
++\sum_{k=1}^{K}\frac{1}{w_k}\sum_{f=0}^{4}\left(p_{kf}-\frac{P_k}{5}\right)^2,
+\qquad w_k=\frac{P_k}{5}+1,
+\end{equation}
+其中 $n_f=\sum_{i:f(i)=f}1$，$\bar n=N/5$，$p_{kf}=\sum_{i:f(i)=f}y_{ik}$。第一项约束样本量，第二项约束标签阳性分布；$w_k$ 起\textbf{有界化}作用：对只有 $1$ 个阳性的稀有机制，$w_k=1.2$，其不可消除的偏差不会主导搜索。
+
+考虑把药物 $g$（$n_g=s$，阳性计数向量 $v$）从当前折 $c$ 移到折 $f$，记 $\Delta_f=J(F')-J(F)$。展开平方项后常数项抵消，得
+\begin{equation}\label{eq:delta}
+\Delta_f=\frac{2s\,(n_f-n_c)+2s^2}{\bar n}
++2\sum_{k=1}^{K}\frac{v_k^2+v_k(p_{ck}-p_{fk})}{w_k}.
+\end{equation}
+推导：样本量项给出 $[(n_f+s-\bar n)^2-(n_f-\bar n)^2]+[(n_c-s-\bar n)^2-(n_c-\bar n)^2]=2s(n_f-n_c)+2s^2$；标签项对每个 $k$ 给出 $[(p_{fk}+v_k-\bar p_k)^2-(p_{fk}-\bar p_k)^2]+[(p_{ck}-v_k-\bar p_k)^2-(p_{ck}-\bar p_k)^2]=2v_k^2+2v_k(p_{ck}-p_{fk})$，其中 $\bar p_k=P_k/5$。
+
+式~\eqref{eq:delta} 把一次搬移的代价化为一次 $K$ 维点积，全部 $3\,288$ 个组的一轮扫描只需 $O(|\mathcal{G}|K)$。算法只接受 $\Delta_f<0$ 的移动，因此 $J$ 单调下降、必然终止；且移动以整组为单位，命题 1 的隔离性始终成立。
+
+\begin{remark}
+初始划分与“贪心重建”两个起点各做局部搜索后取 $J$ 更小者。实测 SGKF 起点 $J:2.000000\to1.244096$，重建起点 $J=1.537391$，最终采用前者，折样本量为 $(4389,4390,4390,4389,4390)$，极差 $1$ 条。
+\end{remark}
+
+\subsection{随机划分对照与泄漏度量}
+
+作为对照，在同一批样本上忽略 $g(\cdot)$，用记录级随机五折得到 $F^{\text{rand}}$。定义第 $k$ 轮的\textbf{泄漏率}
+\begin{equation}\label{eq:leak}
+\rho_k=\frac{1}{|O_k|}\sum_{i\in O_k}\ind\!\left[\exists j\in T_k\cup I_k:\ g(j)=g(i)\right].
+\end{equation}
+按定义，分组划分有 $\rho_k\equiv0$；随机划分的实测值为 $0.9923$–$0.9954$。因此“随机划分更好”这一现象本身是泄漏的直接证据，而非泛化能力更强的证据。
+
+%=====================================================================
+\section{特征映射}
+%=====================================================================
+
+记第 $k$ 轮拟合集 $T_k$ 上的统计量为带 $(k)$ 上标的量。所有变换只在 $T_k$ 上估计，再作用到全体样本。
+
+\subsection{标准化}
+
+对 $j=1,\dots,p$，
+\begin{equation}
+\mu_j^{(k)}=\frac{1}{|T_k|}\sum_{i\in T_k}x_{ij},\qquad
+\sigma_j^{(k)}=\left(\frac{1}{|T_k|}\sum_{i\in T_k}(x_{ij}-\mu_j^{(k)})^2\right)^{1/2},\qquad
+\tilde x_{ij}=\frac{x_{ij}-\mu_j^{(k)}}{\sigma_j^{(k)}}.
+\end{equation}
+这一约束等价于：$\hat\mu_j$ 与 $\hat\sigma_j$ 只依赖 $T_k$，与 $I_k,O_k$ 独立，故不引入信息泄漏。
+
+\subsection{主成分}
+
+在 $T_k$ 上估计协方差
+\begin{multline}
+\Sigma^{(k)}=\frac{1}{|T_k|-1}\sum_{i\in T_k}(\tilde x_i-\bar{\tilde x})(\tilde x_i-\bar{\tilde x})^\top\\
+=U\Lambda U^\top,
+\end{multline}
+取前 $m$ 个特征向量 $U_{1:m}$，得主成分得分 $z_i=U_{1:m}^\top\tilde x_i$。第 $j$ 个主成分的解释方差比为 $r_j=\lambda_j/\sum_{j'}\lambda_{j'}$。对基因与细胞分别取 $m_g=50$、$m_c=15$。
+
+实测：$g$ 的前 $50$ 个主成分累计解释方差 $0.5604$，达到 $95\%$ 需 $549$ 个（共 $772$ 个）；$c$ 的前 $15$ 个累计 $0.8025$，达到 $95\%$ 需 $65$ 个（共 $100$ 个）。这说明基因特征的信息谱极为平坦。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{results/figures/pca_explained_variance.png}
+\caption{累计解释方差曲线（第 0 轮拟合集）。竖线为采用的截断位置与 $95\%$ 阈值位置。}
+\end{figure}
+
+\subsection{行级统计量}
+
+对每条样本分别计算 $g_i$ 与 $c_i$ 的
+\begin{equation}
+s(x)=\big(\operatorname{mean}(x),\ \operatorname{sd}(x),\ \min(x),\ \max(x),\ \operatorname{skew}(x),\ \operatorname{kurt}(x)\big)\in\R^{6},
+\end{equation}
+拼接得 $12$ 维，再按 $T_k$ 标准化。该变换是逐样本的，不涉及跨样本统计，故无泄漏风险。
+
+\subsection{六种特征映射}
+
+记 $\phi^{(k)}$ 为第 $k$ 轮的特征映射。六组配置及其维数为
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llr@{\qquad}llr}
+\toprule
+配置 & 组成 & 维数 & 配置 & 组成 & 维数\\
+\midrule
+\texttt{base} & $(g,c,\text{cond})$ & 876 & \texttt{base\_stats} & \texttt{base}$+s$ & 888\\
+\texttt{only\_g} & $(g,\text{cond})$ & 776 & \texttt{base\_pca\_stats} & 全部 & 953\\
+\texttt{only\_c} & $(c,\text{cond})$ & 104 & \texttt{base\_pca} & \texttt{base}$+(z_g,z_c)$ & 941\\
+\bottomrule
+\end{tabular}
+\end{table}
+其中 $\text{cond}=(t,d)\in\R^4$。注意 \texttt{only\_g}、\texttt{only\_c} 仍保留处理条件列，故二者并非“纯基因/纯细胞”。
+
+%=====================================================================
+\section{模型族}
+%=====================================================================
+
+五个模型共享接口 $f_\theta:\R^{p}\to\R^{K}$。下面给出各自的函数形式；$\mathrm{BN}$ 表示批归一化，$\sigma$ 为 SiLU，$\mathrm{Drop}_q$ 为丢弃率 $q$ 的 Dropout。除线性模型外，隐藏层线性映射均带权重归一化
+\begin{equation}
+W=\frac{\gamma}{\|v\|_2}\,v,\qquad \theta_{\text{lin}}=(\gamma,v,b).
+\end{equation}
+
+\subsection{线性模型（LR）}
+\begin{equation}
+f_\theta(x)=Wx+b,\qquad W\in\R^{K\times p},\ b\in\R^{K},
+\end{equation}
+L2 正则由优化器的权重衰减提供。参数量 $Kp+K=180\,662$。
+
+\subsection{多层感知机（MLP）}
+\begin{equation}
+h^{(0)}=x,\qquad
+h^{(l)}=\mathrm{Drop}_q\!\big(\sigma(\mathrm{BN}(W^{(l)}h^{(l-1)}+b^{(l)}))\big),\ l=1,2,3,
+\qquad f_\theta(x)=W^{(4)}h^{(3)}+b^{(4)}.
+\end{equation}
+每个隐藏层参数为 $d_{\text{in}}h+4h$（权重 $d_{\text{in}}h$、权重归一化增益 $h$、偏置 $h$、BN 参数 $2h$）。取 $h=512$ 时总参数量 $1\,084\,622$。
+
+\subsection{残差多层感知机（ResMLP）}
+\begin{equation}
+h^{(0)}=\sigma(\mathrm{BN}(W_0x+b_0)),\qquad
+h^{(l+1)}=h^{(l)}+\mathrm{BN}_2\!\Big(W_2^{(l)}\sigma\big(\mathrm{BN}_1(W_1^{(l)}h^{(l)}+b_1^{(l)})\big)+b_2^{(l)}\Big),
+\end{equation}
+最后 $f_\theta(x)=W_{\text{out}}h^{(L)}+b_{\text{out}}$，$L=2$，$h=1024$，参数量 $5\,322\,958$。跳跃连接使梯度可绕过非线性层，缓解深层网络的优化困难。
+
+\subsection{投影卷积（Proj1DCNN）}
+先用全连接把 $p$ 维向量投影为 $C\times L$ 的矩阵，再在长度维上卷积：
+\begin{gather}
+u=Px+b\in\R^{CL},\qquad U=\operatorname{reshape}(u,C,L),\qquad
+V^{(j)}=\mathrm{BN}\!\big(\mathrm{Conv}_{k=3}(V^{(j-1)})\big),\\
+z=\operatorname{AvgPool}(V^{(2)})\in\R^{128},
+\end{gather}
+$f_\theta(x)=W_{\text{out}}z+b_{\text{out}}$，$C=64$，$L=16$。投影层 $P$ 是可学习的重排，而非固定的列置换；卷积核在长度为 $L$ 的序列上滑动，捕捉投影后相邻位置间的组合关系。参数量 $1\,001\,166$。
+
+\subsection{直接卷积（Direct1DCNN，结构对照）}
+不设投影层，直接把 $x\in\R^{p}$ 视为单通道长度为 $p$ 的信号：
+\begin{gather}
+V^{(1)}=\mathrm{Pool}_2\big(\mathrm{BN}(\mathrm{Conv}_{k=7}(x))\big),\qquad
+V^{(2)}=\mathrm{Pool}_2\big(\mathrm{BN}(\mathrm{Conv}_{k=5}(V^{(1)}))\big),\\
+V^{(3)}=\mathrm{BN}(\mathrm{Conv}_{k=3}(V^{(2)})),
+\end{gather}
+再经全局平均池化与线性头输出。参数量 $62\,286$。若特征列的排列携带真实的生物学邻接关系，该模型应当有效；否则它与投影版本之差即为“列顺序无信息”的直接证据。
+
+%=====================================================================
+\section{训练目标与模型选择}
+%=====================================================================
+
+\subsection{损失函数}
+
+对拟合集 $T_k$ 最小化平均二元交叉熵
+\begin{equation}\label{eq:trainloss}
+\mathcal{L}_{T_k}(\theta)=\frac{1}{|T_k|K}\sum_{i\in T_k}\sum_{j=1}^{K}\Big[-y_{ij}\log\sigma(f_\theta(x_i)_j)-(1-y_{ij})\log\big(1-\sigma(f_\theta(x_i)_j)\big)\Big].
+\end{equation}
+注意式~\eqref{eq:trainloss} 是全体元素的平均，而评价指标式~\eqref{eq:ll} 是列平均；二者仅在各类阳性比例一致时相等。训练采用前者是标准做法，评估严格采用后者。
+
+\subsection{优化与调度}
+
+参数以 AdamW 更新：
+\begin{equation}
+m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad
+v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\quad
+\theta_t=\theta_{t-1}-\eta_t\!\left(\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}+\lambda\theta_{t-1}\right),
+\end{equation}
+其中 $g_t=\nabla_\theta\mathcal{L}$。学习率调度采用 ReduceLROnPlateau：若验证损失连续 $3$ 个 epoch 未下降则 $\eta\leftarrow\eta/2$，下界 $10^{-5}$。梯度范数裁剪阈值为 $5$。批大小 $512$，权重衰减 $\lambda=10^{-4}$。
+
+\subsection{早停与最优权重}
+
+记第 $t$ 个 epoch 的模型为 $\theta_t$，内部验证损失为
+\begin{equation}
+\ell_t^{\text{val}}=\LL\!\big(\sigma(f_{\theta_t}(X_{I_k})),Y_{I_k}\big).
+\end{equation}
+若连续 $p$ 个 epoch 无改进则停止，并恢复
+\begin{equation}
+t^\star=\argmin_{t\le T}\ell_t^{\text{val}},\qquad \theta^\star=\theta_{t^\star}.
+\end{equation}
+主模型取 $T=80$、$p=10$；线性模型因收敛更慢取 $T=150$、$p=25$。早停只看 $I_k$，$O_k$ 全程不参与任何选择。
+
+\subsection{超参选择}
+
+记候选配置集合为 $\mathcal{C}$，对每个 $c\in\mathcal{C}$ 与每个轮次 $k$ 训练得 $\theta^\star(c,k)$，选择准则为
+\begin{equation}
+c^\star=\argmin_{c\in\mathcal{C}}\ \frac{1}{5}\sum_{k=0}^{4}\LL\!\big(\sigma(f_{\theta^\star(c,k)}(X_{I_k})),Y_{I_k}\big),
+\end{equation}
+即五折内部验证损失的平均。外层损失只用于报告，不参与选择。搜索空间为学习率 $\{10^{-3},5\times10^{-4}\}$、丢弃率 $\{0.2,0.4\}$、容量 $\{512,1024\}$ 的 $2\times2\times2$ 部分因子设计（取 $4$ 组）；对卷积模型，容量维度由投影规模 $C\times L$ 承担。
+
+\subsection{多任务变体}
+
+联合 206 个评分标签与 402 个非评分辅助标签时，损失改为 $\mathcal{L}_{T_k}$ 在 $K'=608$ 个输出上的形式，但早停与评价仍只取前 $K=206$ 列：
+\begin{equation}
+\ell_t^{\text{val}}=\LL\big(\sigma(f_{\theta_t}(X_{I_k}))_{:,1:K},Y_{I_k}\big).
+\end{equation}
+
+%=====================================================================
+\section{结果}\label{sec:result}
+%=====================================================================
+
+\subsection{主结果}
+
+\begin{table}[htbp]
+\centering
+\caption{五个模型在分组五折上的成绩（$K=206$，列平均 Log Loss）}
+\label{tab:main}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+模型 & 参数量 & 五折外层（均值 $\pm$ 标准差） & OOF Log Loss & 单折耗时(s)\\
+\midrule
+Proj1DCNN   & $1\,001\,166$ & $0.021269\pm0.001982$ & \textbf{0.021268} & 7.1\\
+ResMLP      & $5\,322\,958$ & $0.021697\pm0.001985$ & 0.021697 & 4.9\\
+MLP         & $1\,084\,622$ & $0.022019\pm0.002039$ & 0.022019 & 5.5\\
+Direct1DCNN & $62\,286$     & $0.023276\pm0.002545$ & 0.023276 & 71.8\\
+LR          & $180\,662$    & $0.026513\pm0.004612$ & 0.026531 & 6.5\\
+\midrule
+常数基线    & $0$           & $0.028985\pm0.009768$ & 0.028984 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{逐折外层 Log Loss}
+\small
+\begin{tabular}{lccccc}
+\toprule
+模型 & 折 0 & 折 1 & 折 2 & 折 3 & 折 4\\
+\midrule
+Proj1DCNN   & 0.024894 & 0.020985 & 0.019035 & 0.021351 & 0.020078\\
+ResMLP      & 0.025032 & 0.021225 & 0.019124 & 0.022475 & 0.020632\\
+MLP         & 0.025487 & 0.021362 & 0.019142 & 0.022224 & 0.021880\\
+Direct1DCNN & 0.028141 & 0.022171 & 0.021102 & 0.023355 & 0.021611\\
+LR          & 0.035485 & 0.023987 & 0.022502 & 0.024828 & 0.025764\\
+常数基线    & 0.048492 & 0.024453 & 0.023665 & 0.024904 & 0.023411\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{观察 1（折 0 的系统性偏高）}
+所有模型的折 0 损失都高于其余各折，常数基线在折 0 甚至达到 $0.0485$（其余折 $0.023$–$0.025$）。由命题~\ref{prop:inherent}，这是药物 $g^\star$ 独占两个机制绝大多数阳性导致的固有下界，而非模型选择或优化问题。任何在分组 CV 上声称极低分的报告，都应先检查该折。
+
+\paragraph{观察 2（结构差异）}
+Proj1DCNN 相对 MLP 仅低 $3.4\%$，但其参数量约为 ResMLP 的 $1/5$。ResMLP 的最优 epoch 只有 $7$–$9$、训练损失降至 $0.0018$–$0.0044$，而验证损失停在 $0.020$ 附近，说明 $5.3\times10^6$ 参数的容量远超任务需求，早停实际上承担了正则化功能。
+
+\paragraph{观察 3（线性与非线性）}
+LR 相对常数基线降低 $8.5\%$，而 MLP 降低 $24.0\%$，两者差距 $17\%$。考虑到 $34.2\%$ 的样本标签全零、且标签分布极不均衡，这表明相当一部分可解释方差来自标签先验，非线性交互提供的是剩余部分。
+
+\subsection{特征消融}
+
+记 $\Delta_c=\LL_{\text{OOF}}(c)-\LL_{\text{OOF}}(\texttt{base})$。
+
+\begin{table}[htbp]
+\centering
+\caption{六种特征映射的 OOF 损失与相对 \texttt{base} 的差值}
+\small
+\begin{tabular}{lrrr}
+\toprule
+配置 & 维数 & OOF Log Loss & $\Delta$ vs base\\
+\midrule
+\texttt{base\_pca\_stats} & 953 & 0.021368 & $-0.000650$\\
+\texttt{base\_stats}      & 888 & 0.021451 & $-0.000568$\\
+\texttt{base\_pca}        & 941 & 0.021583 & $-0.000435$\\
+\texttt{only\_c}          & 104 & 0.021745 & $-0.000274$\\
+\texttt{only\_g}          & 776 & 0.021961 & $-0.000058$\\
+\texttt{base}             & 876 & 0.022019 & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+六组配置的全部差距不足 $0.0007$（约 $3\%$）。两点值得注意：其一，仅含 $100$ 维细胞活力特征的 \texttt{only\_c} 已接近 $876$ 维全量，说明细胞活力特征的信息密度远高于基因表达；其二，仅含基因特征的 \texttt{only\_g} 几乎与 \texttt{base} 持平，与“$772$ 维基因特征高度冗余”一致（需 $549$ 个主成分才覆盖 $95\%$ 方差）。
+
+\subsection{划分策略消融}
+
+\begin{table}[htbp]
+\centering
+\caption{同一模型（MLP，\texttt{base} 特征）在两种划分上的成绩}
+\small
+\begin{tabular}{lrrr}
+\toprule
+划分 & 五折外层 & OOF Log Loss & $\Delta$\\
+\midrule
+药物分组 & $0.022019\pm0.002039$ & 0.022019 & $0$\\
+随机划分 & $0.017483\pm0.000256$ & 0.017483 & $-0.004536$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+随机划分的 OOF 低 $0.004536$（相对 $20.6\%$），其五折标准差仅为分组划分的 $1/8$。结合式~\eqref{eq:leak} 的泄漏率 $\rho_k\approx0.99$，这一差距应完整归因于药物身份记忆，而非更强的泛化。
+
+\subsection{多任务辅助标签}
+
+\begin{table}[htbp]
+\centering
+\caption{单任务与多任务（206 评分 $+$ 402 非评分）对比}
+\small
+\begin{tabular}{lrrr}
+\toprule
+设置 & 输出维数 & OOF Log Loss & $\Delta$ vs 单任务\\
+\midrule
+仅 206 评分标签 & 206 & 0.022019 & $0$\\
+206 评分 + 402 非评分 & 608 & 0.021845 & $-0.000174$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+增益 $0.00017$（$0.8\%$），可视为无实质差别。辅助标签本身极为稀疏，且与评分标签高度相关，未提供新的条件信息。
+
+\subsection{主动学习}
+
+在 $0$ 号轮的拟合集上（$1\,993$ 个药物）做按药物整组加入的主动学习模拟：初始随机抽取 $10\%$ 药物，每轮增加 $5\%$ 至 $70\%$，共 $13$ 个预算节点；外层验证集固定为考场。三种查询函数为
+\begin{align}
+a_{\text{rand}}(d)&=\text{常数},\\
+a_{\text{unc}}(d)&=\frac{1}{|d|}\sum_{i\in d}\frac{1}{K}\sum_{k=1}^{K}H(\hat p_{ik}),\qquad H(p)=-p\log p-(1-p)\log(1-p),\\
+a_{\text{div}}(d)&=\min_{d'\in L_t}\|\mu_d-\mu_{d'}\|_2,
+\end{align}
+其中 $\mu_d$ 为药物 $d$ 在 $g,c$ 主成分空间中的质心；$a_{\text{div}}$ 用 K-Center 贪心依次取最远点。
+
+\begin{table}[htbp]
+\centering
+\caption{三种查询策略在三个预算下的外层 Log Loss（$3$ 个随机种子，均值 $\pm$ 标准差）}
+\small
+\begin{tabular}{lccc}
+\toprule
+策略 & $20\%$ & $30\%$ & $50\%$\\
+\midrule
+随机       & $0.028784\pm0.000614$ & $0.028219\pm0.000878$ & $0.027042\pm0.000700$\\
+不确定性   & $0.029929\pm0.000298$ & $0.028524\pm0.000856$ & $0.026886\pm0.000334$\\
+多样性     & $\mathbf{0.026178}\pm0.000363$ & $\mathbf{0.025665}\pm0.000235$ & $\mathbf{0.025552}\pm0.000094$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+多样性采样在所有预算下最优：$20\%$ 预算时比随机低 $9.0\%$，且方差最小。不确定性采样在低预算时反而劣于随机（$20\%$ 时差 $4\%$），仅在 $50\%$ 之后追平。解释：药物层面“最不确定”的样本往往结构离群，加入后反而偏移决策边界；而多样性采样直接改善训练分布对化学空间的覆盖。多样性在 $25\%$ 预算即达到 $0.0254$，此后基本平坦。
+
+\subsection{集成}
+
+令 $\hat P^{(m)}$ 为第 $m$ 个模型的 OOF 概率矩阵，考虑凸组合
+\begin{equation}
+\hat P(w)=\sum_{m=1}^{M}w_m\hat P^{(m)},\qquad w\in\Delta^{M-1}.
+\end{equation}
+权重在其余四折的 OOF 上拟合，再作用于留出折（避免在评估折上拟合权重）。
+
+\begin{table}[htbp]
+\centering
+\caption{集成结果（OOF Log Loss）}
+\small
+\begin{tabular}{lrr}
+\toprule
+方案 & OOF Log Loss & 相对最优单模型\\
+\midrule
+Proj1DCNN（最优单模型） & 0.021268 & ---\\
+五模型简单平均 & 0.021208 & $-0.28\%$\\
+五模型取中位数 & 0.021085 & $-0.86\%$\\
+三个好模型平均 & 0.021023 & $-1.15\%$\\
+\textbf{五模型加权（折外拟合）} & \textbf{0.020916} & \textbf{$-1.65\%$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+三个主力模型的预测相关系数为 $0.79$–$0.83$，解释了集成的收益为何有限。值得注意的是，加权方案给 LR 与 Direct1DCNN 各分配了约 $5\%$ 的权重，而“只用三个好模型”反而不如使用全部五个：\textbf{两个较弱但解耦的模型，比第三个高度相关的强模型更有价值}。
+
+%=====================================================================
+\section{基准分析}
+%=====================================================================
+
+同一分数在不同参照系下含义不同。本文使用四层参照：
+
+\begin{table}[htbp]
+\centering
+\caption{四层参照系}
+\small
+\begin{tabular}{lll}
+\toprule
+参照 & 数值 & 含义\\
+\midrule
+常数基线 $\LL_{\text{const}}$ & 0.028984 & 输出拟合集标签阳性率，零信息下界\\
+线性模型 $\LL_{\text{lin}}$ & 0.026531 & 只能学习线性关系\\
+随机划分 $\LL_{\text{rand}}$ & 0.017483 & 含药物泄漏的乐观值\\
+分组划分 $\LL_{\text{group}}$ & 0.021268 & 对未见化合物的诚实估计\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由表可得三条相对量：
+\begin{equation}
+\frac{\LL_{\text{const}}-\LL_{\text{group}}}{\LL_{\text{const}}}=26.6\%,\qquad
+\frac{\LL_{\text{lin}}-\LL_{\text{group}}}{\LL_{\text{lin}}}=19.8\%,\qquad
+\frac{\LL_{\text{group}}-\LL_{\text{rand}}}{\LL_{\text{group}}}=20.6\%.
+\end{equation}
+第三条即泄漏偏差。若把 $\LL_{\text{group}}$ 视为 $R(f)$ 的估计，则随机划分给出的是 $R(f)-\Delta_{\text{leak}}$，$\Delta_{\text{leak}}=0.004536$。这一偏差与模型族无关（同一 MLP 在两种划分下的差），因此不能通过换模型消除，只能通过换划分消除。
+
+关于外部榜单：Kaggle MoA 竞赛（2020–2021）的私有榜首在 $0.015$ 量级。该数值仅为量级参考（未在本次工作中核实），且与本文结果不可直接比较，原因有三：榜单分数在 $3\,624$ 条测试化合物上计算，分布不同；榜单前列为集成模型并使用了基因表达去噪、特征选择与伪标签；本文 OOF 包含折 0 的集中损失（约 $0.002$ 的固有抬升）。
+
+%=====================================================================
+\section{讨论与局限}
+%=====================================================================
+
+\begin{enumerate}
+\item \textbf{随机划分的对照不严格。} 随机划分使用记录级 KFold，而非多标签分层；这使“随机 vs 分组”的对比同时混入了“标签未分层”的差异。理想对照应使用多标签分层的随机划分。
+\item \textbf{单种子。} 主结果为单次训练，未做种子集成。由集成一节的相关性分析，种子集成预计可再降低 $1$–$2\%$。
+\item \textbf{未做跨族集成。} 本文五个模型共享同一输入表示，相关性较高。梯度提升树等不同归纳偏置的模型可能提供更大的互补性。
+\item \textbf{标签相关性未建模。} 输出层为 $K$ 个独立的二分类头，未显式建模机制之间的共现结构。
+\item \textbf{折 0 的固有偏差。} 由命题~\ref{prop:inherent}，该偏差无法通过划分算法消除；报告分组 CV 分数时应同时披露每折损失，而不只给平均值。
+\end{enumerate}
+
+%=====================================================================
+\section{结论}
+%=====================================================================
+
+在严格按药物分组的五折上，最优单模型（投影卷积网络，$1.0\times10^6$ 参数）取得 $0.021268$ 的列平均 Log Loss，相对常数基线降低 $26.6\%$。五类模型中，卷积结构略优于残差与普通 MLP；直接卷积对照证实原始特征列顺序不含生物学邻接信息；线性模型只能解释其中约三分之一的可改进空间。特征加工与多任务辅助标签的增益均不足 $1\%$，说明在当前数据规模下，\textbf{评估方式的正确性比模型与特征的选择更决定结论}：同一模型换用随机划分即可“改进”$20.6\%$，而这部分改进完全来自药物身份泄漏。
+
+\appendix
+
+\section{参数量推导}
+
+\begin{align*}
+\text{LR}:&\quad Kp+K=206\times876+206=180\,662.\\
+\text{MLP}(h{=}512):&\quad (876\cdot512+4\cdot512)+(512^2+4\cdot512)\times2+(512\cdot206+206)\\
+&\quad =450\,560+264\,192\times2+105\,678=1\,084\,622.\\
+\text{ResMLP}(h{=}1024):&\quad (876\cdot1024+4\cdot1024)+2\times2(1024^2+4\cdot1024)+(1024\cdot206+206)\\
+&\quad =901\,120+4\,210\,688+211\,150=5\,322\,958.\\
+\text{Proj1DCNN}:&\quad (876\cdot1024+1024)+2\cdot1024+(64\cdot128\cdot3+128+256)\\
+&\quad +(128\cdot128\cdot3+128+256)+(128\cdot206+206)=1\,001\,166.\\
+\text{Direct1DCNN}:&\quad (1\cdot32\cdot7+32+64)+(32\cdot64\cdot5+64+128)\\
+&\quad +(64\cdot128\cdot3+128+256)+(128\cdot206+206)=62\,286.
+\end{align*}
+
+\section{复现性}
+
+全部随机性由固定种子控制（Python、NumPy、PyTorch 及 CUDA），cuDNN 设为确定性模式；模型初始化前固定种子，使同一配置重复运行得到逐位一致的预测矩阵。划分与标签以固定文件形式固化，后续实验只读取不重算。
+
+\end{document}

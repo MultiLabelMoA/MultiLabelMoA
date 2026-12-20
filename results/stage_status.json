@@ -1,0 +1,37 @@
+[
+  {
+    "stage": "features",
+    "title": "B 模块 | 特征工程",
+    "status": "ok",
+    "error": "",
+    "seconds": 69.4
+  },
+  {
+    "stage": "train",
+    "title": "C 模块 | 主模型五折训练",
+    "status": "ok",
+    "error": "",
+    "seconds": 757.3
+  },
+  {
+    "stage": "ablations",
+    "title": "模块 3 | 三类消融实验",
+    "status": "ok",
+    "error": "",
+    "seconds": 270.8
+  },
+  {
+    "stage": "active_learning",
+    "title": "模块 4 | 主动学习模拟",
+    "status": "ok",
+    "error": "",
+    "seconds": 390.2
+  },
+  {
+    "stage": "summary",
+    "title": "模块 5 | 汇总验收报告",
+    "status": "ok",
+    "error": "",
+    "seconds": 3.8
+  }
+]

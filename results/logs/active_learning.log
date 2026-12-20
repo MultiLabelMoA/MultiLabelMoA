@@ -1,0 +1,700 @@
+
+==============================================================================
+2026-12-14 12:10:17 | 模块 4 | 主动学习模拟
+==============================================================================
+[12:10:21] 
+[12:10:21] ==============================================================================
+[12:10:21] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[12:10:21] ==============================================================================
+[12:10:21] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:10:21] [input] 未标注药物池: 13,169 条样本, 考场 outer_val: 4,389 条
+[12:10:21] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[12:10:21] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[12:10:21]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[12:10:25]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035022
+[12:10:26]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[12:10:28]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[12:10:31]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.027994
+[12:10:34]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027434
+[12:10:38]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027019
+[12:10:41]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027335
+[12:10:45]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[12:10:48]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.026085
+[12:10:52]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.025540
+[12:10:56]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[12:11:00]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.025993
+[12:11:05]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[12:11:05]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[12:11:06]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:11:08]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[12:11:10]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028747
+[12:11:13]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028503
+[12:11:16]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027777
+[12:11:18]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027265
+[12:11:22]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.027558
+[12:11:25]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[12:11:29]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027304
+[12:11:33]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027089
+[12:11:37]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.026926
+[12:11:40]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.026841
+[12:11:44]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027230
+[12:11:44]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[12:11:46]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:11:47]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031281
+[12:11:50]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029553
+[12:11:52]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.028985
+[12:11:54]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.029445
+[12:11:57]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.027956
+[12:12:00]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.027747
+[12:12:03]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027491
+[12:12:06]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.027738
+[12:12:09]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.027321
+[12:12:13]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.027427
+[12:12:17]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[12:12:21]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.027461
+[12:12:21]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[12:12:23]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034878
+[12:12:24]     node=1 budget=15% drugs=299 samples=1,760 outer_logloss=0.031243
+[12:12:27]     node=2 budget=20% drugs=399 samples=2,322 outer_logloss=0.029327
+[12:12:30]     node=3 budget=25% drugs=498 samples=2,903 outer_logloss=0.028739
+[12:12:33]     node=4 budget=30% drugs=598 samples=3,489 outer_logloss=0.028332
+[12:12:36]     node=5 budget=35% drugs=698 samples=4,060 outer_logloss=0.028377
+[12:12:38]     node=6 budget=40% drugs=797 samples=4,689 outer_logloss=0.028781
+[12:12:43]     node=7 budget=45% drugs=897 samples=5,301 outer_logloss=0.027442
+[12:12:47]     node=8 budget=50% drugs=996 samples=5,927 outer_logloss=0.027466
+[12:12:51]     node=9 budget=55% drugs=1096 samples=6,527 outer_logloss=0.027037
+[12:12:56]     node=10 budget=60% drugs=1196 samples=7,127 outer_logloss=0.026679
+[12:12:59]     node=11 budget=65% drugs=1295 samples=7,752 outer_logloss=0.027349
+[12:13:04]     node=12 budget=70% drugs=1395 samples=8,400 outer_logloss=0.026544
+[12:13:04]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[12:13:05]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:13:07]     node=1 budget=15% drugs=299 samples=1,718 outer_logloss=0.031639
+[12:13:09]     node=2 budget=20% drugs=399 samples=2,284 outer_logloss=0.030181
+[12:13:12]     node=3 budget=25% drugs=498 samples=2,874 outer_logloss=0.028861
+[12:13:15]     node=4 budget=30% drugs=598 samples=3,481 outer_logloss=0.028670
+[12:13:18]     node=5 budget=35% drugs=698 samples=4,060 outer_logloss=0.028052
+[12:13:20]     node=6 budget=40% drugs=797 samples=4,665 outer_logloss=0.028537
+[12:13:23]     node=7 budget=45% drugs=897 samples=5,261 outer_logloss=0.028037
+[12:13:26]     node=8 budget=50% drugs=996 samples=5,879 outer_logloss=0.028300
+[12:13:30]     node=9 budget=55% drugs=1096 samples=6,507 outer_logloss=0.028040
+[12:13:34]     node=10 budget=60% drugs=1196 samples=7,133 outer_logloss=0.026852
+[12:13:39]     node=11 budget=65% drugs=1295 samples=7,755 outer_logloss=0.025620
+[12:13:43]     node=12 budget=70% drugs=1395 samples=8,380 outer_logloss=0.026562
+[12:13:43]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[12:13:45]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:13:46]     node=1 budget=15% drugs=299 samples=1,951 outer_logloss=0.031258
+[12:13:49]     node=2 budget=20% drugs=399 samples=2,516 outer_logloss=0.029710
+[12:13:51]     node=3 budget=25% drugs=498 samples=3,098 outer_logloss=0.029494
+[12:13:53]     node=4 budget=30% drugs=598 samples=3,871 outer_logloss=0.028506
+[12:13:57]     node=5 budget=35% drugs=698 samples=4,466 outer_logloss=0.028220
+[12:14:00]     node=6 budget=40% drugs=797 samples=5,075 outer_logloss=0.028272
+[12:14:03]     node=7 budget=45% drugs=897 samples=5,715 outer_logloss=0.027988
+[12:14:07]     node=8 budget=50% drugs=996 samples=6,287 outer_logloss=0.028257
+[12:14:10]     node=9 budget=55% drugs=1096 samples=6,894 outer_logloss=0.027897
+[12:14:14]     node=10 budget=60% drugs=1196 samples=7,692 outer_logloss=0.026991
+[12:14:17]     node=11 budget=65% drugs=1295 samples=8,327 outer_logloss=0.026819
+[12:14:20]     node=12 budget=70% drugs=1395 samples=8,933 outer_logloss=0.026554
+[12:14:20]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[12:14:22]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034878
+[12:14:24]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[12:14:26]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.026124
+[12:14:29]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025113
+[12:14:33]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.025356
+[12:14:37]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025094
+[12:14:42]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.025208
+[12:14:45]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.025225
+[12:14:49]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025609
+[12:14:54]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.025679
+[12:14:58]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025708
+[12:15:03]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025399
+[12:15:08]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025255
+[12:15:08]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[12:15:09]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:15:11]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027041
+[12:15:13]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.025763
+[12:15:16]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.026196
+[12:15:19]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.025713
+[12:15:22]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025678
+[12:15:25]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026202
+[12:15:29]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[12:15:32]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025609
+[12:15:37]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025866
+[12:15:42]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[12:15:45]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025149
+[12:15:50]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025017
+[12:15:50]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[12:15:51]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:15:54]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[12:15:56]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026647
+[12:15:59]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.025620
+[12:16:02]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025926
+[12:16:06]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025788
+[12:16:09]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.025912
+[12:16:12]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025588
+[12:16:16]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.026350
+[12:16:19]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.025554
+[12:16:24]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025841
+[12:16:28]     node=11 budget=65% drugs=1295 samples=8,690 outer_logloss=0.025867
+[12:16:32]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.025572
+[12:16:32] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\active_learning_curve.csv (117 行)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 24050 (\N{CJK UNIFIED IDEOGRAPH-5DF2}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 26631 (\N{CJK UNIFIED IDEOGRAPH-6807}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 27880 (\N{CJK UNIFIED IDEOGRAPH-6CE8}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 33647 (\N{CJK UNIFIED IDEOGRAPH-836F}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 29289 (\N{CJK UNIFIED IDEOGRAPH-7269}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 27604 (\N{CJK UNIFIED IDEOGRAPH-6BD4}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 20363 (\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 36234 (\N{CJK UNIFIED IDEOGRAPH-8D8A}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 20302 (\N{CJK UNIFIED IDEOGRAPH-4F4E}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 22909 (\N{CJK UNIFIED IDEOGRAPH-597D}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 20027 (\N{CJK UNIFIED IDEOGRAPH-4E3B}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 21160 (\N{CJK UNIFIED IDEOGRAPH-52A8}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 23398 (\N{CJK UNIFIED IDEOGRAPH-5B66}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 20064 (\N{CJK UNIFIED IDEOGRAPH-4E60}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 27169 (\N{CJK UNIFIED IDEOGRAPH-6A21}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 25311 (\N{CJK UNIFIED IDEOGRAPH-62DF}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 19977 (\N{CJK UNIFIED IDEOGRAPH-4E09}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 31181 (\N{CJK UNIFIED IDEOGRAPH-79CD}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 26597 (\N{CJK UNIFIED IDEOGRAPH-67E5}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 35810 (\N{CJK UNIFIED IDEOGRAPH-8BE2}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 31574 (\N{CJK UNIFIED IDEOGRAPH-7B56}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 30053 (\N{CJK UNIFIED IDEOGRAPH-7565}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 20010 (\N{CJK UNIFIED IDEOGRAPH-4E2A}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 38543 (\N{CJK UNIFIED IDEOGRAPH-968F}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 26426 (\N{CJK UNIFIED IDEOGRAPH-673A}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 23376 (\N{CJK UNIFIED IDEOGRAPH-5B50}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 22343 (\N{CJK UNIFIED IDEOGRAPH-5747}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 20934 (\N{CJK UNIFIED IDEOGRAPH-51C6}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:236: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 36234 (\N{CJK UNIFIED IDEOGRAPH-8D8A}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 20302 (\N{CJK UNIFIED IDEOGRAPH-4F4E}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 22909 (\N{CJK UNIFIED IDEOGRAPH-597D}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 20027 (\N{CJK UNIFIED IDEOGRAPH-4E3B}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 21160 (\N{CJK UNIFIED IDEOGRAPH-52A8}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 23398 (\N{CJK UNIFIED IDEOGRAPH-5B66}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 20064 (\N{CJK UNIFIED IDEOGRAPH-4E60}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 27169 (\N{CJK UNIFIED IDEOGRAPH-6A21}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 25311 (\N{CJK UNIFIED IDEOGRAPH-62DF}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 19977 (\N{CJK UNIFIED IDEOGRAPH-4E09}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 31181 (\N{CJK UNIFIED IDEOGRAPH-79CD}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 26597 (\N{CJK UNIFIED IDEOGRAPH-67E5}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 35810 (\N{CJK UNIFIED IDEOGRAPH-8BE2}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 31574 (\N{CJK UNIFIED IDEOGRAPH-7B56}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 30053 (\N{CJK UNIFIED IDEOGRAPH-7565}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 20010 (\N{CJK UNIFIED IDEOGRAPH-4E2A}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 38543 (\N{CJK UNIFIED IDEOGRAPH-968F}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 26426 (\N{CJK UNIFIED IDEOGRAPH-673A}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 23376 (\N{CJK UNIFIED IDEOGRAPH-5B50}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 22343 (\N{CJK UNIFIED IDEOGRAPH-5747}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 26631 (\N{CJK UNIFIED IDEOGRAPH-6807}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 20934 (\N{CJK UNIFIED IDEOGRAPH-51C6}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 24050 (\N{CJK UNIFIED IDEOGRAPH-5DF2}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 27880 (\N{CJK UNIFIED IDEOGRAPH-6CE8}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 33647 (\N{CJK UNIFIED IDEOGRAPH-836F}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 29289 (\N{CJK UNIFIED IDEOGRAPH-7269}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 27604 (\N{CJK UNIFIED IDEOGRAPH-6BD4}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+E:\Desktop\大三上\ML\MultiLabelsMoA\src\run_active_learning.py:237: UserWarning: Glyph 20363 (\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.
+  fig.savefig(PATHS.figures / "active_learning_curve.png", dpi=150)
+[12:16:32] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\active_learning_curve.png
+[12:16:32] [summary] 各策略平均 outer Log Loss:
+[12:16:32]   random       10%:0.03454 15%:0.03066 20%:0.02878 25%:0.02849 30%:0.02822 35%:0.02741 40%:0.02755 45%:0.02683 50%:0.02704 55%:0.02665 60%:0.02666 65%:0.02668 70%:0.02692
+[12:16:32]   uncertainty  10%:0.03449 15%:0.03138 20%:0.02974 25%:0.02903 30%:0.02850 35%:0.02822 40%:0.02853 45%:0.02782 50%:0.02801 55%:0.02766 60%:0.02684 65%:0.02660 70%:0.02655
+[12:16:32]   diversity    10%:0.03449 15%:0.02698 20%:0.02618 25%:0.02564 30%:0.02566 35%:0.02552 40%:0.02577 45%:0.02526 50%:0.02586 55%:0.02570 60%:0.02568 65%:0.02547 70%:0.02528
+[12:16:32] [done] 主动学习模拟完成, 耗时 371.3s
+
+==============================================================================
+2026-12-14 12:53:38 | 模块 4 | 主动学习模拟
+==============================================================================
+[12:53:42] 
+[12:53:42] ==============================================================================
+[12:53:42] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[12:53:42] ==============================================================================
+[12:53:42] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[12:53:42] [input] 未标注药物池: 13,169 条样本, 考场 outer_val: 4,389 条
+[12:53:42] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[12:53:42] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[12:53:42]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[12:53:45]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034755
+[12:53:47]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[12:53:49]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[12:53:52]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.027994
+[12:53:55]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027434
+[12:53:59]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027019
+[12:54:02]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027335
+[12:54:05]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[12:54:09]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.026085
+[12:54:13]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.025540
+[12:54:17]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[12:54:21]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.025993
+[12:54:25]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[12:54:25]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[12:54:26]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:54:28]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[12:54:31]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028747
+[12:54:34]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028503
+[12:54:36]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027777
+[12:54:39]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027265
+[12:54:42]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.027558
+[12:54:46]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[12:54:50]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027304
+[12:54:54]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027089
+[12:54:58]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.026926
+[12:55:01]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.026841
+[12:55:05]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027230
+[12:55:05]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[12:55:07]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:55:08]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031281
+[12:55:11]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029553
+[12:55:13]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.028985
+[12:55:15]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.029445
+[12:55:18]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.027956
+[12:55:21]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.027747
+[12:55:24]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027491
+[12:55:28]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.027738
+[12:55:31]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.027321
+[12:55:34]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.027427
+[12:55:38]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[12:55:42]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.027461
+[12:55:42]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[12:55:44]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034878
+[12:55:45]     node=1 budget=15% drugs=299 samples=1,760 outer_logloss=0.031243
+[12:55:48]     node=2 budget=20% drugs=399 samples=2,322 outer_logloss=0.029327
+[12:55:51]     node=3 budget=25% drugs=498 samples=2,903 outer_logloss=0.028739
+[12:55:54]     node=4 budget=30% drugs=598 samples=3,489 outer_logloss=0.028332
+[12:55:57]     node=5 budget=35% drugs=698 samples=4,060 outer_logloss=0.028377
+[12:56:00]     node=6 budget=40% drugs=797 samples=4,689 outer_logloss=0.028781
+[12:56:04]     node=7 budget=45% drugs=897 samples=5,301 outer_logloss=0.027442
+[12:56:08]     node=8 budget=50% drugs=996 samples=5,927 outer_logloss=0.027466
+[12:56:13]     node=9 budget=55% drugs=1096 samples=6,527 outer_logloss=0.027037
+[12:56:17]     node=10 budget=60% drugs=1196 samples=7,127 outer_logloss=0.026679
+[12:56:21]     node=11 budget=65% drugs=1295 samples=7,752 outer_logloss=0.027349
+[12:56:25]     node=12 budget=70% drugs=1395 samples=8,400 outer_logloss=0.026544
+[12:56:25]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[12:56:26]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:56:28]     node=1 budget=15% drugs=299 samples=1,718 outer_logloss=0.031639
+[12:56:31]     node=2 budget=20% drugs=399 samples=2,284 outer_logloss=0.030181
+[12:56:33]     node=3 budget=25% drugs=498 samples=2,874 outer_logloss=0.028861
+[12:56:36]     node=4 budget=30% drugs=598 samples=3,481 outer_logloss=0.028670
+[12:56:39]     node=5 budget=35% drugs=698 samples=4,060 outer_logloss=0.028052
+[12:56:42]     node=6 budget=40% drugs=797 samples=4,665 outer_logloss=0.028537
+[12:56:45]     node=7 budget=45% drugs=897 samples=5,261 outer_logloss=0.028037
+[12:56:48]     node=8 budget=50% drugs=996 samples=5,879 outer_logloss=0.028300
+[12:56:52]     node=9 budget=55% drugs=1096 samples=6,507 outer_logloss=0.028040
+[12:56:56]     node=10 budget=60% drugs=1196 samples=7,133 outer_logloss=0.026852
+[12:57:01]     node=11 budget=65% drugs=1295 samples=7,755 outer_logloss=0.025620
+[12:57:05]     node=12 budget=70% drugs=1395 samples=8,380 outer_logloss=0.026562
+[12:57:05]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[12:57:06]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:57:08]     node=1 budget=15% drugs=299 samples=1,951 outer_logloss=0.031258
+[12:57:10]     node=2 budget=20% drugs=399 samples=2,516 outer_logloss=0.029710
+[12:57:13]     node=3 budget=25% drugs=498 samples=3,098 outer_logloss=0.029494
+[12:57:15]     node=4 budget=30% drugs=598 samples=3,871 outer_logloss=0.028506
+[12:57:19]     node=5 budget=35% drugs=698 samples=4,466 outer_logloss=0.028220
+[12:57:22]     node=6 budget=40% drugs=797 samples=5,075 outer_logloss=0.028272
+[12:57:25]     node=7 budget=45% drugs=897 samples=5,715 outer_logloss=0.027988
+[12:57:28]     node=8 budget=50% drugs=996 samples=6,287 outer_logloss=0.028257
+[12:57:31]     node=9 budget=55% drugs=1096 samples=6,894 outer_logloss=0.027897
+[12:57:35]     node=10 budget=60% drugs=1196 samples=7,692 outer_logloss=0.026991
+[12:57:39]     node=11 budget=65% drugs=1295 samples=8,327 outer_logloss=0.026819
+[12:57:42]     node=12 budget=70% drugs=1395 samples=8,933 outer_logloss=0.026554
+[12:57:42]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[12:57:43]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.034878
+[12:57:45]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[12:57:47]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.026124
+[12:57:51]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025113
+[12:57:55]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.025356
+[12:57:58]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025094
+[12:58:03]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.025208
+[12:58:07]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.025225
+[12:58:11]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025609
+[12:58:15]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.025679
+[12:58:20]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025708
+[12:58:24]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025399
+[12:58:29]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025255
+[12:58:29]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[12:58:30]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035534
+[12:58:32]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027041
+[12:58:35]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.025763
+[12:58:37]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.026196
+[12:58:41]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.025713
+[12:58:44]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025678
+[12:58:47]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026202
+[12:58:51]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[12:58:54]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025609
+[12:58:59]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025866
+[12:59:03]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[12:59:07]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025149
+[12:59:12]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025017
+[12:59:12]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[12:59:13]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033060
+[12:59:15]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[12:59:18]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026647
+[12:59:21]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.025620
+[12:59:24]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025926
+[12:59:27]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025788
+[12:59:30]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.025912
+[12:59:34]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025588
+[12:59:38]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.026350
+[12:59:41]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.025554
+[12:59:46]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025841
+[12:59:50]     node=11 budget=65% drugs=1295 samples=8,690 outer_logloss=0.025867
+[12:59:54]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.025572
+[12:59:54] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\active_learning_curve.csv (117 行)
+[12:59:54] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\active_learning_curve.png
+[12:59:54] [summary] 各策略平均 outer Log Loss:
+[12:59:54]   random       10%:0.03445 15%:0.03066 20%:0.02878 25%:0.02849 30%:0.02822 35%:0.02741 40%:0.02755 45%:0.02683 50%:0.02704 55%:0.02665 60%:0.02666 65%:0.02668 70%:0.02692
+[12:59:54]   uncertainty  10%:0.03449 15%:0.03138 20%:0.02974 25%:0.02903 30%:0.02850 35%:0.02822 40%:0.02853 45%:0.02782 50%:0.02801 55%:0.02766 60%:0.02684 65%:0.02660 70%:0.02655
+[12:59:54]   diversity    10%:0.03449 15%:0.02698 20%:0.02618 25%:0.02564 30%:0.02566 35%:0.02552 40%:0.02577 45%:0.02526 50%:0.02586 55%:0.02570 60%:0.02568 65%:0.02547 70%:0.02528
+[12:59:54] [done] 主动学习模拟完成, 耗时 372.5s
+
+==============================================================================
+2026-12-14 13:02:49 | 模块 4 | 主动学习模拟
+==============================================================================
+[13:02:53] 
+[13:02:53] ==============================================================================
+[13:02:53] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[13:02:53] ==============================================================================
+[13:02:53] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:02:53] [input] 未标注药物池: 13,169 条样本, 考场 outer_val: 4,389 条
+[13:02:53] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[13:02:53] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[13:02:53]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[13:02:56]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:02:58]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[13:03:00]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[13:03:03]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.027994
+[13:03:06]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027434
+[13:03:09]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027019
+[13:03:13]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027335
+[13:03:16]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[13:03:20]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.026085
+[13:03:24]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.025540
+[13:03:28]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[13:03:32]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.025993
+[13:03:37]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[13:03:37]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[13:03:38]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:03:41]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[13:03:44]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028747
+[13:03:47]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028503
+[13:03:51]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027777
+[13:03:54]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027265
+[13:03:58]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.027558
+[13:04:02]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[13:04:06]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027304
+[13:04:10]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027089
+[13:04:14]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.026926
+[13:04:17]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.026841
+[13:04:21]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027230
+[13:04:21]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[13:04:22]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:04:24]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031281
+[13:04:26]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029553
+[13:04:29]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.028985
+[13:04:31]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.029445
+[13:04:34]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.027956
+[13:04:37]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.027747
+[13:04:40]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027491
+[13:04:44]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.027738
+[13:04:47]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.027321
+[13:04:52]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.027427
+[13:04:57]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[13:05:02]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.027461
+[13:05:02]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[13:05:03]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:05:06]     node=1 budget=15% drugs=299 samples=1,730 outer_logloss=0.030572
+[13:05:09]     node=2 budget=20% drugs=399 samples=2,308 outer_logloss=0.030247
+[13:05:13]     node=3 budget=25% drugs=498 samples=3,059 outer_logloss=0.027356
+[13:05:17]     node=4 budget=30% drugs=598 samples=3,656 outer_logloss=0.027477
+[13:05:22]     node=5 budget=35% drugs=698 samples=4,242 outer_logloss=0.027153
+[13:05:26]     node=6 budget=40% drugs=797 samples=4,839 outer_logloss=0.026869
+[13:05:31]     node=7 budget=45% drugs=897 samples=5,440 outer_logloss=0.026849
+[13:05:36]     node=8 budget=50% drugs=996 samples=6,264 outer_logloss=0.026641
+[13:05:41]     node=9 budget=55% drugs=1096 samples=7,075 outer_logloss=0.026901
+[13:05:46]     node=10 budget=60% drugs=1196 samples=7,690 outer_logloss=0.026304
+[13:05:50]     node=11 budget=65% drugs=1295 samples=8,320 outer_logloss=0.026372
+[13:05:55]     node=12 budget=70% drugs=1395 samples=8,962 outer_logloss=0.026442
+[13:05:55]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[13:05:56]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:05:58]     node=1 budget=15% drugs=299 samples=1,719 outer_logloss=0.031680
+[13:06:00]     node=2 budget=20% drugs=399 samples=2,291 outer_logloss=0.030010
+[13:06:03]     node=3 budget=25% drugs=498 samples=2,883 outer_logloss=0.030098
+[13:06:07]     node=4 budget=30% drugs=598 samples=3,482 outer_logloss=0.029574
+[13:06:10]     node=5 budget=35% drugs=698 samples=4,097 outer_logloss=0.029777
+[13:06:13]     node=6 budget=40% drugs=797 samples=4,706 outer_logloss=0.028715
+[13:06:18]     node=7 budget=45% drugs=897 samples=5,312 outer_logloss=0.026808
+[13:06:23]     node=8 budget=50% drugs=996 samples=5,896 outer_logloss=0.027358
+[13:06:28]     node=9 budget=55% drugs=1096 samples=6,516 outer_logloss=0.026887
+[13:06:33]     node=10 budget=60% drugs=1196 samples=7,147 outer_logloss=0.027449
+[13:06:38]     node=11 budget=65% drugs=1295 samples=7,764 outer_logloss=0.026688
+[13:06:44]     node=12 budget=70% drugs=1395 samples=8,588 outer_logloss=0.026738
+[13:06:44]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[13:06:45]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:06:48]     node=1 budget=15% drugs=299 samples=1,933 outer_logloss=0.030031
+[13:06:51]     node=2 budget=20% drugs=399 samples=2,538 outer_logloss=0.029531
+[13:06:54]     node=3 budget=25% drugs=498 samples=3,104 outer_logloss=0.028439
+[13:06:57]     node=4 budget=30% drugs=598 samples=3,718 outer_logloss=0.028521
+[13:07:02]     node=5 budget=35% drugs=698 samples=4,286 outer_logloss=0.028992
+[13:07:05]     node=6 budget=40% drugs=797 samples=4,886 outer_logloss=0.028895
+[13:07:08]     node=7 budget=45% drugs=897 samples=5,679 outer_logloss=0.028301
+[13:07:11]     node=8 budget=50% drugs=996 samples=6,478 outer_logloss=0.026659
+[13:07:16]     node=9 budget=55% drugs=1096 samples=7,109 outer_logloss=0.026903
+[13:07:20]     node=10 budget=60% drugs=1196 samples=7,723 outer_logloss=0.026721
+[13:07:25]     node=11 budget=65% drugs=1295 samples=8,329 outer_logloss=0.026645
+[13:07:29]     node=12 budget=70% drugs=1395 samples=8,946 outer_logloss=0.026111
+[13:07:29]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[13:07:30]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:07:32]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[13:07:34]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.026124
+[13:07:37]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025113
+[13:07:41]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.025356
+[13:07:44]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025094
+[13:07:49]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.025208
+[13:07:52]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.025225
+[13:07:56]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025609
+[13:08:01]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.025679
+[13:08:05]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025708
+[13:08:10]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025399
+[13:08:15]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025255
+[13:08:15]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[13:08:16]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:08:18]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027041
+[13:08:20]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.025763
+[13:08:23]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.026196
+[13:08:26]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.025713
+[13:08:29]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025678
+[13:08:33]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026202
+[13:08:36]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[13:08:40]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025609
+[13:08:45]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025866
+[13:08:49]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[13:08:53]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025149
+[13:08:57]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025017
+[13:08:57]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[13:08:59]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:09:01]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[13:09:03]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026647
+[13:09:06]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.025620
+[13:09:09]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025926
+[13:09:12]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025788
+[13:09:15]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.025912
+[13:09:19]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025588
+[13:09:22]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.026350
+[13:09:26]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.025554
+[13:09:30]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025841
+[13:09:34]     node=11 budget=65% drugs=1295 samples=8,690 outer_logloss=0.025867
+[13:09:38]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.025572
+[13:09:38] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\active_learning_curve.csv (117 行)
+[13:09:38] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\active_learning_curve.png
+[13:09:38] [summary] 各策略平均 outer Log Loss:
+[13:09:38]   random       10%:0.03520 15%:0.03066 20%:0.02878 25%:0.02849 30%:0.02822 35%:0.02741 40%:0.02755 45%:0.02683 50%:0.02704 55%:0.02665 60%:0.02666 65%:0.02668 70%:0.02692
+[13:09:38]   uncertainty  10%:0.03520 15%:0.03076 20%:0.02993 25%:0.02863 30%:0.02852 35%:0.02864 40%:0.02816 45%:0.02732 50%:0.02689 55%:0.02690 60%:0.02682 65%:0.02657 70%:0.02643
+[13:09:38]   diversity    10%:0.03520 15%:0.02698 20%:0.02618 25%:0.02564 30%:0.02566 35%:0.02552 40%:0.02577 45%:0.02526 50%:0.02586 55%:0.02570 60%:0.02568 65%:0.02547 70%:0.02528
+[13:09:38] [done] 主动学习模拟完成, 耗时 406.0s
+
+==============================================================================
+2026-12-14 13:24:11 | 模块 4 | 主动学习模拟
+==============================================================================
+[13:24:15] 
+[13:24:15] ==============================================================================
+[13:24:15] 模块 4 | 主动学习模拟 (run_active_learning.py)
+[13:24:15] ==============================================================================
+[13:24:15] [device] CUDA 可用: NVIDIA GeForce RTX 4070 Laptop GPU (8.6 GB)
+[13:24:15] [input] 未标注药物池: 13,169 条样本, 考场 outer_val: 4,389 条
+[13:24:15] [input] 药物池共 1,993 个 drug_id, 预算节点 13 个: [np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5), np.float64(0.55), np.float64(0.6), np.float64(0.65), np.float64(0.7)]
+[13:24:15] [budget] 各节点目标药物数: [199, 299, 399, 498, 598, 698, 797, 897, 996, 1096, 1196, 1295, 1395]
+[13:24:15]   [random seed=42] 初始 199 个药物 / 1,176 条样本
+[13:24:18]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:24:20]     node=1 budget=15% drugs=299 samples=1,792 outer_logloss=0.030695
+[13:24:22]     node=2 budget=20% drugs=399 samples=2,396 outer_logloss=0.028050
+[13:24:25]     node=3 budget=25% drugs=498 samples=2,998 outer_logloss=0.027994
+[13:24:28]     node=4 budget=30% drugs=598 samples=3,607 outer_logloss=0.027434
+[13:24:31]     node=5 budget=35% drugs=698 samples=4,247 outer_logloss=0.027019
+[13:24:34]     node=6 budget=40% drugs=797 samples=4,862 outer_logloss=0.027335
+[13:24:38]     node=7 budget=45% drugs=897 samples=5,480 outer_logloss=0.026010
+[13:24:42]     node=8 budget=50% drugs=996 samples=6,247 outer_logloss=0.026085
+[13:24:45]     node=9 budget=55% drugs=1096 samples=7,058 outer_logloss=0.025540
+[13:24:49]     node=10 budget=60% drugs=1196 samples=7,835 outer_logloss=0.025632
+[13:24:54]     node=11 budget=65% drugs=1295 samples=8,448 outer_logloss=0.025993
+[13:24:58]     node=12 budget=70% drugs=1395 samples=9,055 outer_logloss=0.026067
+[13:24:58]   [random seed=43] 初始 199 个药物 / 1,200 条样本
+[13:24:59]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:25:01]     node=1 budget=15% drugs=299 samples=1,814 outer_logloss=0.030006
+[13:25:04]     node=2 budget=20% drugs=399 samples=2,602 outer_logloss=0.028747
+[13:25:06]     node=3 budget=25% drugs=498 samples=3,389 outer_logloss=0.028503
+[13:25:09]     node=4 budget=30% drugs=598 samples=3,976 outer_logloss=0.027777
+[13:25:12]     node=5 budget=35% drugs=698 samples=4,963 outer_logloss=0.027265
+[13:25:15]     node=6 budget=40% drugs=797 samples=5,581 outer_logloss=0.027558
+[13:25:19]     node=7 budget=45% drugs=897 samples=6,196 outer_logloss=0.026987
+[13:25:23]     node=8 budget=50% drugs=996 samples=6,753 outer_logloss=0.027304
+[13:25:26]     node=9 budget=55% drugs=1096 samples=7,374 outer_logloss=0.027089
+[13:25:30]     node=10 budget=60% drugs=1196 samples=7,978 outer_logloss=0.026926
+[13:25:33]     node=11 budget=65% drugs=1295 samples=8,561 outer_logloss=0.026841
+[13:25:38]     node=12 budget=70% drugs=1395 samples=9,139 outer_logloss=0.027230
+[13:25:38]   [random seed=44] 初始 199 个药物 / 1,400 条样本
+[13:25:39]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:25:41]     node=1 budget=15% drugs=299 samples=1,999 outer_logloss=0.031281
+[13:25:43]     node=2 budget=20% drugs=399 samples=2,598 outer_logloss=0.029553
+[13:25:45]     node=3 budget=25% drugs=498 samples=3,204 outer_logloss=0.028985
+[13:25:48]     node=4 budget=30% drugs=598 samples=3,794 outer_logloss=0.029445
+[13:25:51]     node=5 budget=35% drugs=698 samples=4,388 outer_logloss=0.027956
+[13:25:54]     node=6 budget=40% drugs=797 samples=5,156 outer_logloss=0.027747
+[13:25:57]     node=7 budget=45% drugs=897 samples=5,774 outer_logloss=0.027491
+[13:26:00]     node=8 budget=50% drugs=996 samples=6,351 outer_logloss=0.027738
+[13:26:03]     node=9 budget=55% drugs=1096 samples=6,980 outer_logloss=0.027321
+[13:26:07]     node=10 budget=60% drugs=1196 samples=7,579 outer_logloss=0.027427
+[13:26:11]     node=11 budget=65% drugs=1295 samples=8,177 outer_logloss=0.027210
+[13:26:15]     node=12 budget=70% drugs=1395 samples=8,756 outer_logloss=0.027461
+[13:26:15]   [uncertainty seed=42] 初始 199 个药物 / 1,176 条样本
+[13:26:16]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:26:18]     node=1 budget=15% drugs=299 samples=1,730 outer_logloss=0.030572
+[13:26:21]     node=2 budget=20% drugs=399 samples=2,308 outer_logloss=0.030247
+[13:26:23]     node=3 budget=25% drugs=498 samples=3,059 outer_logloss=0.027356
+[13:26:27]     node=4 budget=30% drugs=598 samples=3,656 outer_logloss=0.027477
+[13:26:30]     node=5 budget=35% drugs=698 samples=4,242 outer_logloss=0.027153
+[13:26:34]     node=6 budget=40% drugs=797 samples=4,839 outer_logloss=0.026869
+[13:26:38]     node=7 budget=45% drugs=897 samples=5,440 outer_logloss=0.026849
+[13:26:42]     node=8 budget=50% drugs=996 samples=6,264 outer_logloss=0.026641
+[13:26:46]     node=9 budget=55% drugs=1096 samples=7,075 outer_logloss=0.026901
+[13:26:51]     node=10 budget=60% drugs=1196 samples=7,690 outer_logloss=0.026304
+[13:26:55]     node=11 budget=65% drugs=1295 samples=8,320 outer_logloss=0.026372
+[13:27:00]     node=12 budget=70% drugs=1395 samples=8,962 outer_logloss=0.026442
+[13:27:00]   [uncertainty seed=43] 初始 199 个药物 / 1,200 条样本
+[13:27:01]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:27:03]     node=1 budget=15% drugs=299 samples=1,719 outer_logloss=0.031680
+[13:27:05]     node=2 budget=20% drugs=399 samples=2,291 outer_logloss=0.030010
+[13:27:08]     node=3 budget=25% drugs=498 samples=2,883 outer_logloss=0.030098
+[13:27:11]     node=4 budget=30% drugs=598 samples=3,482 outer_logloss=0.029574
+[13:27:13]     node=5 budget=35% drugs=698 samples=4,097 outer_logloss=0.029777
+[13:27:16]     node=6 budget=40% drugs=797 samples=4,706 outer_logloss=0.028715
+[13:27:20]     node=7 budget=45% drugs=897 samples=5,312 outer_logloss=0.026808
+[13:27:24]     node=8 budget=50% drugs=996 samples=5,896 outer_logloss=0.027358
+[13:27:28]     node=9 budget=55% drugs=1096 samples=6,516 outer_logloss=0.026887
+[13:27:32]     node=10 budget=60% drugs=1196 samples=7,147 outer_logloss=0.027449
+[13:27:36]     node=11 budget=65% drugs=1295 samples=7,764 outer_logloss=0.026688
+[13:27:40]     node=12 budget=70% drugs=1395 samples=8,588 outer_logloss=0.026738
+[13:27:40]   [uncertainty seed=44] 初始 199 个药物 / 1,400 条样本
+[13:27:42]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:27:44]     node=1 budget=15% drugs=299 samples=1,933 outer_logloss=0.030031
+[13:27:46]     node=2 budget=20% drugs=399 samples=2,538 outer_logloss=0.029531
+[13:27:49]     node=3 budget=25% drugs=498 samples=3,104 outer_logloss=0.028439
+[13:27:52]     node=4 budget=30% drugs=598 samples=3,718 outer_logloss=0.028521
+[13:27:55]     node=5 budget=35% drugs=698 samples=4,286 outer_logloss=0.028992
+[13:27:59]     node=6 budget=40% drugs=797 samples=4,886 outer_logloss=0.028895
+[13:28:01]     node=7 budget=45% drugs=897 samples=5,679 outer_logloss=0.028301
+[13:28:05]     node=8 budget=50% drugs=996 samples=6,478 outer_logloss=0.026659
+[13:28:09]     node=9 budget=55% drugs=1096 samples=7,109 outer_logloss=0.026903
+[13:28:14]     node=10 budget=60% drugs=1196 samples=7,723 outer_logloss=0.026721
+[13:28:19]     node=11 budget=65% drugs=1295 samples=8,329 outer_logloss=0.026645
+[13:28:23]     node=12 budget=70% drugs=1395 samples=8,946 outer_logloss=0.026111
+[13:28:23]   [diversity seed=42] 初始 199 个药物 / 1,176 条样本
+[13:28:25]     node=0 budget=10% drugs=199 samples=1,176 outer_logloss=0.035929
+[13:28:26]     node=1 budget=15% drugs=299 samples=1,906 outer_logloss=0.026823
+[13:28:29]     node=2 budget=20% drugs=399 samples=2,958 outer_logloss=0.026124
+[13:28:32]     node=3 budget=25% drugs=498 samples=3,637 outer_logloss=0.025113
+[13:28:36]     node=4 budget=30% drugs=598 samples=4,402 outer_logloss=0.025356
+[13:28:40]     node=5 budget=35% drugs=698 samples=5,025 outer_logloss=0.025094
+[13:28:45]     node=6 budget=40% drugs=797 samples=5,636 outer_logloss=0.025208
+[13:28:48]     node=7 budget=45% drugs=897 samples=6,253 outer_logloss=0.025742
+[13:28:52]     node=8 budget=50% drugs=996 samples=6,854 outer_logloss=0.025609
+[13:28:56]     node=9 budget=55% drugs=1096 samples=7,460 outer_logloss=0.025679
+[13:29:01]     node=10 budget=60% drugs=1196 samples=8,065 outer_logloss=0.025190
+[13:29:06]     node=11 budget=65% drugs=1295 samples=8,669 outer_logloss=0.025399
+[13:29:11]     node=12 budget=70% drugs=1395 samples=9,280 outer_logloss=0.025828
+[13:29:11]   [diversity seed=43] 初始 199 个药物 / 1,200 条样本
+[13:29:12]     node=0 budget=10% drugs=199 samples=1,200 outer_logloss=0.035830
+[13:29:14]     node=1 budget=15% drugs=299 samples=1,945 outer_logloss=0.027041
+[13:29:17]     node=2 budget=20% drugs=399 samples=2,583 outer_logloss=0.025763
+[13:29:20]     node=3 budget=25% drugs=498 samples=3,452 outer_logloss=0.025583
+[13:29:23]     node=4 budget=30% drugs=598 samples=4,420 outer_logloss=0.025713
+[13:29:27]     node=5 budget=35% drugs=698 samples=5,042 outer_logloss=0.025678
+[13:29:30]     node=6 budget=40% drugs=797 samples=5,650 outer_logloss=0.026202
+[13:29:33]     node=7 budget=45% drugs=897 samples=6,262 outer_logloss=0.024975
+[13:29:37]     node=8 budget=50% drugs=996 samples=6,861 outer_logloss=0.025628
+[13:29:42]     node=9 budget=55% drugs=1096 samples=7,465 outer_logloss=0.025866
+[13:29:46]     node=10 budget=60% drugs=1196 samples=8,080 outer_logloss=0.025500
+[13:29:50]     node=11 budget=65% drugs=1295 samples=8,684 outer_logloss=0.025149
+[13:29:55]     node=12 budget=70% drugs=1395 samples=9,310 outer_logloss=0.025084
+[13:29:55]   [diversity seed=44] 初始 199 个药物 / 1,400 条样本
+[13:29:56]     node=0 budget=10% drugs=199 samples=1,400 outer_logloss=0.033845
+[13:29:58]     node=1 budget=15% drugs=299 samples=2,126 outer_logloss=0.027072
+[13:30:01]     node=2 budget=20% drugs=399 samples=2,790 outer_logloss=0.026647
+[13:30:04]     node=3 budget=25% drugs=498 samples=3,475 outer_logloss=0.025620
+[13:30:07]     node=4 budget=30% drugs=598 samples=4,432 outer_logloss=0.025926
+[13:30:10]     node=5 budget=35% drugs=698 samples=5,049 outer_logloss=0.025804
+[13:30:14]     node=6 budget=40% drugs=797 samples=5,652 outer_logloss=0.025912
+[13:30:17]     node=7 budget=45% drugs=897 samples=6,270 outer_logloss=0.025589
+[13:30:22]     node=8 budget=50% drugs=996 samples=6,867 outer_logloss=0.025420
+[13:30:26]     node=9 budget=55% drugs=1096 samples=7,474 outer_logloss=0.025566
+[13:30:31]     node=10 budget=60% drugs=1196 samples=8,083 outer_logloss=0.025059
+[13:30:35]     node=11 budget=65% drugs=1295 samples=8,689 outer_logloss=0.025670
+[13:30:40]     node=12 budget=70% drugs=1395 samples=9,304 outer_logloss=0.025572
+[13:30:40] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\tables\active_learning_curve.csv (117 行)
+[13:30:40] [save] E:\Desktop\大三上\ML\MultiLabelsMoA\results\figures\active_learning_curve.png
+[13:30:40] [summary] 各策略平均 outer Log Loss:
+[13:30:40]   random       10%:0.03520 15%:0.03066 20%:0.02878 25%:0.02849 30%:0.02822 35%:0.02741 40%:0.02755 45%:0.02683 50%:0.02704 55%:0.02665 60%:0.02666 65%:0.02668 70%:0.02692
+[13:30:40]   uncertainty  10%:0.03520 15%:0.03076 20%:0.02993 25%:0.02863 30%:0.02852 35%:0.02864 40%:0.02816 45%:0.02732 50%:0.02689 55%:0.02690 60%:0.02682 65%:0.02657 70%:0.02643
+[13:30:40]   diversity    10%:0.03520 15%:0.02698 20%:0.02618 25%:0.02544 30%:0.02566 35%:0.02553 40%:0.02577 45%:0.02544 50%:0.02555 55%:0.02570 60%:0.02525 65%:0.02541 70%:0.02549
+[13:30:40] [done] 主动学习模拟完成, 耗时 385.2s

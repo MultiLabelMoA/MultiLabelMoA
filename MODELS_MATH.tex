@@ -1,0 +1,740 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper,fontset=windows]{ctexart}
+
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,multirow,makecell}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{moaBlue}{HTML}{1A365D}
+\definecolor{moaMid}{HTML}{2B6CB0}
+\definecolor{moaGreen}{HTML}{2F855A}
+\definecolor{moaOrange}{HTML}{B7791F}
+\definecolor{moaGray}{HTML}{4A5568}
+
+\hypersetup{colorlinks=true,linkcolor=moaMid,citecolor=moaMid,urlcolor=moaMid,pdftitle={MoA 多标签预测：七个模型的数学原理},pdfauthor={MoA 项目组}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.32em}
+\linespread{1.16}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+
+\newtcolorbox{keybox}[1][]{
+  enhanced, breakable, colback=moaBlue!4, colframe=moaBlue!65,
+  boxrule=0.55pt, arc=2mm, left=2mm, right=2mm, top=1.4mm, bottom=1.4mm,
+  title=#1, fonttitle=\bfseries\small
+}
+\newtcolorbox{warnbox}[1][]{
+  enhanced, breakable, colback=moaOrange!5, colframe=moaOrange!70,
+  boxrule=0.55pt, arc=2mm, left=2mm, right=2mm, top=1.4mm, bottom=1.4mm,
+  title=#1, fonttitle=\bfseries\small
+}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\bce}{\operatorname{BCE}}
+\newcommand{\BN}{\operatorname{BN}}
+\newcommand{\GAP}{\operatorname{GAP}}
+\newcommand{\Conv}{\operatorname{Conv}}
+\newcommand{\Drop}{\operatorname{Dropout}}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\silu}{\operatorname{SiLU}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sign}{\operatorname{sign}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MoA 多标签预测：七个模型的数学原理}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\title{}
+\author{}
+\date{}
+
+\begin{document}
+
+% ============================== 封面 ==============================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.6cm}
+
+{\color{moaBlue}\rule{\textwidth}{2.2pt}}\\[1.2cm]
+
+{\Huge\bfseries MoA 多标签预测\\[0.35cm] 七个模型的数学原理}\\[0.9cm]
+
+{\Large\color{moaGray} 从线性模型、残差 MLP 到聚类重排 1D-CNN\\[0.15cm] 与 DeepInsight 2D-CNN}\\[1.5cm]
+
+\begin{tcolorbox}[width=0.86\textwidth, colback=moaBlue!4, colframe=moaBlue!55, arc=3mm, boxrule=0.7pt]
+\centering\small
+本文档解释项目中 7 个模型的\textbf{前向公式、损失函数、参数数量、归纳偏置与可解释性来源}。\\
+所有模型共享同一套多标签 BCE 目标、折内预处理、早停与 OOF 评估协议。\\[2pt]
+实验流程、21/63 个 OOF、调参结果与交付说明见配套的 \texttt{REPORT.html}。
+\end{tcolorbox}
+
+\vfill
+{\large MoA 项目组}\\[0.2cm]
+{\small 2026 年 12 月}\\[1.2cm]
+{\color{moaBlue}\rule{\textwidth}{2.2pt}}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================== 摘要 ==============================
+\section*{摘要}
+\addcontentsline{toc}{section}{摘要}
+
+本项目要在 21,948 条处理组记录上预测 206 个 MoA 标签。每个样本是一个 876 维表格向量：772 个基因表达（g-）、100 个细胞活力（c-）和 4 个条件特征。本文档系统梳理 7 个模型的数学原理：逻辑回归（LR）、普通多层感知机（MLP）、残差 MLP（ResMLP）、直接一维卷积（Direct1DCNN）、投影一维卷积（Proj1DCNN）、聚类重排双分支一维卷积（ClusteredBranch1DCNN）和 DeepInsight 二维卷积（DeepInsight2DCNN）。
+
+第 1 节给出统一的目标函数、指标、折内标准化、三集合训练/早停/打分协议与通用算子；第 2 至 5 节逐个写出 7 个模型的前向公式、参数数量、归纳偏置和设计动机；第 6 节说明多任务扩展与评估细节；第 7 节对比 7 个模型并给出结论。附录列出默认/推荐超参、实现映射和参考文献。
+
+\medskip
+\noindent\textbf{一句话概括：} 这 7 个模型的差别不在损失函数，而在“如何把 876 维表格变成预测”的归纳偏置：线性映射、全连接交互、残差学习、原始序列卷积、学习投影后的序列卷积、相关性聚类重排后的双分支卷积，以及 DeepInsight 特征成像后的二维卷积。
+
+% ============================== 1 统一框架 ==============================
+\section{统一问题与训练框架}
+
+\subsection{任务定义与符号}
+
+设训练集有 $N=21{,}948$ 条 \texttt{trt\_cp} 记录。第 $i$ 条样本的输入为
+\begin{equation}
+x_i = [\,g_i;\ c_i;\ q_i\,] \in \RR^{876},
+\end{equation}
+其中 $g_i\in\RR^{772}$ 是基因表达，$c_i\in\RR^{100}$ 是细胞活力，$q_i\in\{0,1\}^4$ 是条件编码：
+\begin{equation}
+q_i = \bigl[\mathbf{1}(t_i=24),\ \mathbf{1}(t_i=48),\ \mathbf{1}(t_i=72),\ \mathbf{1}(d_i=D2)\bigr]^\top ,
+\end{equation}
+其中 $t_i\in\{24,48,72\}$ 是 \texttt{cp\_time}，$d_i\in\{D1,D2\}$ 是 \texttt{cp\_dose}。标签为 $y_i\in\{0,1\}^{206}$，$y_{ij}=1$ 表示样本 $i$ 命中了第 $j$ 个机制。标签之间不互斥，因此这是一个\textbf{多标签二分类}问题，而不是 softmax 多分类。
+
+模型是一个带参数 $\theta$ 的函数 $f_\theta:\RR^{876}\to\RR^{206}$，输出 logits：
+\begin{equation}
+z_i = f_\theta(x_i)\in\RR^{206},\qquad p_i=\sigma(z_i),\qquad \sigma(z)=\frac{1}{1+e^{-z}}.
+\end{equation}
+注意：\textbf{模型 forward 只输出 logits，不在模型内部做 sigmoid}；sigmoid 与 BCE 由损失函数 \texttt{BCEWithLogitsLoss} 合并计算，推理时再对 logits 取 sigmoid 得到概率。
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{主要符号}
+\begin{tabular}{cl}
+\toprule
+符号 & 含义 \\
+\midrule
+$N$ & 处理组样本数，$N=21{,}948$ \\
+$d$ & 输入维度，$d=876=772+100+4$ \\
+$C$ & 评分标签数，$C=206$ \\
+$C_{\mathrm{aux}}$ & 非评分辅助标签数，$C_{\mathrm{aux}}=402$ \\
+$x_i$ & 第 $i$ 条样本的输入向量 \\
+$y_{ij}$ & 第 $i$ 条样本在第 $j$ 个标签上的真实值（0/1） \\
+$z_{ij}$ & 第 $i$ 条样本在第 $j$ 个标签上的 logit \\
+$p_{ij}$ & $\sigma(z_{ij})$，第 $j$ 个标签的预测概率 \\
+$\theta$ & 模型可训练参数 \\
+$\lambda$ & AdamW 的 weight decay 系数 \\
+$\eta_t$ & 第 $t$ 步学习率 \\
+$\pi_g,\pi_c$ & g-/c- 特征的聚类叶序（置换） \\
+$A$ & DeepInsight 的像素聚合矩阵 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{损失函数与评估指标}
+
+对单个标签 $j$，二元交叉熵为
+\begin{equation}
+\ell(y_{ij},z_{ij}) = -y_{ij}\log \sigma(z_{ij}) - (1-y_{ij})\log\bigl(1-\sigma(z_{ij})\bigr).
+\end{equation}
+本项目使用 \textbf{列平均} Log Loss（与 Kaggle MoA 官方口径一致）：
+\begin{equation}
+\mathcal{L}_{206}(\theta) = \frac{1}{206}\sum_{j=1}^{206}\frac{1}{N}\sum_{i=1}^{N}\ell(y_{ij},z_{ij}).
+\label{eq:loss206}
+\end{equation}
+因为每一列都有相同的 $N$ 行，列平均恰好等于全部 $N\times 206$ 个元素的平均；但实现时仍按“先对行平均、再对 206 列平均”书写，以保持与官方指标一致。评估时把概率裁剪到 $[10^{-15},1-10^{-15}]$，避免 $\log 0$。
+
+若把 402 个非评分标签也接入训练，则输出维度变为 $608$，训练损失为
+\begin{equation}
+\mathcal{L}_{608}(\theta) = \frac{1}{608}\sum_{j=1}^{608}\frac{1}{N}\sum_{i=1}^{N}\ell(y_{ij},z_{ij}),
+\label{eq:loss608}
+\end{equation}
+但早停、OOF 和测试预测仍只取前 206 列。也就是说，辅助标签只改变“训练信号”，不改变“评估口径”。
+
+\subsection{折内预处理与三集合协议}
+
+所有从数据估计的变换都只在当前轮的 \texttt{fit} 行上拟合，再应用到 \texttt{internal\_val}、\texttt{outer\_val} 和测试集。对第 $j$ 个特征：
+\begin{equation}
+\tilde x_{ij} = \frac{x_{ij}-\mu_j^{(\mathrm{fit})}}{\sqrt{\bigl(\sigma_j^{(\mathrm{fit})}\bigr)^2+\epsilon}}.
+\end{equation}
+每轮的三个角色如下（以 \texttt{round\_0} 为例）：
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{三集合角色与 \texttt{round\_0} 的规模}
+\begin{tabular}{lcccl}
+\toprule
+角色 & 来源 & 样本数 & 药物数 & 用途 \\
+\midrule
+\texttt{fit} & fold 2+3+4 & 13,169 & 1,993 & 更新模型参数、拟合预处理 \\
+\texttt{internal\_val} & fold 1 & 4,390 & 676 & 早停、选最佳 epoch、学习率调度 \\
+\texttt{outer\_val} & fold 0 & 4,389 & 619 & 只用于最终打分、生成 OOF \\
+\texttt{test} & 独立测试集 & 3,982 & --- & 最终预测；358 条 ctl 置 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在 \texttt{drug\_group} 五折中，\texttt{fit}/\texttt{internal\_val}/\texttt{outer\_val} 的 \texttt{drug\_id} 两两零重叠；每条样本在 5 轮中当 3 次 fit、1 次 internal、1 次 outer。D+ 是严格药物整组口径；E 是“小药物整组、8 个大药物按记录摊到 5 折”的混合口径，因此 E 的大药物会跨折，不能把 E 当作纯新药测试集。
+
+\subsection{优化器、正则与早停}
+
+训练使用 AdamW，更新式可写为
+\begin{equation}
+\theta_{t+1} = \theta_t - \eta_t\left(\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}+\lambda\theta_t\right),
+\end{equation}
+其中 $\hat m_t,\hat v_t$ 是梯度一阶/二阶矩的偏差修正估计。注意 weight decay 是\textbf{解耦}的，不是把 $\lambda\theta_t$ 加进梯度里。默认 batch size 为 512，梯度范数裁剪到 5.0；除 LR 外，weight decay 为 $10^{-4}$，LR 为 $10^{-2}$。
+
+训练循环的数学流程是：
+
+\begin{keybox}[早停与最佳权重]
+\begin{enumerate}
+\item 每个 epoch 在 \texttt{fit} 上做 mini-batch 更新；
+\item 在 \texttt{internal\_val} 上计算 $\mathcal{L}_{206}$；
+\item 若当前 internal loss 比历史最佳低超过 $10^{-6}$，保存当前权重并重置耐心计数；
+\item 否则耐心计数加 1；连续 \texttt{patience} 个 epoch 未提升就停止；
+\item 训练结束后回滚到历史最佳权重，再在 \texttt{outer\_val} 上只打分一次。
+\end{enumerate}
+\end{keybox}
+
+默认最大 epoch 为 80、patience 为 10；LR 为 150/25；主动学习的轻量配置为 40/6。注意：\texttt{outer\_val} 从不参与早停或学习率调度；否则 OOF 会偏乐观。
+
+\subsection{通用算子}
+
+\begin{align}
+\text{BatchNorm:}\quad & \BN(x)=\gamma\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}+\beta, \\
+\text{Dropout:}\quad & \tilde h=\frac{r\odot h}{1-p},\quad r\sim\mathrm{Bernoulli}(1-p), \\
+\text{WeightNorm:}\quad & W=g\,\frac{v}{\|v\|}, \\
+\text{SiLU:}\quad & \silu(x)=x\sigma(x), \\
+\text{ReLU:}\quad & \relu(x)=\max(0,x).
+\end{align}
+其中 BatchNorm 的 $\mu_B,\sigma_B^2$ 是当前 mini-batch 统计量；推理时使用训练阶段累计的 running statistics。Dropout 在训练时随机置零并做 inverted scaling，推理时关闭。WeightNorm 只用于 MLP 和 ResMLP 的隐藏层线性映射；其余 5 个模型使用普通 Linear/Conv 参数。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=moaBlue!60, rounded corners=3pt, fill=moaBlue!5, minimum height=10mm, minimum width=21mm, align=center},
+  op/.style={draw=moaGreen!60, rounded corners=3pt, fill=moaGreen!6, minimum height=10mm, minimum width=22mm, align=center},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=moaBlue!70}
+]
+\node[box] (x) {输入 $x\in\RR^{876}$};
+\node[box, right=7mm of x] (pre) {fit-only 标准化\\（每折独立）};
+\node[op, right=7mm of pre] (m) {模型 $f_\theta$\\（7 选 1）};
+\node[box, right=7mm of m] (z) {logits $z\in\RR^{206}$};
+\node[box, right=7mm of z] (p) {$p=\sigma(z)$};
+\node[box, right=7mm of p] (l) {列平均 BCE\\（仅 \texttt{outer} 打分）};
+\draw[arr] (x) -- (pre);
+\draw[arr] (pre) -- (m);
+\draw[arr] (m) -- (z);
+\draw[arr] (z) -- (p);
+\draw[arr] (p) -- (l);
+\end{tikzpicture}}
+\caption{7 个模型共享的统一流程。差异只在中间“模型 $f_\theta$”的数学结构；损失、预处理和早停协议相同。}
+\end{figure}
+
+% ============================== 2 线性与 MLP ==============================
+\section{线性模型与多层感知机}
+
+\subsection{逻辑回归（LR）}
+
+LR 是最简单的基线：单层线性映射，没有隐藏层。
+\begin{equation}
+z = Wx + b,\qquad W\in\RR^{206\times 876},\quad b\in\RR^{206}.
+\end{equation}
+它等价于对 206 个标签分别做逻辑回归，但共享同一个输入 $x$。目标函数为
+\begin{equation}
+\min_{W,b}\ \mathcal{L}_{206}(W,b) + \frac{\lambda}{2}\|W\|_F^2,
+\end{equation}
+其中 L2 由 AdamW 的 weight decay 提供。LR 的参数量为
+\begin{equation}
+P_{\mathrm{LR}}=876\times 206+206=180{,}662.
+\end{equation}
+
+LR 的决策边界在输入空间中是线性的，不能自动建模特征交互；它的高偏差使它成为“任务本身有多少线性可学信号”的参照。它在 \texttt{drug\_group} 单任务上的 OOF 为 0.026531，调参后（$lr=3\times 10^{-2}$）为 0.026053。
+
+\subsection{普通多层感知机（MLP）}
+
+MLP 在输入和输出之间加入 $L$ 个全连接隐藏层。每一层的计算为
+\begin{equation}
+h_l = \Drop\!\left(\silu\!\left(\BN\!\left(W_l h_{l-1}+b_l\right)\right)\right),\qquad l=1,\dots,L,
+\end{equation}
+其中 $h_0=x$，$W_l$ 使用 WeightNorm，$h_L\in\RR^h$；输出层为
+\begin{equation}
+z = W_{\mathrm{out}} h_L + b_{\mathrm{out}}.
+\end{equation}
+在默认锁定配置中 $L=3$、$h=512$；调参后推荐 $h=256$。与 LR 相比，MLP 通过非线性激活和隐藏层建模特征之间的交互，但也更容易过拟合。
+
+参数量（含 WeightNorm 的 $g$ 向量和 BatchNorm 的 $\gamma,\beta$）为
+\begin{equation}
+P_{\mathrm{MLP}}(d,h,L,C) = (dh+4h) + (L-1)(h^2+4h) + (hC+C).
+\end{equation}
+代入 $d=876$、$C=206$：
+\begin{itemize}
+\item $h=512,L=3$：$P=1{,}084{,}622$；
+\item $h=256,L=3$：$P=411{,}342$。
+\end{itemize}
+MLP 的归纳偏置是“全局全连接交互”：每个隐藏单元都看全部 876 维输入，没有局部性或顺序假设。它适合表格数据，但无法利用特征之间的邻接结构；BN、Dropout、WeightNorm 和早停共同控制过拟合。
+
+\subsection{残差多层感知机（ResMLP）}
+
+ResMLP 先做一个输入投影，再堆叠 $B=2$ 个残差块。输入投影（stem）为
+\begin{equation}
+h_0 = \silu\!\left(\BN\!\left(W_{\mathrm{stem}}x+b_{\mathrm{stem}}\right)\right),\qquad h_0\in\RR^{h}.
+\end{equation}
+第 $l$ 个残差块（$l=1,\dots,B$）为
+\begin{equation}
+r_l = \BN_2\!\left(W_{l,2}\,\Drop\!\left(\silu\!\left(\BN_1\!\left(W_{l,1}h_{l-1}+b_{l,1}\right)\right)\right)+b_{l,2}\right),
+\end{equation}
+\begin{equation}
+h_l = \silu\!\left(h_{l-1}+r_l\right).
+\end{equation}
+注意这里的残差分支先经过 $\BN_2$，再与恒等路径相加，最后过 SiLU；这是代码中的实际顺序，不是标准 ResNet 的“先相加再 BN”。恒等路径让梯度可以直接回传，缓解深层网络的优化问题；但也使模型参数量很大。
+
+默认配置 $h=1024$、$B=2$ 的参数量为 $5{,}322{,}958$。它的最佳 epoch 只有 7--9，说明在 21,948 条样本上很容易过拟合，早停是必需的。调参中 $lr=10^{-4}$ 在 \texttt{drug\_group} 上略好，但在 D+/E 上变差，因此最终保留默认配置（见附录）。
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{LR、MLP、ResMLP 的对比}
+\begin{tabular}{lccc}
+\toprule
+ & LR & MLP & ResMLP \\
+\midrule
+隐藏层 & 0 & 3 & 1 stem + 2 residual blocks \\
+核心操作 & 线性映射 & 全连接 + 非线性 & 全连接 + 残差 \\
+参数量（默认） & 180,662 & 1,084,622 & 5,322,958 \\
+归纳偏置 & 线性 & 全局交互 & 全局交互 + 残差优化 \\
+可解释性 & 系数可直接看 & 弱 & 弱 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================== 3 1D CNN ==============================
+\section{一维卷积模型}
+
+\subsection{直接一维卷积（Direct1DCNN）}
+
+Direct1DCNN 把 876 维向量直接当作长度为 876 的一维序列：
+\begin{equation}
+H^{(0)} = x^\top\in\RR^{1\times 876},
+\end{equation}
+然后做三层卷积：
+\begin{align}
+H^{(1)} &= \relu\!\left(\BN\!\left(\Conv_{1\to32,k=7}(H^{(0)})\right)\right),\quad H^{(1)}\leftarrow\mathrm{MaxPool}_2(H^{(1)}),\\
+H^{(2)} &= \relu\!\left(\BN\!\left(\Conv_{32\to64,k=5}(H^{(1)})\right)\right),\quad H^{(2)}\leftarrow\mathrm{MaxPool}_2(H^{(2)}),\\
+H^{(3)} &= \relu\!\left(\BN\!\left(\Conv_{64\to128,k=3}(H^{(2)})\right)\right),
+\end{align}
+其中卷积使用 same padding，输出长度分别为 876、438、219。之后做全局平均池化、Dropout 和线性头：
+\begin{equation}
+g=\GAP(H^{(3)})\in\RR^{128},\qquad z=W_{\mathrm{out}}\Drop(g)+b_{\mathrm{out}}.
+\end{equation}
+参数量为 $62{,}286$，是 7 个模型中最小的。
+
+Direct1DCNN 是一个\textbf{受控对照}：如果原始列顺序真的携带生物学邻接关系（相邻基因/细胞特征相关），那么直接对 876 维序列卷积应当有效。但原始列顺序是任意的，卷积核看到的“邻域”没有生物学意义；实测它比 Proj1DCNN 差、训练也更慢，说明“直接对原始列序做局部卷积”这个归纳偏置不成立。
+
+\subsection{投影一维卷积（Proj1DCNN）}
+
+Proj1DCNN 先用一个线性层把 876 维输入投影成 $C_p\times L$ 的“多通道序列”：
+\begin{equation}
+u=\BN_0(W_p x+b_p)\in\RR^{C_p L},\qquad H^{(0)}=\mathrm{reshape}(u,(C_p,L)),
+\end{equation}
+默认 $C_p=64$、$L=16$，所以序列长度只有 16，而不是 876。随后做两层卷积：
+\begin{align}
+H^{(1)} &= \silu\!\left(\BN\!\left(\Conv_{64\to128,k=3}(H^{(0)})\right)\right),\\
+H^{(2)} &= \silu\!\left(\BN\!\left(\Conv_{128\to128,k=3}(H^{(1)})\right)\right),
+\end{align}
+再全局平均池化、Dropout 和线性头：
+\begin{equation}
+g=\GAP(H^{(2)})\in\RR^{128},\qquad z=W_{\mathrm{out}}\Drop(g)+b_{\mathrm{out}}.
+\end{equation}
+参数量为 $1{,}001{,}166$。这里卷积的“位置”不是原始特征列，而是\textbf{学习到的 16 个隐式 token}；投影层负责学习“哪些特征组成一个 token”，卷积层负责在 token 之间做局部交互。这个设计不假设原始列顺序，同时保留了卷积的局部权重共享和全局池化带来的平移不变性。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=moaBlue!55, rounded corners=2pt, fill=moaBlue!5, minimum height=9mm, minimum width=18mm, align=center},
+  op/.style={draw=moaGreen!60, rounded corners=2pt, fill=moaGreen!6, minimum height=9mm, minimum width=18mm, align=center},
+  arr/.style={-{Stealth[length=1.8mm]}, thick, draw=moaBlue!70}
+]
+\node[box] (a0) {输入 $x$\\$876$};
+\node[op, right=5mm of a0] (a1) {Linear\\$876\to1024$};
+\node[op, right=5mm of a1] (a2) {BN + reshape\\$64\times16$};
+\node[op, right=5mm of a2] (a3) {Conv1d\\$64\to128$};
+\node[op, right=5mm of a3] (a4) {Conv1d\\$128\to128$};
+\node[op, right=5mm of a4] (a5) {GAP\\$128$};
+\node[box, right=5mm of a5] (a6) {Dropout\\Linear $206$};
+\draw[arr] (a0)--(a1); \draw[arr] (a1)--(a2); \draw[arr] (a2)--(a3);
+\draw[arr] (a3)--(a4); \draw[arr] (a4)--(a5); \draw[arr] (a5)--(a6);
+
+\node[box, below=17mm of a0] (b0) {输入 $x$\\$876$};
+\node[op, right=5mm of b0] (b1) {Conv1d $1\to32,k=7$\\MaxPool};
+\node[op, right=5mm of b1] (b2) {Conv1d $32\to64,k=5$\\MaxPool};
+\node[op, right=5mm of b2] (b3) {Conv1d $64\to128,k=3$};
+\node[op, right=5mm of b3] (b4) {GAP\\$128$};
+\node[box, right=5mm of b4] (b5) {Dropout\\Linear $206$};
+\draw[arr] (b0)--(b1); \draw[arr] (b1)--(b2); \draw[arr] (b2)--(b3);
+\draw[arr] (b3)--(b4); \draw[arr] (b4)--(b5);
+\node[anchor=east, font=\scriptsize\bfseries, text=moaBlue] at ($(a0.west)+(-2mm,0)$) {Proj1DCNN};
+\node[anchor=east, font=\scriptsize\bfseries, text=moaBlue] at ($(b0.west)+(-2mm,0)$) {Direct1DCNN};
+\end{tikzpicture}}
+\caption{Proj1DCNN 与 Direct1DCNN 的结构对比。Proj1DCNN 先学习投影，再在 16 个隐式 token 上卷积；Direct1DCNN 直接对 876 个原始列卷积。}
+\end{figure}
+
+\subsection{两者对比：为什么 Proj1DCNN 更好}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Proj1DCNN vs Direct1DCNN}
+\begin{tabular}{lcc}
+\toprule
+ & Proj1DCNN & Direct1DCNN \\
+\midrule
+输入序列 & 投影后的 $64\times16$ & 原始 $1\times876$ \\
+卷积位置的含义 & 学习到的隐式 token & 原始特征列序 \\
+参数量 & 1,001,166 & 62,286 \\
+卷积长度 & 16 & 876（逐层下采样） \\
+归纳偏置 & 先学习表示，再局部交互 & 假设原始列序有局部性 \\
+\texttt{drug\_group} OOF & 0.021268 & 0.023276 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Direct1DCNN 的失败不能说明“一维卷积不适合 MoA”，只能说明“原始列顺序不适合直接当序列”。Proj1DCNN 把“学表示”交给线性投影，把“局部交互”交给卷积，因此既保留了卷积的权重共享，又摆脱了任意列序的假设；这是它成为单模型最优的主要原因。
+
+% ============================== 4 聚类重排 ==============================
+\section{聚类重排双分支一维卷积（ClusteredBranch1DCNN）}
+
+\subsection{动机：给卷积一个可解释的邻接关系}
+
+Direct1DCNN 的问题是原始列序没有意义；Proj1DCNN 用投影学习 token，但 token 的含义不直接可读。ClusteredBranch1DCNN 换一种思路：\textbf{先用数据驱动的相关性把 g-/c- 特征排成相邻的块，再对排好序的序列做一维卷积}。这样卷积核看到的邻域就有“共表达/共变化”的含义，聚类顺序本身也可以画成热力图检查。
+
+\subsection{折内相关性聚类}
+
+对当前折的 \texttt{fit} 集，先分别标准化 g- 和 c-，再计算 Pearson 相关矩阵。对特征 $j,k$：
+\begin{equation}
+R_{jk}=\frac{\sum_{i\in\mathrm{fit}}(x_{ij}-\bar x_j)(x_{ik}-\bar x_k)}
+{\sqrt{\sum_{i\in\mathrm{fit}}(x_{ij}-\bar x_j)^2}\sqrt{\sum_{i\in\mathrm{fit}}(x_{ik}-\bar x_k)^2}}.
+\end{equation}
+实现中，常数特征（标准差 $\le 10^{-12}$）不参与相关计算，相关矩阵对角线设为 1、非对角缺失值置 0，并做对称化。然后定义距离
+\begin{equation}
+D_{jk}=\clip\bigl(1-|R_{jk}|,\ 0,\ 2\bigr),\qquad D_{jj}=0.
+\end{equation}
+$|R_{jk}|$ 越大（越相关或越反相关），距离越小。用 average linkage 做层次聚类：
+\begin{equation}
+D(A,B)=\frac{1}{|A||B|}\sum_{a\in A}\sum_{b\in B}D_{ab},
+\end{equation}
+取树状图的叶序得到置换 $\pi_g$（772 个 g- 特征）和 $\pi_c$（100 个 c- 特征）。用置换矩阵 $P_g,P_c$ 表示：
+\begin{equation}
+\tilde G = G P_g,\qquad \tilde C = C P_c.
+\end{equation}
+注意 $\pi_g,\pi_c$ 只在当折 \texttt{fit} 上拟合，再应用到 \texttt{internal}/\texttt{outer}/测试；这是防止用验证信息构造顺序的关键。
+
+\subsection{双分支网络}
+
+输入 $x=[g;c;q]$，先重排：
+\begin{equation}
+\tilde g = g_{\pi_g}\in\RR^{772},\qquad \tilde c = c_{\pi_c}\in\RR^{100}.
+\end{equation}
+两个分支结构相同，只是通道数和层数不同：
+\begin{align}
+G^{(0)} &= \tilde g^\top\in\RR^{1\times772},\\
+G^{(l)} &= \relu\!\left(\BN\!\left(\Conv_{C_{l-1}\to C_l,k=5}(G^{(l-1)})\right)\right),\quad l=1,2,3,\\
+G^{(l)} &\leftarrow \mathrm{MaxPool}_2(G^{(l)})\quad (l<3),\\
+g_{\mathrm{feat}} &= \GAP(G^{(3)})\in\RR^{128},
+\end{align}
+其中 $C_1,C_2,C_3=32,64,128$；c- 分支为
+\begin{align}
+C^{(0)} &= \tilde c^\top\in\RR^{1\times100},\\
+C^{(l)} &= \relu\!\left(\BN\!\left(\Conv_{C'_{l-1}\to C'_l,k=5}(C^{(l-1)})\right)\right),\quad l=1,2,\\
+C^{(l)} &\leftarrow \mathrm{MaxPool}_2(C^{(l)})\quad (l<2),\\
+c_{\mathrm{feat}} &= \GAP(C^{(2)})\in\RR^{32},
+\end{align}
+其中 $C'_1,C'_2=16,32$。卷积均使用 \texttt{bias=False} 和 same padding；BN 后接 ReLU、Dropout；除最后一层外接 MaxPool。最后拼接 g、c 和条件：
+\begin{equation}
+h=\bigl[g_{\mathrm{feat}};\ c_{\mathrm{feat}};\ q\bigr]\in\RR^{128+32+4}=\RR^{164},
+\end{equation}
+\begin{equation}
+z=W_2\,\Drop\!\left(\relu\!\left(\BN\!\left(W_1 h+b_1\right)\right)\right)+b_2,
+\end{equation}
+其中 $W_1\in\RR^{256\times164}$，$W_2\in\RR^{206\times256}$。参数量为 $150{,}238$。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=moaBlue!55, rounded corners=2pt, fill=moaBlue!5, minimum height=9mm, minimum width=18mm, align=center},
+  op/.style={draw=moaGreen!60, rounded corners=2pt, fill=moaGreen!6, minimum height=9mm, minimum width=20mm, align=center},
+  arr/.style={-{Stealth[length=1.8mm]}, thick, draw=moaBlue!70}
+]
+\node[box] (x) {输入 $x$\\$[g;c;q]$};
+\node[op, right=5mm of x] (re) {重排\\$\tilde g=g_{\pi_g},\tilde c=c_{\pi_c}$};
+\node[op, above right=3mm and 8mm of re] (g) {g 分支\\Conv $32\to64\to128$};
+\node[op, below right=3mm and 8mm of re] (c) {c 分支\\Conv $16\to32$};
+\node[op, right=12mm of re] (cat) {GAP + concat\\$[g;c;q]\in\RR^{164}$};
+\node[op, right=5mm of cat] (head) {MLP\\$164\to256\to206$};
+\node[box, right=5mm of head] (z) {logits\\$z\in\RR^{206}$};
+\draw[arr] (x)--(re);
+\draw[arr] (re.east)--++(3mm,0) |- (g.west);
+\draw[arr] (re.east)--++(3mm,0) |- (c.west);
+\draw[arr] (g.east)--++(2mm,0) |- (cat.west);
+\draw[arr] (c.east)--++(2mm,0) |- (cat.west);
+\draw[arr] (cat)--(head); \draw[arr] (head)--(z);
+\end{tikzpicture}}
+\caption{ClusteredBranch1DCNN：先按 fit 集的相关性层次聚类重排 g-/c-，再用两个 1D-CNN 分支分别提取特征，拼接条件后分类。}
+\end{figure}
+
+\subsection{可解释性与局限}
+
+可解释性来自两处：\textbf{(1) 聚类顺序}——每折保存 $g\_order$、$c\_order$ 和重排前后相关热力图，可以直接检查哪些基因/细胞特征被放在相邻位置；\textbf{(2) 分支结构}——g- 和 c- 分开卷，避免两种尺度/分布的特征互相干扰。但它仍然是“相关性驱动”的，不是因果结构；聚类顺序只反映 \texttt{fit} 集的共表达，不保证在 \texttt{outer} 药物上仍保持同样的生物学邻接关系。
+
+在 \texttt{drug\_group} 单任务上，ClusteredBranch1DCNN 的 OOF 为 0.023606；调参后 \texttt{dropout=0.1} 降到 0.023098。它没有超过 Proj1DCNN，但比 Direct1DCNN 更稳，且顺序/热力图可解释。
+
+% ============================== 5 DeepInsight ==============================
+\section{DeepInsight 二维卷积（DeepInsight2DCNN）}
+
+\subsection{动机：把表格特征变成图像}
+
+DeepInsight 的核心思想是：如果能把 872 个特征映射到二维平面，使“相似的特征落在相近的像素”，那么 2D-CNN 的局部卷积核就可以利用特征群结构。与 ClusteredBranch1DCNN 的一维排序不同，DeepInsight 保留二维邻接关系，并把每个样本变成一个 $32\times32$ 的单通道图像。
+
+\subsection{折内特征映射}
+
+设当前折 \texttt{fit} 集标准化后的 872 维特征矩阵为 $X^{(\mathrm{fit})}\in\RR^{n\times872}$。DeepInsight 把特征当作“样本”，把实验当作“维度”：
+\begin{equation}
+F = \bigl(X^{(\mathrm{fit})}\bigr)^\top\in\RR^{872\times n}.
+\end{equation}
+先做 PCA（默认 50 维，randomized SVD，random\_state=42）：
+\begin{equation}
+F \approx U_k\Sigma_k V_k^\top,\qquad Z=U_k\Sigma_k\in\RR^{872\times k}.
+\end{equation}
+再对 $Z$ 的 872 个特征点做 t-SNE，得到二维坐标 $Y\in\RR^{872\times2}$。t-SNE 用 cosine 距离，perplexity 默认 30；其目标是最小化高维相似度 $p_{ij}$ 与低维相似度 $q_{ij}$ 的 KL 散度：
+\begin{equation}
+p_{j|i}=\frac{\exp(-\|z_i-z_j\|^2/2\sigma_i^2)}{\sum_{k\ne i}\exp(-\|z_i-z_k\|^2/2\sigma_i^2)},\qquad
+q_{ij}=\frac{(1+\|y_i-y_j\|^2)^{-1}}{\sum_{k\ne l}(1+\|y_k-y_l\|^2)^{-1}},
+\end{equation}
+\begin{equation}
+\min_Y\ \sum_{i\ne j}p_{ij}\log\frac{p_{ij}}{q_{ij}}.
+\end{equation}
+得到二维坐标后，用凸包和旋转卡壳找最小面积外接矩形，将点云旋转到与矩形边对齐；再把旋转后的坐标线性归一化到 $[0,H-1]$：
+\begin{equation}
+r_j=\clip\!\left(\mathrm{round}\!\left(\frac{y_j^{(2)}-y_{\min}^{(2)}}{y_{\max}^{(2)}-y_{\min}^{(2)}}(H-1)\right),0,H-1\right),
+\end{equation}
+列坐标 $c_j$ 同理，其中 $H=W=32$。每个特征 $j$ 落到像素
+\begin{equation}
+\pi(j)=r_j\cdot W+c_j\in\{0,\dots,H^2-1\}.
+\end{equation}
+
+多个特征可能落到同一像素。定义像素聚合矩阵 $A\in\RR^{H^2\times872}$：
+\begin{equation}
+A_{p,j}=\begin{cases}
+1/n_p, & \pi(j)=p,\\
+0, & \text{otherwise},
+\end{cases}
+\qquad n_p=\bigl|\{j:\pi(j)=p\}\bigr|.
+\end{equation}
+对样本 $x_{1:872}$，图像为
+\begin{equation}
+I(x)=\mathrm{reshape}\bigl(A\,x_{1:872},\ (H,H)\bigr)\in\RR^{32\times32}.
+\end{equation}
+在代码中这一步用 batch 矩阵乘法实现：\texttt{torch.matmul(x\_feat, pixel\_agg.t())}，不缓存全部样本的 4D 图像，内存更省。
+
+\subsection{二维卷积网络}
+
+图像先经过 4 个 Conv2d 块，通道数为 $(32,64,128,128)$，卷积核 $3\times3$，\texttt{bias=False}，每个块为 Conv2d + BN + ReLU；前 3 个块后接 MaxPool2d 和 Dropout2d：
+\begin{align}
+I^{(0)} &= I(x)\in\RR^{1\times32\times32},\\
+I^{(l)} &= \relu\!\left(\BN\!\left(\Conv_{C_{l-1}\to C_l,k=3}(I^{(l-1)})\right)\right),\quad l=1,\dots,4,\\
+I^{(l)} &\leftarrow \Drop_{2D}\!\left(\mathrm{MaxPool}_2(I^{(l)})\right)\quad (l<4),\\
+h &= \GAP_{2D}(I^{(4)})\in\RR^{128}.
+\end{align}
+然后拼接条件向量并分类：
+\begin{equation}
+z=W_2\,\Drop\!\left(\relu\!\left(\BN\!\left(W_1[h;q]+b_1\right)\right)\right)+b_2,
+\end{equation}
+其中 $W_1\in\RR^{256\times132}$，$W_2\in\RR^{206\times256}$。默认参数量为 $328{,}110$；调参后 $\text{kernel}=5$ 的参数量为 $754{,}606$。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=moaBlue!55, rounded corners=2pt, fill=moaBlue!5, minimum height=9mm, minimum width=18mm, align=center},
+  op/.style={draw=moaGreen!60, rounded corners=2pt, fill=moaGreen!6, minimum height=9mm, minimum width=20mm, align=center},
+  arr/.style={-{Stealth[length=1.8mm]}, thick, draw=moaBlue!70}
+]
+\node[box] (x) {输入 $x_{1:872}$\\$872$ 维};
+\node[op, right=5mm of x] (a) {像素聚合 $A$\\$H^2\times872$};
+\node[op, right=5mm of a] (img) {图像 $I(x)$\\$32\times32$};
+\node[op, right=5mm of img] (conv) {4 个 Conv2d\\$32\to64\to128\to128$};
+\node[op, right=5mm of conv] (gap) {GAP + concat\\$[h;q]\in\RR^{132}$};
+\node[op, right=5mm of gap] (head) {MLP\\$132\to256\to206$};
+\node[box, right=5mm of head] (z) {logits\\$z\in\RR^{206}$};
+\draw[arr] (x)--(a); \draw[arr] (a)--(img); \draw[arr] (img)--(conv);
+\draw[arr] (conv)--(gap); \draw[arr] (gap)--(head); \draw[arr] (head)--(z);
+\end{tikzpicture}}
+\caption{DeepInsight2DCNN：在当折 fit 上学习特征到 32×32 像素的映射，再用 2D-CNN 提取局部结构。}
+\end{figure}
+
+\subsection{可解释性与局限}
+
+DeepInsight 的可解释性来自 \textbf{(1) 特征 2D 分布}——可以画出 872 个特征在 t-SNE 平面上的位置，检查 g-/c- 是否分开、哪些特征成簇；\textbf{(2) 样本成像}——每个样本的 32×32 图像可以直接看，哪些像素被激活、哪些特征共享像素都有记录；\textbf{(3) 像素映射表}——每个特征的行列、冲突像素数、聚合矩阵都保存下来。
+
+但 DeepInsight 的映射是\textbf{无监督的、折内拟合的}：t-SNE 不保证保留全局距离，PCA/t-SNE 在固定 seed 下仍可能因 BLAS/线程调度产生细微差异；映射一变，像素分布和模型结果都会变。实测 round\_0 的像素聚合完全一致，round\_1--4 有少量像素差异，导致同一 baseline 的 OOF 在 0.023076--0.023399 之间波动。因此 DeepInsight 的小幅调参收益需要多 seed 复核，不能只看单次 best-of-N。
+
+在 \texttt{drug\_group} 单任务上，DeepInsight2DCNN 的原始 OOF 为 0.023399；调参后 $\text{kernel}=5$ 为 0.022402（相对本次 baseline 0.023076 改善 0.000675），在 D+/E 上同向改善。它没有超过 Proj1DCNN，但比 ClusteredBranch1DCNN 略好，且特征分布/成像的可解释性更直观。
+
+% ============================== 6 多任务与评估 ==============================
+\section{多任务扩展与评估细节}
+
+\subsection{402 个辅助标签的多任务形式}
+
+7 个模型的输出头都可以从 206 维扩展到 608 维：
+\begin{equation}
+z_i = f_\theta(x_i)\in\RR^{608},\qquad y_i=[y_i^{(206)};y_i^{(402)}],
+\end{equation}
+训练损失为式 \eqref{eq:loss608} 的 608 列 BCE；早停、OOF 和测试预测仍只取前 206 列。由于 402 个辅助标签极度稀疏（21,948 条 trt 上总阳性 5,008，71 个标签 0 阳性，中位数 7），它们主要起弱正则作用，而不是提供强监督。7 个模型 × 3 划分 × 3 种子的 63 个 OOF 显示：整体没有稳定增益，只有 ClusteredBranch1DCNN 和 MLP 在 seed 42 上三个划分都受益，DeepInsight 在 D+/E 上反而变差。
+
+\subsection{为什么评估要分 internal 与 outer}
+
+在每一轮中，\texttt{fit} 用于更新参数，\texttt{internal\_val} 用于早停/选最佳 epoch，\texttt{outer\_val} 只用于最终打分。这个划分的数学含义是：
+
+\begin{itemize}
+\item \texttt{internal\_val} 参与“模型选择”，所以它给出的 loss 会偏乐观；
+\item \texttt{outer\_val} 不参与任何选择，它的 loss 才是对“没见过的药物”的近似无偏估计；
+\item 5 折轮转后，每条样本当一次 \texttt{outer\_val}，拼成 OOF；OOF 是最终比较模型的依据。
+\end{itemize}
+
+\subsection{指标口径与 E 划分}
+
+206 列是官方口径；203 列（剔除 3 个单药物主导标签）只作诊断。因为 \texttt{proteasome\_inhibitor}、\texttt{nfkb\_inhibitor}、\texttt{hmgcr\_inhibitor} 的阳性几乎都来自同一个大药物，当该药物整组落在某一折时，训练集里几乎没有阳性可学，模型只能预测接近 0，这一列的 BCE 主要由“概率下限有多深”决定。206 列分数会被这 3 列放大，所以看模型能力时应同时看 203 列。
+
+E 划分把 8 个大药物的记录摊到 5 折，使折间更平衡，但引入了约 7.6\% 记录级/13.1\% 阳性级的同药重叠；因此 E 的 OOF 更低主要来自“折间平衡 + 少量同药”，不能当纯新药成绩。D+ 是严格药物整组、兼顾记录数的口径；\texttt{drug\_group} 是原项目的严格口径。
+
+% ============================== 7 对比与结论 ==============================
+\section{七个模型的对比与结论}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{7 个模型的数学结构、参数量与 \texttt{drug\_group} 单任务 OOF（默认锁定配置）}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3.2cm}p{2.8cm}p{3.2cm}rp{1.6cm}}
+\toprule
+模型 & 输入表示 & 核心数学操作 & 参数量 & OOF \\
+\midrule
+LR & 原始 876 维 & 线性映射 $Wx+b$ & 180,662 & 0.026531 \\
+MLP & 原始 876 维 & \makecell[l]{3 层全连接\\+ BN\\+ SiLU\\+ Dropout} & 1,084,622 & 0.022019 \\
+ResMLP & 原始 876 维 & \makecell[l]{输入投影\\+ 2 个残差块} & 5,322,958 & 0.021697 \\
+Proj1DCNN & \makecell[l]{学习投影为\\$64\times16$ 序列} & 2 层 Conv1d + GAP & 1,001,166 & \textbf{0.021268} \\
+Direct1DCNN & \makecell[l]{原始 876 维\\直接当序列} & \makecell[l]{3 层 Conv1d\\+ MaxPool} & 62,286 & 0.023276 \\
+\makecell[l]{ClusteredBranch\\1DCNN} & \makecell[l]{相关性聚类重排\\g-/c-} & \makecell[l]{g/c 双分支\\Conv1d + 拼接} & 150,238 & 0.023606 \\
+\makecell[l]{DeepInsight\\2DCNN} & \makecell[l]{特征映射为\\$32\times32$ 图像} & \makecell[l]{4 层 Conv2d\\+ GAP} & 328,110 & 0.023399 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+从数学结构看，7 个模型可以分成三组：
+
+\begin{enumerate}
+\item \textbf{表格模型（LR / MLP / ResMLP）}：直接在全维输入上做线性或全连接映射。LR 是线性基线；MLP 学全局交互；ResMLP 用残差让优化更容易，但参数最多、最容易过拟合。
+\item \textbf{序列模型（Direct1DCNN / Proj1DCNN）}：把输入当作序列。Direct1DCNN 假设“原始列序有局部性”，这个假设不成立；Proj1DCNN 先学习投影，再在隐式 token 上卷积，既保留局部权重共享，又不依赖原始列序，因此是单模型最优。
+\item \textbf{可解释结构模型（ClusteredBranch1DCNN / DeepInsight2DCNN）}：用数据驱动的方式给特征一个“邻接结构”——前者是相关性聚类后的一维顺序，后者是 t-SNE 后的二维像素布局。它们没有超过 Proj1DCNN，但提供了聚类顺序、相关热力图、特征 2D 分布、样本成像等可解释性产物。
+\end{enumerate}
+
+\begin{keybox}[最终结论]
+\begin{itemize}
+\item 单模型最优是 \textbf{Proj1DCNN}（\texttt{drug\_group} 0.021268）；调参后 MLP 降到 0.021651，DeepInsight 降到 0.022402，ClusteredBranch 降到 0.023098，但都没有超过 Proj1DCNN。
+\item 7 个模型共享同一 BCE 目标和三集合协议；差异来自输入表示和归纳偏置，而不是损失函数。
+\item 可解释性不等于更高精度：ClusteredBranch 和 DeepInsight 的价值在于“能检查特征邻接/成像”，但它们仍受映射随机性和单折评估的限制。
+\item 多任务辅助标签、超参搜索和主动学习都没有改变“Proj1DCNN 仍是单模型最优”这个主结论。
+\end{itemize}
+\end{keybox}
+
+% ============================== 附录 ==============================
+\appendix
+
+\section{默认配置、推荐配置与结果}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{7 个模型的默认锁定配置、推荐配置与 \texttt{drug\_group} OOF}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.7cm}p{4.3cm}p{4.3cm}rp{1.7cm}}
+\toprule
+模型 & 默认/锁定配置 & 推荐配置 & 参数量 & OOF \\
+\midrule
+LR & $lr=10^{-2}$, $wd=10^{-2}$ & $lr=3\times10^{-2}$, $wd=10^{-2}$ & 180,662 & 0.026053 \\
+MLP & $h=512$, $lr=10^{-3}$ & $h=256$, $lr=10^{-3}$ & 411,342 & 0.021651 \\
+ResMLP & $h=1024$, $lr=5\times10^{-4}$ & 保留默认 & 5,322,958 & 0.021697 \\
+Proj1DCNN & $C_p=64$, $L=16$ & 保留默认 & 1,001,166 & 0.021268 \\
+Direct1DCNN & $dropout=0.3$ & $dropout=0.1$ & 62,286 & 0.023105 \\
+ClusteredBranch & $dropout=0.2$ & $dropout=0.1$ & 150,238 & 0.023098 \\
+DeepInsight & $k=3$ & $k=5$ & 754,606 & 0.022402 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+附录表 6 中的 OOF 是推荐配置在 \texttt{drug\_group} 单任务上的结果。ResMLP 的 $lr=10^{-4}$ 虽然在 \texttt{drug\_group} 上略好（0.021586），但在 D+/E 上变差，因此保留默认；DeepInsight 的映射有轻微随机性，原始默认 OOF 为 0.023399，本次复现 baseline 为 0.023076，推荐配置 0.022402。更完整的 21/63 个 OOF 与 D+/E 验证见 \texttt{REPORT.html}、\texttt{HPO.md}。
+
+\section{实现映射}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{5.2cm}p{8.6cm}}
+\toprule
+文件 / 符号 & 内容 \\
+\midrule
+\texttt{src/models.py} & \texttt{LinearModel}, \texttt{MLP}, \texttt{ResidualBlock}, \texttt{ResMLP}, \texttt{Proj1DCNN}, \texttt{Direct1DCNN} \\
+\texttt{src/extra\_models.py} & \texttt{ClusteredBranch1DCNN}, \texttt{DeepInsight2DCNN}, \texttt{count\_parameters} \\
+\texttt{src/extra\_preprocessing.py} & \texttt{standardize\_fold}, \texttt{correlation\_cluster\_order}, \texttt{deepinsight\_mapping} \\
+\texttt{src/common.py} & \texttt{TrainConfig}, \texttt{train\_model}, \texttt{columnwise\_logloss}, \texttt{predict\_logits} \\
+\texttt{src/train\_split\_sweep.py} & 7 模型 × 3 划分的 21 个单任务 OOF \\
+\texttt{src/train\_aux\_sweep.py} & 7 模型 × 3 划分 × 3 种子的 63 个多任务 OOF \\
+\texttt{src/tune\_models.py} & 超参搜索；\texttt{src/verify\_tuned.py} 做 D+/E 验证 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\renewcommand{\refname}{C\quad 参考文献}
+\addcontentsline{toc}{section}{C 参考文献}
+\begin{thebibliography}{99}
+\small
+\bibitem{resnet} K. He, X. Zhang, S. Ren, J. Sun. Deep Residual Learning for Image Recognition. CVPR, 2016.
+\bibitem{bn} S. Ioffe, C. Szegedy. Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift. ICML, 2015.
+\bibitem{dropout} N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, R. Salakhutdinov. Dropout: A Simple Way to Prevent Neural Networks from Overfitting. JMLR, 2014.
+\bibitem{wn} T. Salimans, D. P. Kingma. Weight Normalization: A Simple Reparameterization to Accelerate Training of Deep Neural Networks. NeurIPS, 2016.
+\bibitem{swish} P. Ramachandran, B. Zoph, Q. V. Le. Searching for Activation Functions. arXiv:1710.05941, 2017.
+\bibitem{adamw} I. Loshchilov, F. Hutter. Decoupled Weight Decay Regularization. ICLR, 2019.
+\bibitem{tsne} L. van der Maaten, G. Hinton. Visualizing Data using t-SNE. JMLR, 2008.
+\bibitem{deepinsight} A. Sharma, E. Vans, D. Shigemizu, K. A. Boroevich, T. Tsunoda. DeepInsight: A Methodology to Transform a Non-Image Data to an Image for Convolution Neural Network Architecture. Scientific Reports, 2019.
+\bibitem{pca} I. T. Jolliffe. Principal Component Analysis. Springer, 2002.
+\bibitem{kaggle} Kaggle. Mechanisms of Action (MoA) Prediction, 2020--2021.
+\end{thebibliography}
+
+\end{document}
