@@ -100,15 +100,11 @@ def main() -> int:
         "zero_cols": int((ns_pos == 0).sum()),
         "n_labels": int(len(ns_pos)),
     }
-    handoff_metrics = json.loads(
-        (ROOT / "handoff" / "lightgbm" / "lightgbm_results" / "metrics.json").read_text(encoding="utf-8")
-    )
-    handoff_manifest = json.loads(
-        (ROOT / "handoff" / "lightgbm" / "manifest.json").read_text(encoding="utf-8")
-    )
-    lg_oof = float(handoff_metrics["oof_logloss"])
-    lg_203 = float(handoff_metrics["oof_logloss_excl_dominant"])
-    lg_minutes = float(handoff_metrics["seconds"]) / 60.0
+    evidence = ROOT / "handoff" / "lightgbm" / "evidence"
+    seed42 = pd.read_csv(evidence / "v23_seed42" / "version_oof_summary.csv")
+    seed43 = pd.read_csv(evidence / "v23_seed43" / "version_oof_summary.csv")
+    lg_seed42 = seed42.loc[seed42["Version"].eq("v23"), "Log_Loss"].item()
+    lg_seed43 = seed43.loc[seed43["Version"].eq("v23") & seed43["Seed"].eq(43), "Log_Loss"].item()
 
     def pp_score(df, variant, solver=None, seed=42):
         mask = (df["variant"] == variant) & (df["train_seed"] == seed)
@@ -799,8 +795,8 @@ color:#fff;font-size:.8rem;font-weight:700}
 <p>D 把每折药物数拉平（657–658 个），但每折记录数差异很大（3,918–5,105）；D+ 在严格分组的前提下“兼顾记录数量”，把每折记录数拉平（4,389–4,390），代价是每折药物数变得不均（613–689）。D+ 的总阳性也更均衡（3,012–3,902 vs D 的 2,765–4,504），但 8 个大药物仍整组落在一折，proteasome / nfkb / hmgcr 的集中问题仍在——这也是 E 想解决的问题。D 和 D+ 不是微调关系：只有约 {d_vs_dp['drug_agreement']*100:.0f}% 的药物落在同一折（记录级 {d_vs_dp['record_agreement']*100:.0f}%）。</p>
 
 <div class="callout warn"><p class="t">当前主结果用的是哪个划分？</p>
-<p>本报告的主结果表（<code>lr</code>、<code>mlp</code>、<code>res_mlp</code>、<code>proj_1dcnn</code>、<code>direct_1dcnn</code>、<code>base_rate</code>）以及 handoff 里的 LightGBM 集成都使用<b>原项目的 <code>folds_drug_group.csv</code></b>（严格药物分组五折），<b>不是</b>新包的 D / D+ / E。原项目划分与新包 D / D+ 只是“同思路、不同分配”：药物级一致率分别约 {ours_vs_pkg['vs_D_drug_agreement']*100:.0f}% / {ours_vs_pkg['vs_Dplus_drug_agreement']*100:.0f}%。<br>
-<code>folds_random.csv</code> 只用于分折消融；D+ 只用于预处理复核；新包 B / D / D+ / E 目前只做了结构审计，尚未用于主模型训练。如果要把主模型迁到 D+ 或 E，需要按新折重新拟合 scaler/PCA/特征并重跑训练，不能复用旧的特征缓存。</p></div>
+<p>本报告的主结果表使用严格药物分组五折。LightGBM E-V2.3 使用 E 混合分折，独立报告。<br>
+<code>folds_random.csv</code> 只用于分折消融；D+ 只用于预处理复核；E-V2.3 已完成五轮模型训练和预测。seed42 和 seed43 均有完整 OOF 结果，历史 OOF 预测均已逐值复现，seed42 的测试集预测也已逐值复现。本地 OOF Log Loss 为 seed42 {lg_seed42:.10f}、seed43 {lg_seed43:.10f}。Kaggle 尚未提交。如果要把主模型迁到 D+ 或 E，需要按新折重新拟合 scaler/PCA/特征并重跑训练，不能复用旧的特征缓存。</p></div>
 
 <h3>E 的划法：先按记录数分药物，再“小组整组、大组拆记录”</h3>
 <ol>
@@ -1338,7 +1334,7 @@ color:#fff;font-size:.8rem;font-weight:700}
 <tr><td><b>一、数据与验证</b></td><td>分数可信吗？</td><td><a href="#data">数据</a>、<a href="#datafeat">数据特征</a>、<a href="#dataproc">数据处理</a>、<a href="#split">药物分组五折</a>、<a href="#schemes">B/D/D+/E</a>、E 泄露审计、<a href="#bench">Benchmark 参照系</a>。</td><td>随机划分同药重叠虚高 20.6%；D+ 严格、E 混合。</td></tr>
 <tr><td><b>二、模型与单任务结果</b></td><td>哪个模型好？还能调多少？</td><td><a href="#feat">特征处理路线</a>、<a href="#models">7 个模型</a>、<a href="#newmodels">新模型细节</a>、<a href="#result">主结果</a>、<a href="#splitsweep">21 个 OOF</a>、<a href="#hpo">超参搜索</a>。</td><td><code>proj_1dcnn</code> 0.021268 最优；调参仅小幅改善。</td></tr>
 <tr><td><b>三、辅助标签与消融</b></td><td>402 个辅助标签有用吗？各因素贡献多大？</td><td><a href="#auxsweep">63 个多任务 OOF</a>；<a href="#ablation">特征/分折/多任务消融</a>。</td><td>辅助标签整体无稳定增益；特征工程边际收益小。</td></tr>
-<tr><td><b>四、交付与主动学习</b></td><td>怎么交给队友？下一批标什么？</td><td><a href="#handoff">LightGBM 交付包与契约</a>、跨族集成、<a href="#al">主动学习</a>。</td><td>LightGBM 集成 0.020839；多样性选样省标注不省总 GPU。</td></tr>
+<tr><td><b>四、交付与主动学习</b></td><td>怎么交给队友？下一批标什么？</td><td><a href="#handoff">LightGBM 交付包与契约</a>、跨族集成、<a href="#al">主动学习</a>。</td><td>LightGBM 使用 E 混合分折；多样性选样省标注不省总 GPU。</td></tr>
 <tr><td><b>五、复现与结论</b></td><td>能否复现？最后怎么收口？</td><td><a href="#repro">审计与实验规模</a>、运行命令、<a href="#finalsummary">结论与下一步</a>。</td><td>1060 次训练；可信、可复现、可交接。</td></tr>
 </tbody></table>
 <div class="callout"><p class="t">这条路线的主线</p>
@@ -1614,28 +1610,17 @@ color:#fff;font-size:.8rem;font-weight:700}
 <h2>交接给队友：把可复用的部分交出去</h2>
 <p class="sec-sub">前面所有实验如果不能被别人接手，就只是“这台电脑上的结果”。交接的目标是：队友拿到一个目录，就能用同一套折、同一套指标、同一套行序继续训练、对比或集成。</p>
 
-<div class="grid2">
-  <div class="card"><h4>主交付：LightGBM 自包含包</h4>
-    <p>目录 <code>handoff/lightgbm/</code> 约 102 MB，不需要仓库代码、原始 156 MB 的 <code>train_features.csv</code> 或 <code>venv</code>；只需要 <code>numpy + pandas + lightgbm</code>。</p>
-    <p>包内固定了 <code>folds.csv</code>（与 <code>folds_drug_group.csv</code> 逐字节一致）、206 个评分标签、402 个辅助标签、原始特征 <code>g/c/cond/stats</code>、测试特征和可直接运行的五折脚本。</p>
-    <p>队友执行 <code>python train_lightgbm.py</code> 即可；<code>--quick</code> 约 10 秒冒烟；<code>manifest.json</code> 提供形状与 sha256 核对。</p>
-  </div>
-  <div class="card"><h4>队友返回了什么：LightGBM 结果与集成</h4>
-    <p>LightGBM 默认配置（<code>base_stats</code>, 888 维）返回 OOF：206 列 <b>{lg_oof:.6f}</b>，203 列 <b>{lg_203:.6f}</b>；第 0 折 0.047129，主要是 3 个单药物主导标签的极端损失；本次回传运行约 {lg_minutes:.0f} 分钟（README 估计 30–60 分钟，取决于 CPU）。</p>
-    <p>它单模型不如 <code>proj_1dcnn</code>（0.021268），但和 NN 的逐标签相关性只有 0.10–0.18，所以集成有真实收益：四模型等权 <b>0.020882</b>；<code>mlp/res_mlp/proj_1dcnn/LightGBM = 0.1/0.2/0.4/0.3</code> 为 <b>0.020839</b>（203 列 0.018776），比单 <code>proj_1dcnn</code> 约好 2%。</p>
-    <p>注意：这是 OOF 上粗网格权重，有轻微选择偏差；等权已经拿到大部分收益，正式融合应交叉拟合。</p>
-  </div>
+<div class="card"><h4>LightGBM E-V2.3</h4>
+<p>每轮使用 898 维特征和 V2.2a 保守树。V2.3 对符合规则的标签使用冻结后的树前缀。两套 E 分折的本地 OOF Log Loss 为 seed42 {lg_seed42:.10f} 和 seed43 {lg_seed43:.10f}。</p>
+<p>复现命令和产物说明见 <a href="handoff/lightgbm/README.md">LightGBM 交付文档</a>。与其他模型集成前须核验实验协议、每轮样本角色、样本顺序和标签顺序。</p>
 </div>
 
 <h3>交接物清单</h3>
 <table>
 <thead><tr><th>路径</th><th>内容</th><th>给队友怎么用</th></tr></thead>
 <tbody>
-<tr><td><code>handoff/lightgbm/</code></td><td>自包含 LightGBM 数据 + 分折 + 脚本 + README + manifest；约 102 MB</td><td>解压后 <code>pip install lightgbm &amp;&amp; python train_lightgbm.py</code>；先核对 manifest 的形状与 sha256</td></tr>
-<tr><td><code>handoff/lightgbm/folds.csv</code></td><td>21,948 行，五折 + round_0..4 三角色；与 <code>folds_drug_group.csv</code> 逐字节一致</td><td>不要重新划分；所有模型按同一行序对齐</td></tr>
-<tr><td><code>targets_scored.csv</code> / <code>targets_nonscored.csv</code></td><td>206 个评分标签 / 402 个非评分标签</td><td>官方指标只用 206；402 仅做多任务/辅助目标</td></tr>
-<tr><td><code>features_trt.npz</code> / <code>features_test.npz</code></td><td>g(772) + c(100) + cond(4) + stats(12)，原始值；测试带 <code>is_trt</code> 掩码</td><td>树模型直接用原始值；需要 PCA 时按轮读取 <code>results/features/round_k_trt.npz</code></td></tr>
-<tr><td><code>handoff/lightgbm/lightgbm_results/</code></td><td>回传的 <code>oof_lightgbm.npy</code>、<code>test_lightgbm.npy</code>、逐折/逐标签指标、<code>metrics.json</code></td><td>按 <code>folds.csv</code> 行序直接与已有 OOF 加权；不要改行序</td></tr>
+<tr><td><code>handoff/lightgbm/</code></td><td>E-V2.3 代码、冻结训练配置、历史实验表</td><td>使用本地官方 CSV 与该目录的训练入口</td></tr>
+<tr><td><code>folds_E.csv</code> · <code>oof_contract.json</code> · <code>predictions/v23_oof.parquet</code></td><td>E 运行目录中的分折、协议清单和带 sig_id 的预测</td><td>核验分折摘要、样本行列及评估口径</td></tr>
 <tr><td><code>results/preds/</code> · <code>results/extra_models/</code></td><td>原有 5 模型 + 新增 2 模型的 OOF、5 折测试预测、均值、最佳权重、指标</td><td>用于单模型对比或跨族集成</td></tr>
 <tr><td><code>results/split_sweep/</code> · <code>results/aux_sweep/</code></td><td>21 个单任务 OOF / 63 个多任务 OOF，含 D+/E 与 3 种子</td><td>做划分敏感性、种子方差或集成候选</td></tr>
 <tr><td><code>results/hpo/</code></td><td>7 模型 × 6–12 配置调参；推荐配置 21 OOF；D+/E 验证；best 配置与权重产物</td><td>用推荐配置继续训练/集成；best-of-N 结果需多 seed 复核</td></tr>
@@ -1646,19 +1631,14 @@ color:#fff;font-size:.8rem;font-weight:700}
 
 <h3>队友必须遵守的六条契约</h3>
 <ol>
-<li><b>划分不变</b>：只用 <code>folds.csv</code> 的 <code>round_k</code> 三角色；不要重新随机划分，也不要把 <code>outer_val</code> 用于早停或调参。</li>
+<li><b>划分不变</b>：只用对应分折文件的 <code>round_k</code> 三角色；不要重新随机划分，也不要把 <code>outer_val</code> 用于早停或调参。</li>
 <li><b>指标口径</b>：206 列列平均 BCE；203 列（剔除 3 个单药物主导标签）只作诊断，不替代官方指标。</li>
-<li><b>禁止特征</b>：<code>drug_id</code>、<code>sig_id</code>、<code>cp_type</code> 不进模型；<code>drug_id</code> 只用于分组。</li>
+<li><b>禁止特征</b>：<code>drug_id</code>、<code>sig_id</code> 不进模型；<code>drug_id</code> 只用于分组。</li>
 <li><b>防泄漏</b>：任何标准化/PCA/分位数/校准都只在当折 <code>fit</code> 上拟合；不要在全集或测试集上拟合。</li>
-<li><b>输出契约</b>：OOF 形状 <code>(21948,206)</code>、行序 = <code>folds.csv</code>；测试预测 5 折平均、行序 = <code>sample_submission.csv</code>，358 条 <code>ctl_vehicle</code> 严格置 0。</li>
+<li><b>输出契约</b>：OOF 形状 <code>(21948,206)</code>、行序取自对应分折文件；测试预测 5 折平均、行序 = <code>sample_submission.csv</code>，所有 <code>ctl_vehicle</code> 严格置 0。</li>
 <li><b>场景边界</b>：<code>drug_group</code> / D+ 是严格新药口径；E 含 7.6% 记录级同药重叠，不能当纯新药结果；不要用随机划分的 0.0175 做对标。</li>
 </ol>
 
-<div class="callout warn"><p class="t">交接时最容易踩的坑：LightGBM 的 206 列 OOF 被零概率放大</p>
-<p>LightGBM 的叶子均值可以低到 <code>1e-4</code>，对“训练集里几乎没有阳性”的列会产生精确 0；206 列里 3 个单药物主导标签会把 OOF 从 203 列的 {lg_203:.6f} 拉到 {lg_oof:.6f}。只做事后概率下限诊断：floor=1e-4 时 206 列为 0.022262、203 列为 0.019689。但 <b>floor 是校准超参数，必须在训练侧/校准集确定，不能在全 OOF 上扫一个最低值就宣布增益</b>。对外汇报用 206，判断模型能力/调参看 203，做集成直接用概率、不要为了指标改这 3 列。</p></div>
-
-<div class="callout good"><p class="t">交接后的下一步</p>
-<p>队友可以在这套契约上继续做：LightGBM 调参/特征选择、跨族集成（等权或交叉拟合权重）、D+/E 上的 LightGBM 对照、以及把主动学习从单折模拟扩展到完整嵌套实验。当前 63 个多任务 OOF、21 个单任务 OOF 和 <code>results/hpo/</code> 的推荐配置 21 OOF 都已按同一行序保存，可以直接作为集成输入；推荐配置与 best-of-N 的差别见 <code>HPO.md</code>。</p></div>
 </section>
 
 <!-- ============ 主动学习 ============ -->
@@ -1795,7 +1775,7 @@ color:#fff;font-size:.8rem;font-weight:700}
 
 <div class="grid2">
   <div class="card"><h4>交付与主动学习</h4>
-    <p><code>handoff/lightgbm/</code> 是给队友的自包含交付包；LightGBM 单模型 0.027475（203 列 0.020883），跨族集成 0.020839，说明“模型不够不一样”比“再堆一个同族模型”更有价值。</p>
+    <p><code>handoff/lightgbm/</code> 提供 E-V2.3 五轮训练、折外评价及测试推断入口。</p>
     <p>主动学习放在整套流程之上：它回答的是“只能标 20–50% 的药，先标哪些”，不是把 5 折 OOF 0.021 再压低，也不是省 GPU。同一 round_0 的全量参考是 0.026441；20% 多样性 0.026184、50% 0.025583，均与全量参考同量级；20% 预算只用 19.4% 记录，但 117 次搜索训练约 410s，循环本身不省总 GPU。结论只针对固定 round_0，下一步做嵌套 5 折和按记录数预算对照。</p>
   </div>
   <div class="card"><h4>下一步</h4>

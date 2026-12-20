@@ -117,7 +117,6 @@ img = torch.matmul(x_feat, self.pixel_agg.t()).view(-1, 1, H, W)
 | **`deepinsight_2dcnn`** | 0.023399 | 0.020635 | 328,110 |
 | **`clustered_branch_1dcnn`** | 0.023606 | 0.021279 | 150,238 |
 | `lr` | 0.026531 | 0.024406 | 180,662 |
-| `lightgbm` | 0.027475 | 0.020883 | — |
 | `base_rate` | 0.028984 | 0.022079 | 0 |
 
 **结论：** 默认轻量配置下，两个新模型都没有超过现有最优单模型 `proj_1dcnn`（0.021268）。`deepinsight_2dcnn` 0.023399，略差于 `direct_1dcnn` 0.023276，但明显好于 `lr`/常数基线；`clustered_branch_1dcnn` 0.023606，介于 `direct_1dcnn` 与 `lr` 之间。两者都远低于 5.3M 参数的 `res_mlp` 的参数量，但可解释性更强：模型 A 的聚类顺序和模型 B 的特征 2D 映射/成像都可直接检查。

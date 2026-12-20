@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -25,18 +26,13 @@ def column_losses(y: np.ndarray, p: np.ndarray) -> np.ndarray:
     return -(y * np.log(p) + (1 - y) * np.log1p(-p)).mean(axis=0)
 
 
-def load_predictions() -> tuple[np.ndarray, list[str], dict[str, np.ndarray]]:
-    target_path = ROOT / "data" / "processed" / "trt_targets_scored.csv"
-    scored = pd.read_csv(target_path)
+def load_predictions(scored: pd.DataFrame) -> tuple[np.ndarray, list[str], dict[str, np.ndarray]]:
     labels = [column for column in scored if column != "sig_id"]
     y = scored[labels].to_numpy(np.float32)
     preds = {
         name: np.load(ROOT / "results" / "preds" / f"{name}_oof.npy")
         for name in ("base_rate", "mlp", "res_mlp", "proj_1dcnn")
     }
-    preds["lightgbm"] = np.load(
-        ROOT / "handoff" / "lightgbm" / "lightgbm_results" / "oof_lightgbm.npy"
-    )
     for name, pred in preds.items():
         if pred.shape != y.shape:
             raise ValueError(f"{name}: prediction shape {pred.shape}, expected {y.shape}")
@@ -62,18 +58,23 @@ def dominant_mask(folds: pd.DataFrame, y: np.ndarray) -> np.ndarray:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=ROOT / "results" / "reassessment")
+    parser.add_argument("--lightgbm-e-run", type=Path, help="校验 E-V2.3 OOF 并单独报告其指标")
     args = parser.parse_args()
     out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    y, labels, preds = load_predictions()
-    scored_ids = pd.read_csv(
-        ROOT / "data" / "processed" / "trt_targets_scored.csv", usecols=["sig_id"]
-    )["sig_id"].to_numpy()
-    folds = pd.read_csv(ROOT / "handoff" / "lightgbm" / "folds.csv")
+    scored = pd.read_csv(ROOT / "data" / "processed" / "trt_targets_scored.csv")
+    y, labels, preds = load_predictions(scored)
+    scored_ids = scored["sig_id"].to_numpy()
+    folds = pd.read_csv(ROOT / "data" / "processed" / "folds_drug_group.csv")
     if not np.array_equal(folds["sig_id"].to_numpy(), scored_ids):
         raise ValueError("Folds and target rows do not follow the same sig_id order")
     keep = ~dominant_mask(folds, y)
+    if args.lightgbm_e_run is not None:
+        sys.path.insert(0, str(ROOT))
+        from handoff.lightgbm.moa_lightgbm_e.oof_contract import evaluate_standalone
+
+        lightgbm_e = evaluate_standalone(args.lightgbm_e_run, scored, folds)
 
     # BCE's two reductions have a different order of operations, not weights.
     p64 = np.clip(preds["mlp"].astype(np.float64), 1e-15, 1 - 1e-15)
@@ -101,14 +102,10 @@ def main() -> None:
     diagnostics = pd.DataFrame(rows)
     diagnostics.to_csv(out_dir / "probability_floor_diagnostics.csv", index=False)
 
-    blend_names = ("mlp", "res_mlp", "proj_1dcnn", "lightgbm")
+    blend_names = ("mlp", "res_mlp", "proj_1dcnn")
     blends = {
         "proj_1dcnn": preds["proj_1dcnn"],
-        "four_model_equal": np.mean([preds[name] for name in blend_names], axis=0),
-        "four_model_0.1_0.2_0.4_0.3": sum(
-            weight * preds[name]
-            for weight, name in zip((0.1, 0.2, 0.4, 0.3), blend_names)
-        ),
+        "three_model_equal": np.mean([preds[name] for name in blend_names], axis=0),
     }
     blend_scores = {name: float(column_losses(y, pred).mean()) for name, pred in blends.items()}
 
@@ -141,6 +138,8 @@ def main() -> None:
             "These existing matrices use the strict drug-group folds."
         ),
     }
+    if args.lightgbm_e_run is not None:
+        summary["lightgbm_e_standalone"] = lightgbm_e
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
