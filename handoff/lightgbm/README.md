@@ -17,6 +17,27 @@ python -m pip install "lightgbm==4.7.0" numpy pandas scipy
 python handoff/lightgbm/kaggle_moa_v23_runtime.py --bundle handoff/lightgbm/models/seed42/moa_e_v23_inference_assets.zip --test-features "PATH_TO_OFFICIAL_CSVS/test_features.csv" --sample-submission "PATH_TO_OFFICIAL_CSVS/sample_submission.csv" --output submission_lightgbm_E_v23.csv
 ```
 
+## 使用 E-V2.3-Refit 预测
+
+Refit 保持原 E 混合分折。每轮用 Fit 和内验的合并训练池重新拟合标准化与 PCA，并使用已冻结的 V2.3 树数重新训练原标签模型。单类任务用合并池的 `(阳性数 + 0.5) / (样本数 + 1)`。每轮的预处理参数随该轮模型存入 ZIP。两个包分别包含 1,011 个 Booster 和 19 个回退先验。历史非 Refit 包仍使用原来的入口。
+
+Python 环境需要 LightGBM 4.7.0、NumPy、pandas 和 SciPy。推理直接读取 ZIP，无需解压。从仓库根目录运行，按需把 `--mode` 设为 `seed42`、`seed43` 或 `both`。单种子平均五轮概率，`both` 等权平均十轮概率。
+
+```sh
+python handoff/lightgbm/kaggle_moa_v23_refit_runtime.py --mode seed42 --test-features PATH_TO_OFFICIAL_CSVS/test_features.csv --sample-submission PATH_TO_OFFICIAL_CSVS/sample_submission.csv --output submission_refit.csv
+```
+
+可通过 `--bundle-seed42` 和 `--bundle-seed43` 指定包的位置。输出严格按官方模板排列 `sig_id` 和 206 个标签，`ctl_vehicle` 的概率全为零。十轮集成是可选推理方式，尚未比较其与五轮集成的性能。
+
+| 模型 | 本地完整 OOF Log Loss | 本地完全未见药物 Log Loss |
+|---|---:|---:|
+| Seed42 V2.3 | 0.0190104719 | 0.0199243949 |
+| Seed42 Refit | 0.0183002373 | 0.0198249527 |
+| Seed43 V2.3 | 0.0192830717 | 0.0199576268 |
+| Seed43 Refit | 0.0182973764 | 0.0198446707 |
+
+表中指标来自本地 E 外验。Refit 未提交 Kaggle。模型包 SHA-256、逐轮验收和训练来源见 [Refit 交接](reports/E_V23_REFIT_HANDOFF.md)。
+
 ## 训练与评估复现
 
 输入为官方 CSV 目录。训练和评价需要 `train_features.csv`、`train_drug.csv` 和 `train_targets_scored.csv`，测试推断需要 `test_features.csv` 和 `sample_submission.csv`。本地运行数据、模型与预测写到所选运行目录。`runs/` 已加入 Git 忽略规则。

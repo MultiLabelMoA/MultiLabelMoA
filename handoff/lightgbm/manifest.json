@@ -44,6 +44,32 @@
     "ensemble": "Equal mean across five rounds; ctl_vehicle predictions are zero",
     "seed43_weights_included": false
   },
+  "refit": {
+    "version": "E-V2.3-Refit",
+    "entrypoint": "kaggle_moa_v23_refit_runtime.py",
+    "training_entrypoint": "train_lightgbm_e_v23_refit.py",
+    "frozen_training_config": "config/refit_config.json",
+    "frozen_training_config_sha256": "f2a80c9ec0af5f7cbb2e785ade5fb9114aa6941d04d121de0566c1804646115b",
+    "seeds": {
+      "42": {
+        "archive": "models/refit/seed42/moa_e_v23_refit_seed42_inference_assets.zip",
+        "bytes": 30482772,
+        "sha256": "953ccfde36c705eb4177c2d875de809289927b617c7211a7ffd62d373656215e",
+        "boosters": 1011,
+        "fallback_priors": 19,
+        "effective_trees": 41461
+      },
+      "43": {
+        "archive": "models/refit/seed43/moa_e_v23_refit_seed43_inference_assets.zip",
+        "bytes": 28879938,
+        "sha256": "f313085e62d13ede96fa474dd2838f3fb50fdc018b2780b30bd24ad13071de53",
+        "boosters": 1011,
+        "fallback_priors": 19,
+        "effective_trees": 36256
+      }
+    },
+    "report": "reports/E_V23_REFIT_HANDOFF.md"
+  },
   "split_seeds": {
     "42": {"historical_caps": [16, 23, 18, 6, 9], "historical_metrics": "evidence/v23_seed42/version_oof_summary.csv"},
     "43": {"historical_caps": [11, 16, 15, 9, 15], "historical_metrics": "evidence/v23_seed43/version_oof_summary.csv"}
