@@ -1,23 +1,23 @@
 {
   "model": "clustered_branch_1dcnn",
   "protocol": "valtest_4train_1val_test",
-  "candidate": "muon_953_sm",
-  "optimizer": "muon",
+  "candidate": "adamw_953_sm",
+  "optimizer": "adamw",
   "feature_config": "base_pca_stats",
   "n_features": 953,
   "smoothing": 0.001,
   "config_set": "final",
-  "oof_logloss": 0.02028700637093642,
-  "oof_logloss_excl_dominant": 0.019316366969294216,
-  "fold_mean": 0.020287044513975786,
-  "fold_std": 0.0007108834646783458,
+  "oof_logloss": 0.017960875005213296,
+  "oof_logloss_excl_dominant": 0.017919193568594873,
+  "fold_mean": 0.017959663178565906,
+  "fold_std": 0.0003159117319608514,
   "n_params": 169950,
-  "total_seconds": 194.26,
+  "total_seconds": 284.14,
   "train_config": {
     "epochs": 80,
     "batch_size": 512,
     "lr": 0.001,
-    "weight_decay": 0.0,
+    "weight_decay": 0.0001,
     "patience": 10,
     "scheduler": "plateau",
     "dropout": 0.2,
@@ -46,30 +46,23 @@
     "head_hidden": 256,
     "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
   },
-  "muon": {
-    "muon_lr": 0.01,
-    "adam_lr": 0.001,
-    "momentum": 0.95,
-    "nesterov": true,
-    "ns_steps": 5,
-    "scope": "all"
-  },
+  "muon": null,
   "candidate_scores": {
-    "muon_953_sm": {
-      "oof_logloss_206": 0.02028700637093642,
-      "oof_logloss_203": 0.019316366969294216
-    },
     "adamw_953_sm": {
-      "oof_logloss_206": 0.020327527339619393,
-      "oof_logloss_203": 0.018946160422551216
+      "oof_logloss_206": 0.017960875005213296,
+      "oof_logloss_203": 0.017919193568594873
+    },
+    "muon_953_sm": {
+      "oof_logloss_206": 0.018107030100007696,
+      "oof_logloss_203": 0.01806329898771497
     },
     "muon_876": {
-      "oof_logloss_206": 0.021975512674723755,
-      "oof_logloss_203": 0.020357799366275096
+      "oof_logloss_206": 0.019532552570168865,
+      "oof_logloss_203": 0.019364963019285926
     },
     "adamw_876": {
-      "oof_logloss_206": 0.02302550745510324,
-      "oof_logloss_203": 0.021177368791878978
+      "oof_logloss_206": 0.02069010778220249,
+      "oof_logloss_203": 0.020409126478214263
     }
   }
 }

@@ -7,12 +7,12 @@
   "n_features": 953,
   "smoothing": 0.001,
   "config_set": "final",
-  "oof_logloss": 0.02355877331045631,
-  "oof_logloss_excl_dominant": 0.022781705426448497,
-  "fold_mean": 0.02355881271673739,
-  "fold_std": 0.0009743298540975801,
+  "oof_logloss": 0.021496290895281614,
+  "oof_logloss_excl_dominant": 0.021449812750948007,
+  "fold_mean": 0.021494153144185117,
+  "fold_std": 0.00046232059170386045,
   "n_params": 196524,
-  "total_seconds": 29.48,
+  "total_seconds": 27.99,
   "train_config": {
     "epochs": 150,
     "batch_size": 512,
@@ -34,20 +34,20 @@
   "muon": null,
   "candidate_scores": {
     "adamw_953_sm": {
-      "oof_logloss_206": 0.02355877331045631,
-      "oof_logloss_203": 0.022781705426448497
+      "oof_logloss_206": 0.021496290895281614,
+      "oof_logloss_203": 0.021449812750948007
     },
     "adamw_876": {
-      "oof_logloss_206": 0.023666855398741193,
-      "oof_logloss_203": 0.022794431052069658
-    },
-    "muon_876": {
-      "oof_logloss_206": 0.025809146709057682,
-      "oof_logloss_203": 0.02489002125801911
+      "oof_logloss_206": 0.021543806111959184,
+      "oof_logloss_203": 0.02150655556431088
     },
     "muon_953_sm": {
-      "oof_logloss_206": 0.025837130799410593,
-      "oof_logloss_203": 0.024824550382919634
+      "oof_logloss_206": 0.023363310241649216,
+      "oof_logloss_203": 0.02333448278253977
+    },
+    "muon_876": {
+      "oof_logloss_206": 0.023454892077874896,
+      "oof_logloss_203": 0.023403985455097014
     }
   }
 }

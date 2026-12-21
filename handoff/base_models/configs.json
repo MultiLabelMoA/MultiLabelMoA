@@ -60,13 +60,13 @@
     "transformers": "transformers/fold_{0..4}_transformers.pkl"
   },
   "res_mlp": {
-    "candidate": "adamw_953_sm",
+    "candidate": "adamw_876",
     "protocol": "valtest_4train_1val_test",
     "optimizer": "adamw",
-    "feature_config": "base_pca_stats",
-    "n_features": 953,
-    "smoothing": 0.001,
-    "config_set": "final",
+    "feature_config": "base",
+    "n_features": 876,
+    "smoothing": 0.0,
+    "config_set": "baseline",
     "train_config": {
       "epochs": 80,
       "batch_size": 512,
@@ -83,7 +83,7 @@
     },
     "model_config": {
       "architecture": "res_mlp",
-      "n_features": 953
+      "n_features": 876
     },
     "muon": null,
     "weights": "weights/res_mlp/fold_{0..4}_best.pt",
@@ -164,9 +164,9 @@
     "transformers": "transformers/fold_{0..4}_transformers.pkl"
   },
   "clustered_branch_1dcnn": {
-    "candidate": "muon_953_sm",
+    "candidate": "adamw_953_sm",
     "protocol": "valtest_4train_1val_test",
-    "optimizer": "muon",
+    "optimizer": "adamw",
     "feature_config": "base_pca_stats",
     "n_features": 953,
     "smoothing": 0.001,
@@ -175,7 +175,7 @@
       "epochs": 80,
       "batch_size": 512,
       "lr": 0.001,
-      "weight_decay": 0.0,
+      "weight_decay": 0.0001,
       "patience": 10,
       "scheduler": "plateau",
       "dropout": 0.2,
@@ -204,14 +204,7 @@
       "head_hidden": 256,
       "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
     },
-    "muon": {
-      "muon_lr": 0.01,
-      "adam_lr": 0.001,
-      "momentum": 0.95,
-      "nesterov": true,
-      "ns_steps": 5,
-      "scope": "all"
-    },
+    "muon": null,
     "weights": "weights/clustered_branch_1dcnn/fold_{0..4}_best.pt",
     "transformers": "transformers/fold_{0..4}_transformers.pkl"
   },

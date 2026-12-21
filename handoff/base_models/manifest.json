@@ -1,8 +1,10 @@
 {
-  "created": "2026-12-21 01:06:59",
-  "version": "final-base-handoff-4plus1-v1",
-  "protocol": "valtest_4train_1val_test (fit 4 folds / val+test 1 fold)",
-  "folds": "data/processed/folds_drug_group.csv",
+  "created": "2026-12-21 04:37:42",
+  "version": "final-base-handoff-E-4plus1-v1",
+  "protocol": "E + valtest_4train_1val_test (fit 4 folds / val+test 1 fold)",
+  "split": "E (mixed: 7.60% record-level / 13.08% positive-level same-drug overlap in fit)",
+  "folds": "MoA_CV_v1_seed42(1)/folds_E.csv",
+  "features_dir": "results/features_E",
   "feature_config": "per model: base (876) or base_pca_stats (953)",
   "label_smoothing": "per model: 0.0 or 0.001",
   "optimizer": "per model: adamw or muon",
@@ -44,88 +46,96 @@
   "selected_candidates": {
     "lr": "adamw_953_sm",
     "mlp": "adamw_953_sm",
-    "res_mlp": "adamw_953_sm",
+    "res_mlp": "adamw_876",
     "proj_1dcnn": "muon_953_sm",
     "direct_1dcnn": "muon_953_sm",
-    "clustered_branch_1dcnn": "muon_953_sm",
+    "clustered_branch_1dcnn": "adamw_953_sm",
     "deepinsight_2dcnn": "adamw_953_sm"
   },
   "files": {
+    "__pycache__/inference.cpython-314.pyc": {
+      "bytes": 12621,
+      "sha256_16": "1d639bc926c0a18b"
+    },
     "best_config.json": {
-      "bytes": 13707,
-      "sha256_16": "f3cef488c4e2bd56"
+      "bytes": 13798,
+      "sha256_16": "9e35fa5f0bcec7bd"
     },
     "configs.json": {
-      "bytes": 6850,
-      "sha256_16": "7e41fcf70a594122"
+      "bytes": 6696,
+      "sha256_16": "e860d4614f5b5565"
     },
     "feature_configs.json": {
       "bytes": 273475,
       "sha256_16": "8d78de7607c734cd"
     },
+    "feature_manifest.json": {
+      "bytes": 141981,
+      "sha256_16": "eb88dad23b9aaea4"
+    },
     "fold_metrics.csv": {
-      "bytes": 3912,
-      "sha256_16": "09217616b0a55789"
+      "bytes": 4016,
+      "sha256_16": "20a5c7fec7411323"
     },
     "inference.py": {
-      "bytes": 6677,
-      "sha256_16": "2711dafc7630eebf"
+      "bytes": 6948,
+      "sha256_16": "4c4d2ac3b1cfe83a"
     },
     "metrics_clustered_branch_1dcnn.json": {
-      "bytes": 1812,
-      "sha256_16": "7a2082dc4bc558d9"
+      "bytes": 1685,
+      "sha256_16": "3ad9b87752271008"
     },
     "metrics_deepinsight_2dcnn.json": {
-      "bytes": 1753,
-      "sha256_16": "a26b4a8317d34d07"
+      "bytes": 1755,
+      "sha256_16": "0bb57cca87fefb5c"
     },
     "metrics_direct_1dcnn.json": {
-      "bytes": 1522,
-      "sha256_16": "579116cef072dcb5"
+      "bytes": 1523,
+      "sha256_16": "ec3ef2732482be3d"
     },
     "metrics_lr.json": {
-      "bytes": 1372,
-      "sha256_16": "33d8565620e336ab"
+      "bytes": 1375,
+      "sha256_16": "4c5a66de37da5712"
     },
     "metrics_mlp.json": {
-      "bytes": 1376,
-      "sha256_16": "61e6427d99a6fc2f"
+      "bytes": 1375,
+      "sha256_16": "314a8ded0b9aa338"
     },
     "metrics_proj_1dcnn.json": {
       "bytes": 1519,
-      "sha256_16": "a769bb68c32b3f2c"
+      "sha256_16": "e75a4e79c82cc6fc"
     },
     "metrics_res_mlp.json": {
-      "bytes": 1386,
-      "sha256_16": "f660be1cedcb1ba1"
+      "bytes": 1379,
+      "sha256_16": "e9753a0dea664233"
     },
     "oof_clustered_branch_1dcnn.npy": {
       "bytes": 18085280,
-      "sha256_16": "d050a41a3ae5c828"
+      "sha256_16": "8fcda84dbebc9659"
     },
     "oof_deepinsight_2dcnn.npy": {
       "bytes": 18085280,
-      "sha256_16": "d528dbd8a648c8e2"
+      "sha256_16": "0ed53d17a1827924"
     },
     "oof_direct_1dcnn.npy": {
       "bytes": 18085280,
-      "sha256_16": "2ea733105be2d5ac"
+      "sha256_16": "33517d2aeb1f7b1a"
     },
     "oof_lr.npy": {
       "bytes": 18085280,
-      "sha256_16": "6ef11ff970b3cc96"
+      "sha256_16": "bd49805b7adee1bb"
     },
     "oof_mlp.npy": {
       "bytes": 18085280,
-      "sha256_16": "d3af33142300e26f"
+      "sha256_16": "2488648a01c18b9d"
     },
     "oof_proj_1dcnn.npy": {
       "bytes": 18085280,
-      "sha256_16": "4d81491ed1cbe714"
+      "sha256_16": "e8388c22ee3c74c4"
     },
     "oof_res_mlp.npy": {
       "bytes": 18085280,
-      "sha256_16": "f314ef5ed074bc99"
+      "sha256_16": "6f15514816e031ae"
     },
     "oof_sig_id.npy": {
       "bytes": 1053632,
@@ -133,27 +143,27 @@
     },
     "oof_stack.npy": {
       "bytes": 126596192,
-      "sha256_16": "37418dc5c23fbd8c"
+      "sha256_16": "fa67e35721db0833"
     },
     "README.md": {
-      "bytes": 6142,
-      "sha256_16": "844c76b1aec00a37"
+      "bytes": 6965,
+      "sha256_16": "ead75d787305c031"
     },
     "summary.csv": {
-      "bytes": 1650,
-      "sha256_16": "f8bc772f95ef6c28"
+      "bytes": 1616,
+      "sha256_16": "013373b2efc0887e"
     },
     "test_clustered_branch_1dcnn.npy": {
       "bytes": 3281296,
-      "sha256_16": "fccf12751a194ed7"
+      "sha256_16": "1c0efb20d01e43ec"
     },
     "test_deepinsight_2dcnn.npy": {
       "bytes": 3281296,
-      "sha256_16": "a51d64d84cfaf67f"
+      "sha256_16": "bf67b18b500da501"
     },
     "test_direct_1dcnn.npy": {
       "bytes": 3281296,
-      "sha256_16": "4472f02bddc9863f"
+      "sha256_16": "7623ca86c4e9f393"
     },
     "test_is_trt.npy": {
       "bytes": 4110,
@@ -161,19 +171,19 @@
     },
     "test_lr.npy": {
       "bytes": 3281296,
-      "sha256_16": "74252910a6f26776"
+      "sha256_16": "9cd238f573460d8b"
     },
     "test_mlp.npy": {
       "bytes": 3281296,
-      "sha256_16": "c6a0dbee06db762a"
+      "sha256_16": "116dda5ff6ae166b"
     },
     "test_proj_1dcnn.npy": {
       "bytes": 3281296,
-      "sha256_16": "4c2b7c1936aa9879"
+      "sha256_16": "34b9a3b824404e69"
     },
     "test_res_mlp.npy": {
       "bytes": 3281296,
-      "sha256_16": "e84125daf64361b2"
+      "sha256_16": "021e0a9ab6c395c0"
     },
     "test_sig_id.npy": {
       "bytes": 191264,
@@ -181,168 +191,168 @@
     },
     "test_stack.npy": {
       "bytes": 22968304,
-      "sha256_16": "56b8688f3860fe2f"
+      "sha256_16": "aa7784ce92b65452"
     },
     "transformers/fold_0_transformers.pkl": {
-      "bytes": 2491542,
-      "sha256_16": "521c6929b11e54d0"
+      "bytes": 2491537,
+      "sha256_16": "ca14d8f7e394c873"
     },
     "transformers/fold_1_transformers.pkl": {
-      "bytes": 2491542,
-      "sha256_16": "5b7df2956da4469b"
+      "bytes": 2491537,
+      "sha256_16": "78f69a150c6711f9"
     },
     "transformers/fold_2_transformers.pkl": {
-      "bytes": 2491542,
-      "sha256_16": "f6b442743dad18ca"
+      "bytes": 2491537,
+      "sha256_16": "13bd6e660ddc9fb6"
     },
     "transformers/fold_3_transformers.pkl": {
-      "bytes": 2491542,
-      "sha256_16": "054b75862a0a186b"
+      "bytes": 2491537,
+      "sha256_16": "d46c327adaf285e8"
     },
     "transformers/fold_4_transformers.pkl": {
-      "bytes": 2491542,
-      "sha256_16": "797411ffd7c48827"
+      "bytes": 2491537,
+      "sha256_16": "52ab3e11e7d921c3"
     },
     "weights/clustered_branch_1dcnn/fold_0_best.pt": {
-      "bytes": 705768,
-      "sha256_16": "9b483f15d06a8a34"
+      "bytes": 705576,
+      "sha256_16": "7e7aff8fc5081bfe"
     },
     "weights/clustered_branch_1dcnn/fold_1_best.pt": {
-      "bytes": 705768,
-      "sha256_16": "35427bf2b59854ac"
+      "bytes": 705576,
+      "sha256_16": "e2b28b15d981a7b3"
     },
     "weights/clustered_branch_1dcnn/fold_2_best.pt": {
-      "bytes": 705768,
-      "sha256_16": "d5320be776d13e3a"
+      "bytes": 705576,
+      "sha256_16": "5cd207ceae79ce57"
     },
     "weights/clustered_branch_1dcnn/fold_3_best.pt": {
-      "bytes": 705768,
-      "sha256_16": "f8f4c2b9a008460a"
+      "bytes": 705576,
+      "sha256_16": "e1914c9da69f6dff"
     },
     "weights/clustered_branch_1dcnn/fold_4_best.pt": {
-      "bytes": 705768,
-      "sha256_16": "ae828c85ee9736a3"
+      "bytes": 705576,
+      "sha256_16": "086594d99bfd664d"
     },
     "weights/deepinsight_2dcnn/fold_0_best.pt": {
       "bytes": 6686205,
-      "sha256_16": "39df92928ccd9302"
+      "sha256_16": "d8aa18d2c5645b87"
     },
     "weights/deepinsight_2dcnn/fold_1_best.pt": {
       "bytes": 6686205,
-      "sha256_16": "1edd9f5e14d2d3ab"
+      "sha256_16": "22447feb82f9ae47"
     },
     "weights/deepinsight_2dcnn/fold_2_best.pt": {
       "bytes": 6686205,
-      "sha256_16": "be357be465099fa7"
+      "sha256_16": "6c68395ac4a5e8ce"
     },
     "weights/deepinsight_2dcnn/fold_3_best.pt": {
       "bytes": 6686205,
-      "sha256_16": "5aee1a1b1a9b16d8"
+      "sha256_16": "3faf9f01aa83f9bb"
     },
     "weights/deepinsight_2dcnn/fold_4_best.pt": {
       "bytes": 6686205,
-      "sha256_16": "ff93de927d9e3e3c"
+      "sha256_16": "e4f9d2ba2203a2c4"
     },
     "weights/direct_1dcnn/fold_0_best.pt": {
       "bytes": 259166,
-      "sha256_16": "87ec581c2b898344"
+      "sha256_16": "54d33f8f92219b9a"
     },
     "weights/direct_1dcnn/fold_1_best.pt": {
       "bytes": 259166,
-      "sha256_16": "252b10a0ab00e197"
+      "sha256_16": "7ae16540f7925c35"
     },
     "weights/direct_1dcnn/fold_2_best.pt": {
       "bytes": 259166,
-      "sha256_16": "66e2f83f86d46b5b"
+      "sha256_16": "1ba17776516d0aa2"
     },
     "weights/direct_1dcnn/fold_3_best.pt": {
       "bytes": 259166,
-      "sha256_16": "78ad142e3166941e"
+      "sha256_16": "7520b29eec211403"
     },
     "weights/direct_1dcnn/fold_4_best.pt": {
       "bytes": 259166,
-      "sha256_16": "8a02b893facf321a"
+      "sha256_16": "c80a82ac75a11a93"
     },
     "weights/lr/fold_0_best.pt": {
       "bytes": 788517,
-      "sha256_16": "a474d4f4ad7f7cda"
+      "sha256_16": "d32dd7d0b7b3b37e"
     },
     "weights/lr/fold_1_best.pt": {
       "bytes": 788517,
-      "sha256_16": "99283627226c9fb0"
+      "sha256_16": "ec40b9863e6e0507"
     },
     "weights/lr/fold_2_best.pt": {
       "bytes": 788517,
-      "sha256_16": "8b327323fed38d00"
+      "sha256_16": "e4be03efb552e082"
     },
     "weights/lr/fold_3_best.pt": {
       "bytes": 788517,
-      "sha256_16": "e05f951cf7a4d95c"
+      "sha256_16": "3c88437800b42807"
     },
     "weights/lr/fold_4_best.pt": {
       "bytes": 788517,
-      "sha256_16": "9bfe7bf6d4369ef8"
+      "sha256_16": "ee54b32f80cf93c2"
     },
     "weights/mlp/fold_0_best.pt": {
       "bytes": 1739925,
-      "sha256_16": "612e4ab7622beef5"
+      "sha256_16": "e124174f9ef898a5"
     },
     "weights/mlp/fold_1_best.pt": {
       "bytes": 1739925,
-      "sha256_16": "eef2e18e1b73edc5"
+      "sha256_16": "67362ae2c916534c"
     },
     "weights/mlp/fold_2_best.pt": {
       "bytes": 1739925,
-      "sha256_16": "24075963ecfe8442"
+      "sha256_16": "4f6237208540cf15"
     },
     "weights/mlp/fold_3_best.pt": {
       "bytes": 1739925,
-      "sha256_16": "bbc0ab2c72b995d7"
+      "sha256_16": "9790447ecbacdd54"
     },
     "weights/mlp/fold_4_best.pt": {
       "bytes": 1739925,
-      "sha256_16": "19b8787ec18b4385"
+      "sha256_16": "170da2f9516ed9e7"
     },
     "weights/proj_1dcnn/fold_0_best.pt": {
       "bytes": 4338398,
-      "sha256_16": "63b7f26c1c764759"
+      "sha256_16": "aaf0775504969f13"
     },
     "weights/proj_1dcnn/fold_1_best.pt": {
       "bytes": 4338398,
-      "sha256_16": "b50d142c508acb7e"
+      "sha256_16": "9b61391a2a918921"
     },
     "weights/proj_1dcnn/fold_2_best.pt": {
       "bytes": 4338398,
-      "sha256_16": "d94eb5222e94d62f"
+      "sha256_16": "a1a7ae2a4244aebe"
     },
     "weights/proj_1dcnn/fold_3_best.pt": {
       "bytes": 4338398,
-      "sha256_16": "0c5e641985835317"
+      "sha256_16": "9662f43410d0dd8f"
     },
     "weights/proj_1dcnn/fold_4_best.pt": {
       "bytes": 4338398,
-      "sha256_16": "1fe3f454b9cadbea"
+      "sha256_16": "2c3d56d69fd4716b"
     },
     "weights/res_mlp/fold_0_best.pt": {
-      "bytes": 21663589,
-      "sha256_16": "e6b26c5aa23a0562"
+      "bytes": 21348069,
+      "sha256_16": "d9ba30f527b5aa95"
     },
     "weights/res_mlp/fold_1_best.pt": {
-      "bytes": 21663589,
-      "sha256_16": "a15072db5361fb1f"
+      "bytes": 21348069,
+      "sha256_16": "b8d1401e14194e72"
     },
     "weights/res_mlp/fold_2_best.pt": {
-      "bytes": 21663589,
-      "sha256_16": "ce0aebab1cf19a9b"
+      "bytes": 21348069,
+      "sha256_16": "0d4c06cc60511224"
     },
     "weights/res_mlp/fold_3_best.pt": {
-      "bytes": 21663589,
-      "sha256_16": "ab164748e94ab48f"
+      "bytes": 21348069,
+      "sha256_16": "abba4971987d8d70"
     },
     "weights/res_mlp/fold_4_best.pt": {
-      "bytes": 21663589,
-      "sha256_16": "d21a30cdb3c3feaf"
+      "bytes": 21348069,
+      "sha256_16": "0fd3961ccd33d368"
     }
   },
-  "note": "4+1 用评分折早停，OOF 为乐观上界；不可与 3 折主结果混比。test_*.npy 的 ctl 行已置 0；OOF 行序 = folds_drug_group.csv；test 行序 = sample_submission.csv。"
+  "note": "E 是混合/有泄露划分，4+1 用评分折早停，OOF 为双重乐观上界；不可与 drug_group/D+/3 折主结果混比。test_*.npy 的 ctl 行已置 0；OOF 行序 = folds_E.csv；test 行序 = sample_submission.csv。"
 }

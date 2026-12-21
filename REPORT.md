@@ -21,7 +21,8 @@
    - [五折数据量加权与损失函数对照](#85-五折数据量加权与损失函数对照)
    - [Muon 优化器对照（3 折 vs 4+1 协议）](#86-muon-优化器对照3-折-vs-41-协议)
    - [最终基模 HANDOFF 版本（3 折对照版）](#87-最终基模-handoff-版本3-折对照版最佳参数--953-维--0001-标签平滑)
-   - [最终协议更新：4+1 + drug_group 的 HANDOFF 版本](#88-最终协议更新41--drug_group-的-handoff-版本)
+   - [最终协议更新（4+1 + drug_group，v2）](#88-最终协议更新41--drug_group-的-handoff-版本)
+   - [最终协议更新（E + 4+1，v3）](#89-最终协议更新e--41v3handoff-覆盖版)
 9. [主动学习模拟](#9-主动学习模拟)
 10. [集成分析](#10-集成分析)
 11. [Benchmark 体系](#11-benchmark-体系)
@@ -1328,9 +1329,11 @@ class Direct1DCNN(nn.Module):
 
 **复现。** `python src/train_final_handoff.py --models all --config-set final --smoothing 0.001 --out-dir results/final_handoff --handoff-dir handoff/base_models`；`python tools/check_final_effects.py`。完整记录见 `FINAL_HANDOFF.md`、`handoff/base_models/README.md`，汇总在 `results/final_handoff/`。
 
-### 8.8 最终协议更新：4+1 + drug_group 的 HANDOFF 版本
+### 8.8 最终协议更新（4+1 + drug_group，v2）
 
-**协议与选择。** 最终协议改为 **4+1 + `drug_group`**：每轮 `fit` 4 折（80%），`val+test` 1 折；早停、最佳 epoch、打分都用这一折。每模型比较 4 个候选并按 206 列 OOF 选最佳：
+> **2026-12-21 再次更新**：最终协议已改为 **E + 4+1**，见 §8.9；本节保留 4+1 + drug_group 版本作为历史对照，其权重在标签 `final-handoff-v2-4plus1`。
+
+**协议与选择。** 协议为 **4+1 + `drug_group`**：每轮 `fit` 4 折（80%），`val+test` 1 折；早停、最佳 epoch、打分都用这一折。每模型比较 4 个候选并按 206 列 OOF 选最佳：
 
 | 模型 | `adamw_953_sm` | `muon_953_sm` | `adamw_876` | `muon_876` | 选中 |
 |---|---:|---:|---:|---:|---|
@@ -1374,6 +1377,56 @@ class Direct1DCNN(nn.Module):
 **HANDOFF 包。** `handoff/base_models/` 已覆盖为 4+1 版本：35 个权重（约 172.5 MiB）+ 5 个 transformers（约 11.9 MiB）+ `best_config.json`（每模型 4 候选分数与最终选择）+ `configs.json` + `inference.py` + `summary.csv` + `manifest.json` + `README.md`；OOF/test 数组约 300 MB 本地保留并 gitignore。`inference.py` 已验证 7 个模型与 `test_<model>.npy` 最大绝对差为 0。完整记录见 `FINAL_HANDOFF.md` 与 `handoff/base_models/README.md`。
 
 **复现。** `python src/train_final_handoff.py --protocol valtest --optimizer adamw|muon --models all --config-set final --smoothing 0.001 ...`；`python tools/build_final_4plus1_handoff.py`；`python handoff/base_models/inference.py`。
+
+### 8.9 最终协议更新（E + 4+1，v3）：HANDOFF 覆盖版
+
+**协议与 E 划分。** 最终协议改为 **E 划分 + 4+1**：E 是混合划分（3,280 个小药物整组；8 个大药物按记录摊到 5 折；记录级 fit 同药重叠 7.60%、训练池 9.67%；阳性级 fit 13.08%、训练池 17.92%；10/206 标签受影响）；4+1 用 4 折训练（80%）、1 折同时做验证+测试。E 的 953 维特征按 E 的 4 折 fit 重新拟合（`results/features_E`），不能复用 drug_group 缓存。每模型比较 4 个候选：AdamW/Muon ×（953 `base_pca_stats`+0.001 平滑 / 876 `base` 无平滑）。
+
+**候选与选择（E + 4+1，206 OOF）：**
+
+| 模型 | `adamw_953_sm` | `muon_953_sm` | `adamw_876` | `muon_876` | 选中 |
+|---|---:|---:|---:|---:|---|
+| `lr` | **0.021496** | 0.023363 | 0.021544 | 0.023455 | `adamw_953_sm` |
+| `mlp` | **0.017847** | 0.018173 | 0.017886 | 0.018828 | `adamw_953_sm` |
+| `res_mlp` | 0.018009 | 0.020060 | **0.017998** | 0.020189 | `adamw_876` |
+| `proj_1dcnn` | 0.017968 | **0.017942** | 0.017986 | 0.017944 | `muon_953_sm` |
+| `direct_1dcnn` | 0.020145 | **0.019121** | 0.020112 | 0.019477 | `muon_953_sm` |
+| `clustered_branch_1dcnn` | **0.017961** | 0.018107 | 0.020690 | 0.019533 | `adamw_953_sm` |
+| `deepinsight_2dcnn` | **0.017874** | 0.018142 | 0.018476 | 0.018854 | `adamw_953_sm` |
+
+- 6/7 模型选中 953+0.001；只有 `res_mlp` 选中旧 876（0.017998 vs 0.018009，差 1.1e-5）。
+- 优化器：AdamW 5 个（`lr`、`mlp`、`res_mlp`、`clustered`、`deepinsight`），Muon 2 个（`proj`、`direct`）。
+
+**最终结果（E + 4+1）：**
+
+| 模型 | 优化器 | 特征 | 平滑 | 最终 206 | 最终 203 |
+|---|---|---|---:|---:|---:|
+| `mlp` | AdamW | 953 | 0.001 | **0.017847** | 0.017848 |
+| `deepinsight_2dcnn` | AdamW | 953 | 0.001 | **0.017874** | 0.017833 |
+| `proj_1dcnn` | Muon | 953 | 0.001 | **0.017942** | 0.017868 |
+| `clustered_branch_1dcnn` | AdamW | 953 | 0.001 | **0.017961** | 0.017919 |
+| `res_mlp` | AdamW | 876 | 0.000 | **0.017998** | 0.017991 |
+| `direct_1dcnn` | Muon | 953 | 0.001 | **0.019121** | 0.018951 |
+| `lr` | AdamW | 953 | 0.001 | **0.021496** | 0.021450 |
+| **均值** | — | — | — | **0.018606** | **0.018552** |
+
+**同口径对比：**
+
+| 版本 | 均值 206 | 说明 |
+|---|---:|---|
+| E + 3 折（876，无平滑） | 0.020562 | 3 折 E |
+| E + 4+1 AdamW 876 | 0.019242 | 4+1 基线 |
+| E + 4+1 Muon 876 | 0.019754 | 4+1 基线 |
+| E + 4+1 AdamW 953+0.001 | 0.018757 | 仅换特征/平滑 |
+| E + 4+1 Muon 953+0.001 | 0.019273 | Muon 版本 |
+| **E + 4+1 最终（按模型选）** | **0.018606** | 本交付包 |
+
+- E + 4+1 最终比 E + 4+1 AdamW 876 低 **0.000636**（特征/平滑约 0.000485，优化器选择约 0.000151）；比 E + 3 折低 0.001956，但包含 4+1 乐观 + 特征/平滑/优化器选择，不能当纯模型提升。
+- **口径警告**：E 有同药重叠（7.60% 记录级 / 13.08% 阳性级），4+1 又用评分折早停；本包 OOF 是**双重乐观上界**，不能与 `drug_group` / D+ / 3 折主结果混比；每模型选最佳候选也在同一 OOF 上完成。
+
+**HANDOFF 包。** `handoff/base_models/` 已覆盖为 E + 4+1 版本：35 个权重（约 172.5 MiB）+ 5 个 E transformers（约 11.9 MiB）+ `feature_manifest.json`（E 特征 fit 记录）+ `best_config.json`（每模型 4 候选分数与选择）+ `configs.json` + `inference.py`（读取 `manifest.json` 的 `features_dir=results/features_E`）+ `summary.csv` + `manifest.json` + `README.md`；OOF/test 数组约 300 MB 本地保留并 gitignore。`inference.py` 已验证 7 个模型与 `test_<model>.npy` 最大绝对差为 0。完整记录见 `FINAL_HANDOFF.md` 与 `handoff/base_models/README.md`。
+
+**复现。** `python src/build_features_e.py`；`python src/train_final_handoff.py --protocol valtest --optimizer adamw|muon --models all --config-set final --smoothing 0.001 --folds-file "MoA_CV_v1_seed42(1)/folds_E.csv" --features-dir results/features_E --eval-split E ...`；`python tools/build_final_e_handoff.py`；`python handoff/base_models/inference.py`。
 
 ---
 

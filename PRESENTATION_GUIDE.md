@@ -236,7 +236,16 @@ A：① 对推荐配置做 3 种子 + 嵌套 CV；② 若要用 80% 训练数据
 
 > **2026-12-21 更新**：最终协议已改为 **4+1 + `drug_group`**，`handoff/base_models/` 已覆盖为 4+1 版本。下面先给最新版，3 折版本作为历史对照保留。
 
-### 最新：4+1 + drug_group 最终版
+### 最新：E + 4+1 最终版（v3，2026-12-21）
+
+- **做了什么**：在 E 划分 + 4+1 下，每模型比较 4 个候选（AdamW/Muon × 953 `base_pca_stats`+0.001 平滑 / 876 `base` 无平滑），按 206 OOF 选最佳；E 的 953 特征按 E 的 4 折 fit 重新拟合（`results/features_E`）；新训 AdamW/Muon 各 7 模型 × 5 折（共 70 次训练）。
+- **结果**：**6/7 模型选中 953+0.001**（仅 `res_mlp` 选中旧 876，0.017998 vs 0.018009）；优化器 AdamW 5 个（`lr`/`mlp`/`res_mlp`/`clustered`/`deepinsight`）、Muon 2 个（`proj`/`direct`）。平均 206 **0.018606**、203 0.018552；最低 `mlp` 0.017847、`deepinsight` 0.017874、`proj` 0.017942、`clustered` 0.017961、`res` 0.017998、`direct` 0.019121、`lr` 0.021496。
+- **同口径对比**：E + 4+1 AdamW 876 **0.019242** → E + 4+1 AdamW 953 **0.018757** → E + 4+1 最终 **0.018606**（比 876 低 0.000636）。
+- **口径**：E 是混合划分（7.60% 记录级 / 13.08% 阳性级同药重叠；10/206 标签），4+1 又用评分折早停，是**双重乐观上界**；不能与 `drug_group` / D+ / 3 折主结果混比。
+- **交付**：`handoff/base_models/`（35 权重 + 5 E transformers + `feature_manifest.json` + `best_config.json` + `inference.py`）；`inference.py` 读取 `features_dir=results/features_E`，复现测试预测误差 0；标签 `final-handoff-v3-E-4plus1`。
+- **一句话**：E + 4+1 把平均分压到 0.018606，但这是“E 混合 + 同折早停 + 同 OOF 选候选”的三重乐观结果；它回答的是“在 E 口径下选最佳配置”，不是无偏主结果。
+
+### 历史：4+1 + drug_group 最终版（v2，2026-12-21 凌晨）
 
 - **做了什么**：在 4+1 + `drug_group` 下，每模型比较 4 个候选（AdamW/Muon × 953 `base_pca_stats`+0.001 平滑 / 876 `base` 无平滑），按 206 OOF 选最佳；新训 AdamW/Muon 各 7 模型 × 5 折（共 70 次训练）。
 - **结果**：**7/7 模型都选中 953 维 + 0.001 平滑**；优化器 AdamW 4 个（`lr`/`mlp`/`res_mlp`/`deepinsight`）、Muon 3 个（`proj`/`direct`/`clustered`）。平均 206 **0.020901**、203 0.019765；最低 `res_mlp` 0.020097、`deepinsight` 0.020099、`clustered` 0.020287、`proj` 0.020391。

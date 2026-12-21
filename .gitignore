@@ -86,5 +86,9 @@ results/final_handoff_res_base/*/
 results/final_4plus1/*/*/
 results/final_4plus1_quick/
 results/final_4plus1_quick_muon/
+results/features_E/
+results/transformers_E/
+results/final_E/*/*/
+results/final_E_quick/
 handoff/base_models/*.npy
 handoff/base_models/predictions/

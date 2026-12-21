@@ -146,6 +146,15 @@ def build_cfg(model: str, config_set: str, epochs_override=None, patience_overri
     return common.TrainConfig(**params)
 
 
+def load_components(features_dir: Path, round_id: int, split: str) -> dict[str, np.ndarray]:
+    """Read cached feature components for one round from a custom directory."""
+    path = Path(features_dir) / f"round_{round_id}_{split}.npz"
+    if not path.is_file():
+        raise FileNotFoundError(f"missing feature cache {path}")
+    with np.load(path, allow_pickle=False) as data:
+        return {k: data[k] for k in data.files}
+
+
 def build_feature_matrices(comps: dict, model: str) -> np.ndarray:
     """Return the 953-dim feature matrix for one fold and one model.
 
@@ -218,8 +227,8 @@ def run_model(
         if not (fit_mask.any() and int_mask.any() and out_mask.any()):
             raise ValueError(f"round_{k} has empty role")
 
-        tr_comps = common.load_round_components(k, "trt")
-        te_comps = common.load_round_components(k, "test")
+        tr_comps = load_components(args.features_dir, k, "trt")
+        te_comps = load_components(args.features_dir, k, "test")
         X_all = build_feature_matrices(tr_comps, model_name)
         X_test = build_feature_matrices(te_comps, model_name)
         if X_all.shape != (n_trt, N_FEATURES) or X_test.shape != (n_test, N_FEATURES):
@@ -457,7 +466,7 @@ def run_model(
     return metrics
 
 
-def write_summary(out_base: Path, models: list[str], data: dict) -> pd.DataFrame | None:
+def write_summary(out_base: Path, models: list[str], data: dict, eval_split: str = "drug_group") -> pd.DataFrame | None:
     y = data["y"]
     keep = base.dominant_keep_mask(data["folds"], y)
     rows = []
@@ -496,10 +505,10 @@ def write_summary(out_base: Path, models: list[str], data: dict) -> pd.DataFrame
     if protocol == "valtest":
         old = pd.read_csv(ROOT / "results" / "valtest_sweep" / "oof_losses_valtest.csv")
         old = old[["model", "split", "oof_logloss_206", "oof_logloss_203_excl_dominant"]]
-        old = old[old["split"] == "drug_group"]
+        old = old[old["split"] == eval_split]
     else:
         old = pd.read_csv(ROOT / "results" / "split_sweep" / "oof_losses_21.csv")
-        old = old[old["split"] == "drug_group"][["model", "oof_logloss_206", "oof_logloss_203_excl_dominant"]]
+        old = old[old["split"] == eval_split][["model", "oof_logloss_206", "oof_logloss_203_excl_dominant"]]
     old = old.rename(columns={"oof_logloss_206": "base_oof206", "oof_logloss_203_excl_dominant": "base_oof203"})
     merged = df.merge(old, on="model", how="left")
     merged["delta_vs_base_206"] = merged["oof_logloss_206"] - merged["base_oof206"]
@@ -510,7 +519,7 @@ def write_summary(out_base: Path, models: list[str], data: dict) -> pd.DataFrame
         pivot = df.pivot(index="model", columns="feature_config", values=col)
         pivot.to_csv(out_base / f"pivot_{tag}.csv")
 
-    print(f"\n=== final handoff ({protocol}) vs matching AdamW baseline (drug_group) ===")
+    print(f"\n=== final handoff ({protocol}, {eval_split}) vs matching AdamW baseline ===")
     print(
         merged[
             ["model", "base_oof206", "oof_logloss_206", "delta_vs_base_206",
@@ -705,6 +714,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--muon-scope", default="all", choices=("all", "hidden"))
     parser.add_argument("--skip-handoff", action="store_true")
     parser.add_argument("--summarize-only", action="store_true")
+    parser.add_argument("--folds-file", default="data/processed/folds_drug_group.csv")
+    parser.add_argument("--features-dir", default="results/features")
+    parser.add_argument("--eval-split", default="drug_group", help="Baseline split for summary comparison: drug_group / Dplus / E")
     args = parser.parse_args(argv)
 
     args.rounds = sorted(set(int(x.strip()) for x in args.rounds.split(",") if x.strip()))
@@ -733,10 +745,18 @@ def main(argv: list[str] | None = None) -> int:
     handoff_dir = Path(args.handoff_dir)
     if not handoff_dir.is_absolute():
         handoff_dir = ROOT / handoff_dir
+    folds_file = Path(args.folds_file)
+    if not folds_file.is_absolute():
+        folds_file = ROOT / folds_file
+    features_dir = Path(args.features_dir)
+    if not features_dir.is_absolute():
+        features_dir = ROOT / features_dir
+    args.features_dir = features_dir
+    args.folds_file = folds_file
 
-    data = ep.load_extra_data(folds_file=ROOT / "data" / "processed" / "folds_drug_group.csv")
+    data = ep.load_extra_data(folds_file=folds_file)
     if args.summarize_only:
-        merged = write_summary(out_base, model_names, data)
+        merged = write_summary(out_base, model_names, data, eval_split=args.eval_split)
         if merged is not None and not args.skip_handoff:
             export_handoff(out_base, handoff_dir, model_names, merged, data)
         return 0
@@ -745,14 +765,15 @@ def main(argv: list[str] | None = None) -> int:
     log(
         f"final-handoff models={model_names} protocol={args.protocol} optimizer={args.optimizer} "
         f"config_set={args.config_set} feature_config={FEATURE_CONFIG} n_features={N_FEATURES} "
-        f"smoothing={args.smoothing} rounds={args.rounds} seed={args.seed} out={out_base}"
+        f"smoothing={args.smoothing} rounds={args.rounds} seed={args.seed} "
+        f"folds={folds_file} features={features_dir} out={out_base}"
     )
     for model_name in model_names:
         t0 = time.time()
         run_model(model_name, data, out_base, device, args)
         log(f"finished {model_name} in {time.time() - t0:.1f}s")
 
-    merged = write_summary(out_base, model_names, data)
+    merged = write_summary(out_base, model_names, data, eval_split=args.eval_split)
     if merged is not None and not args.skip_handoff and args.rounds == [0, 1, 2, 3, 4]:
         export_handoff(out_base, handoff_dir, model_names, merged, data)
     return 0

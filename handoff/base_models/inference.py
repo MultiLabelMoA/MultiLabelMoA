@@ -37,6 +37,7 @@ import common  # noqa: E402
 import models  # noqa: E402
 import train_split_sweep as base  # noqa: E402
 from extra_models import ClusteredBranch1DCNN, DeepInsight2DCNN  # noqa: E402
+from train_final_handoff import load_components  # noqa: E402
 
 N_SCORED = common.N_SCORED
 MODELS = ["lr", "mlp", "res_mlp", "proj_1dcnn", "direct_1dcnn",
@@ -99,9 +100,11 @@ def main(argv: list[str] | None = None) -> int:
 
     out_dir = HERE / "predictions"
     out_dir.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
+    features_dir = ROOT / manifest.get("features_dir", "results/features")
     test_is_trt = np.load(HERE / "test_is_trt.npy").astype(bool)
     test_sig_id = np.load(HERE / "test_sig_id.npy").astype(str)
-    verification: dict = {"models": {}, "device": str(device)}
+    verification: dict = {"models": {}, "device": str(device), "features_dir": str(features_dir.relative_to(ROOT))}
 
     preds: dict[str, np.ndarray] = {}
     for m in model_names:
@@ -112,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
             model = build_model_from_checkpoint(ck)
             model.load_state_dict(ck["state_dict"])
             model = model.to(device).eval()
-            te = common.load_round_components(k, "test")
+            te = load_components(features_dir, k, "test")
             X = build_features(te, m, checkpoint_feature_config(ck))
             with torch.no_grad():
                 logits = common.predict_logits(model, torch.as_tensor(X, device=device))

@@ -1,18 +1,18 @@
 {
   "model": "res_mlp",
   "protocol": "valtest_4train_1val_test",
-  "candidate": "adamw_953_sm",
+  "candidate": "adamw_876",
   "optimizer": "adamw",
-  "feature_config": "base_pca_stats",
-  "n_features": 953,
-  "smoothing": 0.001,
-  "config_set": "final",
-  "oof_logloss": 0.020096780764936945,
-  "oof_logloss_excl_dominant": 0.019145169445507756,
-  "fold_mean": 0.020096806422963957,
-  "fold_std": 0.0008413359975407285,
-  "n_params": 5401806,
-  "total_seconds": 33.01,
+  "feature_config": "base",
+  "n_features": 876,
+  "smoothing": 0.0,
+  "config_set": "baseline",
+  "oof_logloss": 0.017998305411385716,
+  "oof_logloss_excl_dominant": 0.017991281082845586,
+  "fold_mean": 0.017996704228430083,
+  "fold_std": 0.00036255330978992786,
+  "n_params": 5322958,
+  "total_seconds": 26.87,
   "train_config": {
     "epochs": 80,
     "batch_size": 512,
@@ -29,25 +29,25 @@
   },
   "model_config": {
     "architecture": "res_mlp",
-    "n_features": 953
+    "n_features": 876
   },
   "muon": null,
   "candidate_scores": {
-    "adamw_953_sm": {
-      "oof_logloss_206": 0.020096780764936945,
-      "oof_logloss_203": 0.019145169445507756
-    },
     "adamw_876": {
-      "oof_logloss_206": 0.02021131704471715,
-      "oof_logloss_203": 0.01944268729640424
+      "oof_logloss_206": 0.017998305411385716,
+      "oof_logloss_203": 0.017991281082845586
+    },
+    "adamw_953_sm": {
+      "oof_logloss_206": 0.018008612801636147,
+      "oof_logloss_203": 0.018005617426124183
     },
     "muon_953_sm": {
-      "oof_logloss_206": 0.022386338607160307,
-      "oof_logloss_203": 0.02122349661251833
+      "oof_logloss_206": 0.020060061218111574,
+      "oof_logloss_203": 0.020044782902284078
     },
     "muon_876": {
-      "oof_logloss_206": 0.022542765364958514,
-      "oof_logloss_203": 0.02123797227359728
+      "oof_logloss_206": 0.020189060990454432,
+      "oof_logloss_203": 0.020100322822342535
     }
   }
 }
