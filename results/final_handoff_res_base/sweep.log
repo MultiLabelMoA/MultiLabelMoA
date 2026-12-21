@@ -1,0 +1,2 @@
+[22:43:04] final-handoff models=['res_mlp'] config_set=recommended feature_config=base_pca_stats n_features=953 smoothing=0.001 rounds=[0, 1, 2, 3, 4] seed=42 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\final_handoff_res_base
+[22:43:32] finished res_mlp in 27.8s

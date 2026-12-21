@@ -1,0 +1,63 @@
+{
+  "model": "mlp",
+  "protocol": "three_role",
+  "feature_config": "base_pca_stats",
+  "n_features": 953,
+  "smoothing": 0.001,
+  "config_set": "final",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 431054,
+  "oof_logloss": 0.021592178884609202,
+  "oof_logloss_excl_dominant": 0.019456585264025685,
+  "fold_mean": 0.021592359837619052,
+  "fold_std": 0.0020528821883932327,
+  "fold_logloss": [
+    0.02526338524283096,
+    0.0210394186679897,
+    0.01905974474923671,
+    0.021892891092828035,
+    0.02070635943520987
+  ],
+  "total_train_seconds": 33.28,
+  "total_infer_seconds": 0.12,
+  "total_seconds": 34.86,
+  "model_config": {
+    "architecture": "mlp",
+    "n_features": 953
+  },
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 256,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "n_fit_per_fold": [
+    13169,
+    13168,
+    13169,
+    13169,
+    13169
+  ],
+  "n_outer_per_fold": [
+    4389,
+    4390,
+    4390,
+    4389,
+    4390
+  ]
+}

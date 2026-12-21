@@ -1,0 +1,201 @@
+{
+  "lr": {
+    "train_config": {
+      "epochs": 150,
+      "batch_size": 512,
+      "lr": 0.03,
+      "weight_decay": 0.01,
+      "patience": 25,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "lr",
+      "n_features": 953
+    },
+    "n_features": 953,
+    "feature_config": "base_pca_stats",
+    "smoothing": 0.001,
+    "config_set": "final"
+  },
+  "mlp": {
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "mlp",
+      "n_features": 953
+    },
+    "n_features": 953,
+    "feature_config": "base_pca_stats",
+    "smoothing": 0.001,
+    "config_set": "final"
+  },
+  "res_mlp": {
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "res_mlp",
+      "n_features": 953
+    },
+    "n_features": 953,
+    "feature_config": "base_pca_stats",
+    "smoothing": 0.001,
+    "config_set": "final"
+  },
+  "proj_1dcnn": {
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "proj_1dcnn",
+      "n_features": 953
+    },
+    "n_features": 953,
+    "feature_config": "base_pca_stats",
+    "smoothing": 0.001,
+    "config_set": "final"
+  },
+  "direct_1dcnn": {
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "direct_1dcnn",
+      "n_features": 953
+    },
+    "n_features": 953,
+    "feature_config": "base_pca_stats",
+    "smoothing": 0.001,
+    "config_set": "final"
+  },
+  "clustered_branch_1dcnn": {
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "clustered_branch_1dcnn",
+      "n_g": 772,
+      "n_c": 100,
+      "n_cond": 81,
+      "g_channels": [
+        32,
+        64,
+        128
+      ],
+      "c_channels": [
+        16,
+        32
+      ],
+      "kernel_size": 5,
+      "dropout": 0.2,
+      "head_hidden": 256,
+      "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+    },
+    "n_features": 953,
+    "feature_config": "base_pca_stats",
+    "smoothing": 0.001,
+    "config_set": "final"
+  },
+  "deepinsight_2dcnn": {
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "deepinsight_2dcnn",
+      "n_features": 872,
+      "n_cond": 81,
+      "channels": [
+        32,
+        64,
+        128,
+        128
+      ],
+      "kernel_size": 5,
+      "dropout": 0.2,
+      "head_hidden": 256,
+      "img_size": 32,
+      "pca_components": 50,
+      "embed_method": "tsne",
+      "tsne_metric": "cosine",
+      "perplexity": 30.0,
+      "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+    },
+    "n_features": 953,
+    "feature_config": "base_pca_stats",
+    "smoothing": 0.001,
+    "config_set": "final"
+  }
+}

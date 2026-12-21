@@ -79,3 +79,8 @@ results/valtest_sweep_quick/
 results/muon_pilot/
 results/muon_quick/
 results/muon_quick_map/
+results/final_handoff_quick/
+results/final_handoff/*/
+results/final_handoff_baseline_check/*/
+results/final_handoff_res_base/*/
+handoff/base_models/*.npy

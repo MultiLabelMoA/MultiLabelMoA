@@ -1,0 +1,2 @@
+model,display_name,feature_config,n_features,smoothing,config_set,oof_logloss_206,oof_logloss_203_excl_dominant,fold_mean,fold_std,n_params,total_seconds,base_oof206,base_oof203,delta_vs_base_206,delta_vs_base_203
+res_mlp,ResMLP,base_pca_stats,953,0.001,recommended,0.02133378125929785,0.01944299922943704,0.021333926229016725,0.001542216909115625,5401806,26.42,0.02169725605041083,0.019468886373022635,-0.00036347479111297973,-2.5887143585593547e-05

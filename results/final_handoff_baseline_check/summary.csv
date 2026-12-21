@@ -1,0 +1,2 @@
+model,display_name,feature_config,n_features,smoothing,config_set,oof_logloss_206,oof_logloss_203_excl_dominant,fold_mean,fold_std,n_params,total_seconds
+deepinsight_2dcnn,deepinsight_2dcnn,base_pca_stats,953,0.001,baseline,0.021474127424567908,0.018979988603789775,0.02147434649630305,0.0025628573494077987,347822,140.97

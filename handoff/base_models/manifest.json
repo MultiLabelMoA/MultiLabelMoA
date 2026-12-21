@@ -1,0 +1,161 @@
+{
+  "created": "2026-12-20 23:14:17",
+  "version": "final-base-handoff-v1",
+  "protocol": "three_role (fit 3 / internal_val 1 / outer_val 1)",
+  "folds": "data/processed/folds_drug_group.csv",
+  "feature_config": "base_pca_stats",
+  "n_features": 953,
+  "label_smoothing": 0.001,
+  "config_set": "final",
+  "n_trt": 21948,
+  "n_test": 3982,
+  "n_test_trt": 3624,
+  "n_labels": 206,
+  "models": [
+    "lr",
+    "mlp",
+    "res_mlp",
+    "proj_1dcnn",
+    "direct_1dcnn",
+    "clustered_branch_1dcnn",
+    "deepinsight_2dcnn"
+  ],
+  "stack_order": [
+    "lr",
+    "mlp",
+    "res_mlp",
+    "proj_1dcnn",
+    "direct_1dcnn",
+    "clustered_branch_1dcnn",
+    "deepinsight_2dcnn"
+  ],
+  "oof_stack_shape": [
+    7,
+    21948,
+    206
+  ],
+  "test_stack_shape": [
+    7,
+    3982,
+    206
+  ],
+  "files": {
+    "configs.json": {
+      "bytes": 4677,
+      "sha256_16": "7d2965889090aaaa"
+    },
+    "fold_metrics.csv": {
+      "bytes": 3442,
+      "sha256_16": "21f8d75b6da510c4"
+    },
+    "metrics_clustered_branch_1dcnn.json": {
+      "bytes": 1542,
+      "sha256_16": "a71420acf1b67870"
+    },
+    "metrics_deepinsight_2dcnn.json": {
+      "bytes": 1616,
+      "sha256_16": "aa9be69005ec0eee"
+    },
+    "metrics_direct_1dcnn.json": {
+      "bytes": 1257,
+      "sha256_16": "acf141f1f45a37c9"
+    },
+    "metrics_lr.json": {
+      "bytes": 1230,
+      "sha256_16": "6cbbd82c02a211c3"
+    },
+    "metrics_mlp.json": {
+      "bytes": 1234,
+      "sha256_16": "7631f5e3345ca18a"
+    },
+    "metrics_proj_1dcnn.json": {
+      "bytes": 1252,
+      "sha256_16": "7ece68c54dc185e6"
+    },
+    "metrics_res_mlp.json": {
+      "bytes": 1244,
+      "sha256_16": "99abb82140fadc05"
+    },
+    "oof_clustered_branch_1dcnn.npy": {
+      "bytes": 18085280,
+      "sha256_16": "50f7638d68f74d03"
+    },
+    "oof_deepinsight_2dcnn.npy": {
+      "bytes": 18085280,
+      "sha256_16": "f289aa3735341e6c"
+    },
+    "oof_direct_1dcnn.npy": {
+      "bytes": 18085280,
+      "sha256_16": "e116d5e510a4e5d0"
+    },
+    "oof_lr.npy": {
+      "bytes": 18085280,
+      "sha256_16": "44446801226401ba"
+    },
+    "oof_mlp.npy": {
+      "bytes": 18085280,
+      "sha256_16": "a678e5824fb3a95e"
+    },
+    "oof_proj_1dcnn.npy": {
+      "bytes": 18085280,
+      "sha256_16": "19c4ebafff3fcaa5"
+    },
+    "oof_res_mlp.npy": {
+      "bytes": 18085280,
+      "sha256_16": "4e8441132cf20be3"
+    },
+    "oof_sig_id.npy": {
+      "bytes": 1053632,
+      "sha256_16": "926801a89e93b92e"
+    },
+    "oof_stack.npy": {
+      "bytes": 126596192,
+      "sha256_16": "d6969d2716ca46e1"
+    },
+    "summary.csv": {
+      "bytes": 1888,
+      "sha256_16": "ef177a2c6ef0d818"
+    },
+    "test_clustered_branch_1dcnn.npy": {
+      "bytes": 3281296,
+      "sha256_16": "57d58fa58e81e02f"
+    },
+    "test_deepinsight_2dcnn.npy": {
+      "bytes": 3281296,
+      "sha256_16": "74ce3e86234b27b9"
+    },
+    "test_direct_1dcnn.npy": {
+      "bytes": 3281296,
+      "sha256_16": "628065ac04ee43b3"
+    },
+    "test_is_trt.npy": {
+      "bytes": 4110,
+      "sha256_16": "4bf8895849190940"
+    },
+    "test_lr.npy": {
+      "bytes": 3281296,
+      "sha256_16": "d12376fe704a90d1"
+    },
+    "test_mlp.npy": {
+      "bytes": 3281296,
+      "sha256_16": "d0a44806f07a5d7d"
+    },
+    "test_proj_1dcnn.npy": {
+      "bytes": 3281296,
+      "sha256_16": "a3d1d773e4d9abcd"
+    },
+    "test_res_mlp.npy": {
+      "bytes": 3281296,
+      "sha256_16": "209ce865fbffa0c9"
+    },
+    "test_sig_id.npy": {
+      "bytes": 191264,
+      "sha256_16": "11443117ffc3fd01"
+    },
+    "test_stack.npy": {
+      "bytes": 22968304,
+      "sha256_16": "fc7e68cbd7799066"
+    }
+  },
+  "note": "test_*.npy 的 ctl_vehicle 行已置 0；OOF 行序 = folds_drug_group.csv；test 行序 = sample_submission.csv。"
+}
