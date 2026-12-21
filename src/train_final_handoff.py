@@ -563,7 +563,8 @@ def export_handoff(out_base: Path, handoff_dir: Path, models: list[str], merged:
     }
     for m in models:
         entry = {
-            "selected": configs[m].get("config_set", "final"),
+            "selected": "final",
+            "config_set": configs[m].get("config_set", "final"),
             "train_config": configs[m]["train_config"],
             "model_config": configs[m]["model_config"],
             "weights": f"weights/{m}/fold_{{0..4}}_best.pt",
@@ -573,6 +574,7 @@ def export_handoff(out_base: Path, handoff_dir: Path, models: list[str], merged:
             r = cfg_check.loc[m]
             entry.update(
                 {
+                    "selected": "baseline" if str(r["selected"]) == "baseline" else "hpo_best",
                     "baseline_206": float(r["baseline_206"]),
                     "baseline_203": float(r["baseline_203"]),
                     "hpo_best_206": float(r["hpo_best_206"]),

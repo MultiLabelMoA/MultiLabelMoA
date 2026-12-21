@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-20 23:57:44",
+  "created": "2026-12-21 00:04:56",
   "version": "final-base-handoff-v1",
   "protocol": "three_role (fit 3 / internal_val 1 / outer_val 1)",
   "folds": "data/processed/folds_drug_group.csv",
@@ -43,8 +43,8 @@
   "n_transformers": 5,
   "files": {
     "best_config.json": {
-      "bytes": 7730,
-      "sha256_16": "0a77b471d318fef6"
+      "bytes": 7961,
+      "sha256_16": "3ba9311b9113709a"
     },
     "configs.json": {
       "bytes": 4677,
