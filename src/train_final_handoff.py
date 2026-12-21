@@ -55,6 +55,7 @@ import extra_preprocessing as ep
 import models
 import train_split_sweep as base
 from extra_models import ClusteredBranch1DCNN, DeepInsight2DCNN, count_parameters
+from muon import build_muon_optimizer
 from train_loss_experiments import WeightedSmoothedBCE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,10 +184,15 @@ def run_model(
     model_out.mkdir(parents=True, exist_ok=True)
     log = base.Logger(model_out / "run.log")
     cfg = build_cfg(model_name, args.config_set, args.epochs_override, args.patience_override)
+    if getattr(args, "weight_decay", None) is not None:
+        cfg.weight_decay = float(args.weight_decay)
+    muon_lr = float(args.muon_lr_map.get(model_name, args.muon_lr)) if getattr(args, "muon_lr_map", None) else args.muon_lr
     log(
-        f"final-handoff model={model_name} config_set={args.config_set} feature_config={FEATURE_CONFIG} "
+        f"final-handoff model={model_name} protocol={args.protocol} optimizer={args.optimizer} "
+        f"config_set={args.config_set} feature_config={FEATURE_CONFIG} "
         f"n_features={N_FEATURES} smoothing={args.smoothing} seed={args.seed} "
         f"lr={cfg.lr} wd={cfg.weight_decay} dropout={cfg.dropout} epochs={cfg.epochs} patience={cfg.patience}"
+        + (f" muon_lr={muon_lr} adam_lr={args.adam_lr}" if args.optimizer == "muon" else "")
     )
 
     oof = np.full((n_trt, N_SCORED), np.nan, dtype=np.float32)
@@ -200,9 +206,15 @@ def run_model(
 
     for k in args.rounds:
         role = folds[f"round_{k}"].to_numpy()
-        fit_mask = role == "fit"
-        int_mask = role == "internal_val"
-        out_mask = role == "outer_val"
+        if args.protocol == "three":
+            fit_mask = role == "fit"
+            int_mask = role == "internal_val"
+            out_mask = role == "outer_val"
+        else:
+            # 4+1: the held-out fold is used for both early stopping and scoring.
+            out_mask = folds["outer_fold"].to_numpy() == k
+            fit_mask = ~out_mask
+            int_mask = out_mask
         if not (fit_mask.any() and int_mask.any() and out_mask.any()):
             raise ValueError(f"round_{k} has empty role")
 
@@ -263,12 +275,25 @@ def run_model(
         n_params = count_parameters(model)
 
         loss_fn = WeightedSmoothedBCE(pos_weight=None, smoothing=args.smoothing).to(device)
+        optimizer = None
+        if args.optimizer == "muon":
+            optimizer = build_muon_optimizer(
+                model,
+                muon_lr=muon_lr,
+                adam_lr=args.adam_lr,
+                weight_decay=cfg.weight_decay,
+                momentum=args.momentum,
+                nesterov=args.nesterov,
+                ns_steps=args.ns_steps,
+                scope=args.muon_scope,
+            )
         t_train = time.time()
         model, hist, best_int, epochs_run = common.train_model(
             model,
             X_all[fit_mask], y[fit_mask],
             X_all[int_mask], y[int_mask],
-            cfg, device, n_eval_cols=N_SCORED, seed=args.seed, loss_fn=loss_fn,
+            cfg, device, n_eval_cols=N_SCORED, seed=args.seed,
+            loss_fn=loss_fn, optimizer=optimizer,
         )
         train_sec = time.time() - t_train
         total_train += train_sec
@@ -293,7 +318,8 @@ def run_model(
         torch.save(
             {
                 "model": model_name,
-                "protocol": "three_role",
+                "protocol": args.protocol,
+                "optimizer": args.optimizer,
                 "feature_config": FEATURE_CONFIG,
                 "n_features": N_FEATURES,
                 "smoothing": args.smoothing,
@@ -303,6 +329,11 @@ def run_model(
                 "state_dict": model.state_dict(),
                 "model_config": model_config,
                 "train_config": asdict(cfg),
+                "muon": {
+                    "muon_lr": muon_lr, "adam_lr": args.adam_lr,
+                    "momentum": args.momentum, "nesterov": args.nesterov,
+                    "ns_steps": args.ns_steps, "scope": args.muon_scope,
+                } if args.optimizer == "muon" else None,
             },
             model_out / f"fold_{k}_best.pt",
         )
@@ -346,7 +377,8 @@ def run_model(
     if not (full and oof_mask.all()):
         metrics = {
             "model": model_name,
-            "protocol": "three_role",
+            "protocol": args.protocol,
+            "optimizer": args.optimizer,
             "feature_config": FEATURE_CONFIG,
             "n_features": N_FEATURES,
             "smoothing": args.smoothing,
@@ -383,7 +415,8 @@ def run_model(
     fold_losses = [r["val_logloss"] for r in fold_rows]
     metrics = {
         "model": model_name,
-        "protocol": "three_role",
+        "protocol": args.protocol,
+        "optimizer": args.optimizer,
         "feature_config": FEATURE_CONFIG,
         "n_features": N_FEATURES,
         "smoothing": args.smoothing,
@@ -401,6 +434,11 @@ def run_model(
         "total_seconds": round(time.time() - t0, 2),
         "model_config": model_config,
         "train_config": asdict(cfg),
+        "muon": {
+            "muon_lr": muon_lr, "adam_lr": args.adam_lr,
+            "momentum": args.momentum, "nesterov": args.nesterov,
+            "ns_steps": args.ns_steps, "scope": args.muon_scope,
+        } if args.optimizer == "muon" else None,
         "n_fit_per_fold": [r["n_fit"] for r in fold_rows],
         "n_outer_per_fold": [r["n_outer"] for r in fold_rows],
     }
@@ -409,7 +447,7 @@ def run_model(
     )
     base.plot_histories(
         model_out / "training_curves.png", histories,
-        f"{model_name} · final handoff · 953d · smoothing={args.smoothing}",
+        f"{model_name} · final handoff · {args.protocol} · {args.optimizer} · 953d · smoothing={args.smoothing}",
     )
     log(
         f"DONE {model_name}: OOF={oof206:.6f} OOF203={oof203:.6f} "
@@ -433,6 +471,8 @@ def write_summary(out_base: Path, models: list[str], data: dict) -> pd.DataFrame
             {
                 "model": m,
                 "display_name": base.MODEL_DISPLAY[m],
+                "protocol": metrics.get("protocol", "three"),
+                "optimizer": metrics.get("optimizer", "adamw"),
                 "feature_config": FEATURE_CONFIG,
                 "n_features": N_FEATURES,
                 "smoothing": metrics["smoothing"],
@@ -451,9 +491,15 @@ def write_summary(out_base: Path, models: list[str], data: dict) -> pd.DataFrame
     df = pd.DataFrame(rows)
     df.to_csv(out_base / "summary.csv", index=False)
 
-    # Compare against the original locked 21-OOF (drug_group) and HPO recommended.
-    old = pd.read_csv(ROOT / "results" / "split_sweep" / "oof_losses_21.csv")
-    old = old[old["split"] == "drug_group"][["model", "oof_logloss_206", "oof_logloss_203_excl_dominant"]]
+    # Compare against the matching AdamW baseline (3-role or 4+1).
+    protocol = str(df["protocol"].iloc[0])
+    if protocol == "valtest":
+        old = pd.read_csv(ROOT / "results" / "valtest_sweep" / "oof_losses_valtest.csv")
+        old = old[["model", "split", "oof_logloss_206", "oof_logloss_203_excl_dominant"]]
+        old = old[old["split"] == "drug_group"]
+    else:
+        old = pd.read_csv(ROOT / "results" / "split_sweep" / "oof_losses_21.csv")
+        old = old[old["split"] == "drug_group"][["model", "oof_logloss_206", "oof_logloss_203_excl_dominant"]]
     old = old.rename(columns={"oof_logloss_206": "base_oof206", "oof_logloss_203_excl_dominant": "base_oof203"})
     merged = df.merge(old, on="model", how="left")
     merged["delta_vs_base_206"] = merged["oof_logloss_206"] - merged["base_oof206"]
@@ -464,7 +510,7 @@ def write_summary(out_base: Path, models: list[str], data: dict) -> pd.DataFrame
         pivot = df.pivot(index="model", columns="feature_config", values=col)
         pivot.to_csv(out_base / f"pivot_{tag}.csv")
 
-    print("\n=== final handoff vs original locked drug_group OOF ===")
+    print(f"\n=== final handoff ({protocol}) vs matching AdamW baseline (drug_group) ===")
     print(
         merged[
             ["model", "base_oof206", "oof_logloss_206", "delta_vs_base_206",
@@ -514,12 +560,15 @@ def export_handoff(out_base: Path, handoff_dir: Path, models: list[str], merged:
     for m in models:
         metrics = json.loads((out_base / m / "metrics.json").read_text(encoding="utf-8"))
         configs[m] = {
+            "protocol": metrics.get("protocol", "three"),
+            "optimizer": metrics.get("optimizer", "adamw"),
             "train_config": metrics["train_config"],
             "model_config": metrics["model_config"],
             "n_features": N_FEATURES,
             "feature_config": FEATURE_CONFIG,
             "smoothing": metrics["smoothing"],
             "config_set": metrics["config_set"],
+            "muon": metrics.get("muon"),
         }
     (handoff_dir / "configs.json").write_text(
         json.dumps(configs, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -546,9 +595,15 @@ def export_handoff(out_base: Path, handoff_dir: Path, models: list[str], merged:
     cfg_check_path = out_base / "config_check.csv"
     if cfg_check_path.is_file():
         cfg_check = pd.read_csv(cfg_check_path).set_index("model")
+    protocol = str(merged["protocol"].iloc[0]) if "protocol" in merged.columns else "three"
+    protocol_label = (
+        "valtest_4train_1val_test (fit 4 folds / val+test 1 fold)"
+        if protocol == "valtest"
+        else "three_role (fit 3 / internal_val 1 / outer_val 1)"
+    )
     best_config: dict = {
         "version": "final-base-handoff-v1",
-        "protocol": "three_role (fit 3 / internal_val 1 / outer_val 1)",
+        "protocol": protocol_label,
         "folds": "data/processed/folds_drug_group.csv",
         "feature_config": FEATURE_CONFIG,
         "n_features": N_FEATURES,
@@ -565,8 +620,10 @@ def export_handoff(out_base: Path, handoff_dir: Path, models: list[str], merged:
         entry = {
             "selected": "final",
             "config_set": configs[m].get("config_set", "final"),
+            "optimizer": configs[m].get("optimizer", "adamw"),
             "train_config": configs[m]["train_config"],
             "model_config": configs[m]["model_config"],
+            "muon": configs[m].get("muon"),
             "weights": f"weights/{m}/fold_{{0..4}}_best.pt",
             "transformers": "transformers/fold_{0..4}_transformers.pkl",
         }
@@ -600,7 +657,7 @@ def export_handoff(out_base: Path, handoff_dir: Path, models: list[str], merged:
     manifest = {
         "created": time.strftime("%Y-%m-%d %H:%M:%S"),
         "version": "final-base-handoff-v1",
-        "protocol": "three_role (fit 3 / internal_val 1 / outer_val 1)",
+        "protocol": protocol_label,
         "folds": "data/processed/folds_drug_group.csv",
         "feature_config": FEATURE_CONFIG,
         "n_features": N_FEATURES,
@@ -629,13 +686,23 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Final base-model handoff version")
     parser.add_argument("--models", default="all")
     parser.add_argument("--rounds", default="0,1,2,3,4")
+    parser.add_argument("--protocol", default="three", choices=("three", "valtest"))
+    parser.add_argument("--optimizer", default="adamw", choices=("adamw", "muon"))
     parser.add_argument("--config-set", default="best", choices=sorted(CONFIG_SETS))
     parser.add_argument("--smoothing", type=float, default=0.001)
+    parser.add_argument("--weight-decay", type=float, default=None, help="Optional weight-decay override (e.g. 0 for Muon)")
     parser.add_argument("--out-dir", default="results/final_handoff")
     parser.add_argument("--handoff-dir", default="handoff/base_models")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--epochs-override", type=int, default=None)
     parser.add_argument("--patience-override", type=int, default=None)
+    parser.add_argument("--muon-lr", type=float, default=0.02)
+    parser.add_argument("--muon-lr-map", default=None)
+    parser.add_argument("--adam-lr", type=float, default=1e-3)
+    parser.add_argument("--momentum", type=float, default=0.95)
+    parser.add_argument("--nesterov", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--ns-steps", type=int, default=5)
+    parser.add_argument("--muon-scope", default="all", choices=("all", "hidden"))
     parser.add_argument("--skip-handoff", action="store_true")
     parser.add_argument("--summarize-only", action="store_true")
     args = parser.parse_args(argv)
@@ -643,6 +710,15 @@ def main(argv: list[str] | None = None) -> int:
     args.rounds = sorted(set(int(x.strip()) for x in args.rounds.split(",") if x.strip()))
     if any(k < 0 or k > 4 for k in args.rounds):
         raise ValueError("rounds must be in 0..4")
+    raw_lr_map = args.muon_lr_map
+    args.muon_lr_map = {}
+    if raw_lr_map:
+        for item in raw_lr_map.split(","):
+            item = item.strip()
+            if not item:
+                continue
+            key, value = item.split(":", 1)
+            args.muon_lr_map[key.strip()] = float(value)
     if args.models == "all":
         model_names = ALL_MODELS
     else:
@@ -667,9 +743,9 @@ def main(argv: list[str] | None = None) -> int:
     device = base.get_device()
     log = base.Logger(out_base / "sweep.log")
     log(
-        f"final-handoff models={model_names} config_set={args.config_set} "
-        f"feature_config={FEATURE_CONFIG} n_features={N_FEATURES} smoothing={args.smoothing} "
-        f"rounds={args.rounds} seed={args.seed} out={out_base}"
+        f"final-handoff models={model_names} protocol={args.protocol} optimizer={args.optimizer} "
+        f"config_set={args.config_set} feature_config={FEATURE_CONFIG} n_features={N_FEATURES} "
+        f"smoothing={args.smoothing} rounds={args.rounds} seed={args.seed} out={out_base}"
     )
     for model_name in model_names:
         t0 = time.time()

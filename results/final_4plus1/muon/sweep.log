@@ -1,0 +1,8 @@
+[00:33:54] final-handoff models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] protocol=valtest optimizer=muon config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 rounds=[0, 1, 2, 3, 4] seed=42 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\final_4plus1\muon
+[00:35:25] finished lr in 91.9s
+[00:37:53] finished mlp in 147.9s
+[00:47:02] finished res_mlp in 548.4s
+[00:48:38] finished proj_1dcnn in 96.5s
+[00:58:41] finished direct_1dcnn in 602.7s
+[01:01:57] finished clustered_branch_1dcnn in 195.7s
+[01:04:43] finished deepinsight_2dcnn in 166.6s

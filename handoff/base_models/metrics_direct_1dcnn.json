@@ -1,42 +1,23 @@
 {
   "model": "direct_1dcnn",
-  "protocol": "three_role",
+  "protocol": "valtest_4train_1val_test",
+  "candidate": "muon_953_sm",
+  "optimizer": "muon",
   "feature_config": "base_pca_stats",
   "n_features": 953,
   "smoothing": 0.001,
   "config_set": "final",
-  "seed": 42,
-  "rounds": [
-    0,
-    1,
-    2,
-    3,
-    4
-  ],
+  "oof_logloss": 0.02136685896831607,
+  "oof_logloss_excl_dominant": 0.020139723646919763,
+  "fold_mean": 0.021366937990518482,
+  "fold_std": 0.0008594699304188514,
   "n_params": 62286,
-  "oof_logloss": 0.023147834066694437,
-  "oof_logloss_excl_dominant": 0.020651734220265762,
-  "fold_mean": 0.023148026117749347,
-  "fold_std": 0.0021345404644358954,
-  "fold_logloss": [
-    0.027190592993805017,
-    0.022257647322137503,
-    0.021274216093751054,
-    0.02332059579470816,
-    0.02169707838434501
-  ],
-  "total_train_seconds": 212.46,
-  "total_infer_seconds": 0.88,
-  "total_seconds": 214.82,
-  "model_config": {
-    "architecture": "direct_1dcnn",
-    "n_features": 953
-  },
+  "total_seconds": 601.3,
   "train_config": {
     "epochs": 80,
     "batch_size": 512,
     "lr": 0.001,
-    "weight_decay": 0.0001,
+    "weight_decay": 0.0,
     "patience": 10,
     "scheduler": "plateau",
     "dropout": 0.1,
@@ -46,18 +27,34 @@
     "proj_channels": 64,
     "proj_length": 16
   },
-  "n_fit_per_fold": [
-    13169,
-    13168,
-    13169,
-    13169,
-    13169
-  ],
-  "n_outer_per_fold": [
-    4389,
-    4390,
-    4390,
-    4389,
-    4390
-  ]
+  "model_config": {
+    "architecture": "direct_1dcnn",
+    "n_features": 953
+  },
+  "muon": {
+    "muon_lr": 0.005,
+    "adam_lr": 0.001,
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "scope": "all"
+  },
+  "candidate_scores": {
+    "muon_953_sm": {
+      "oof_logloss_206": 0.02136685896831607,
+      "oof_logloss_203": 0.020139723646919763
+    },
+    "muon_876": {
+      "oof_logloss_206": 0.021767817059125602,
+      "oof_logloss_203": 0.02033553652313911
+    },
+    "adamw_876": {
+      "oof_logloss_206": 0.022249149320354954,
+      "oof_logloss_203": 0.02054885489140608
+    },
+    "adamw_953_sm": {
+      "oof_logloss_206": 0.022321409057852577,
+      "oof_logloss_203": 0.020613897359872773
+    }
+  }
 }

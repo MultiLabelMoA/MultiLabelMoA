@@ -1,0 +1,8 @@
+[00:33:54] final-handoff models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] protocol=valtest optimizer=adamw config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 rounds=[0, 1, 2, 3, 4] seed=42 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\final_4plus1\adamw
+[00:34:25] finished lr in 31.0s
+[00:35:10] finished mlp in 45.8s
+[00:35:45] finished res_mlp in 34.5s
+[00:36:36] finished proj_1dcnn in 51.5s
+[00:42:55] finished direct_1dcnn in 378.5s
+[00:48:00] finished clustered_branch_1dcnn in 305.0s
+[00:55:07] finished deepinsight_2dcnn in 426.7s

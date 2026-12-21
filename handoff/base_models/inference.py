@@ -37,10 +37,25 @@ import common  # noqa: E402
 import models  # noqa: E402
 import train_split_sweep as base  # noqa: E402
 from extra_models import ClusteredBranch1DCNN, DeepInsight2DCNN  # noqa: E402
-from train_final_handoff import N_SCORED, build_feature_matrices  # noqa: E402
 
+N_SCORED = common.N_SCORED
 MODELS = ["lr", "mlp", "res_mlp", "proj_1dcnn", "direct_1dcnn",
           "clustered_branch_1dcnn", "deepinsight_2dcnn"]
+EXISTING_MODELS = {"lr", "mlp", "res_mlp", "proj_1dcnn", "direct_1dcnn"}
+
+
+def build_features(comps: dict, model: str, feature_config: str) -> np.ndarray:
+    """Reproduce the feature order used by the selected candidate."""
+    if model in EXISTING_MODELS:
+        return common.assemble(comps, feature_config)
+    if feature_config == "base":
+        return np.concatenate([comps["g"], comps["c"], comps["cond"]], axis=1).astype(np.float32)
+    if feature_config == "base_pca_stats":
+        return np.concatenate(
+            [comps["g"], comps["c"], comps["pca_g"], comps["pca_c"], comps["stats"], comps["cond"]],
+            axis=1,
+        ).astype(np.float32)
+    raise ValueError(f"unsupported feature_config for {model}: {feature_config}")
 
 
 def _ctor_kwargs(cls, mc: dict) -> dict:
@@ -56,7 +71,20 @@ def build_model_from_checkpoint(ck: dict):
         return DeepInsight2DCNN(**_ctor_kwargs(DeepInsight2DCNN, ck["model_config"]))
     fields = set(common.TrainConfig.__dataclass_fields__)
     tc = {k: v for k, v in ck["train_config"].items() if k in fields}
-    return models.build_model(name, int(ck["n_features"]), N_SCORED, common.TrainConfig(**tc))
+    n_features = int(ck.get("n_features") or ck.get("model_config", {}).get("n_features", 953))
+    return models.build_model(name, n_features, N_SCORED, common.TrainConfig(**tc))
+
+
+def checkpoint_feature_config(ck: dict) -> str:
+    """Infer feature config for checkpoints written before the 4+1 package."""
+    fc = ck.get("feature_config")
+    if fc:
+        return str(fc)
+    n_features = ck.get("n_features") or ck.get("model_config", {}).get("n_features")
+    n_cond = ck.get("model_config", {}).get("n_cond")
+    if n_features == 953 or n_cond == 81:
+        return "base_pca_stats"
+    return "base"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -85,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
             model.load_state_dict(ck["state_dict"])
             model = model.to(device).eval()
             te = common.load_round_components(k, "test")
-            X = build_feature_matrices(te, m)
+            X = build_features(te, m, checkpoint_feature_config(ck))
             with torch.no_grad():
                 logits = common.predict_logits(model, torch.as_tensor(X, device=device))
             prob = torch.sigmoid(logits[:, :N_SCORED]).cpu().numpy().astype(np.float32)

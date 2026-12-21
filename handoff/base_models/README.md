@@ -1,98 +1,91 @@
-# 基模 HANDOFF 交付包（最终版）
+# 基模 HANDOFF 交付包（最终版：4+1 + drug_group）
 
-本目录是**最终基模 HANDOFF 版本**的预测与配置：7 个 PyTorch 基模在 `folds_drug_group` 三角色五折协议下训练，输入为 **953 维 `base_pca_stats`**，训练损失为 **0.001 标签平滑 BCE**，超参按最终设置复核后选择。完整记录见仓库根目录 `FINAL_HANDOFF.md`。
+本目录是 **最终协议 4+1 + drug_group** 下的基模交付包：每个模型在 4 个候选中按 206 列 OOF 选出最佳，权重、OOF、测试预测与配置已覆盖写入。
 
-> 一句话：7 模型平均 206 从 0.023114 降到 0.022366（−0.000747）；两个新 CNN 改善约 0.002；但最优单模型仍是原始 `proj_1dcnn` 0.021268，本版最低是 `res_mlp` 0.021334。
+> **口径警告**：4+1 协议（4 折训练 / 1 折同时做验证与测试）**用评分折早停**，OOF 是乐观上界，不能与 3 折协议的主结果直接混比；本包内“每模型选最佳候选”也用了同一份 OOF，选择本身同样偏乐观。
 
-## 1. 文件清单
+## 1. 协议与特征
 
-| 文件 | 形状 / 内容 |
+- 协议：`folds_drug_group.csv` 的 4+1 协议——每轮 `fit` 4 折（80%），`val+test` 1 折；早停、最佳 epoch、最终打分都用这一折；测试预测 5 折等权平均，358 条 `ctl_vehicle` 置 0。
+- 特征：每模型可能是 `base`（876 维 = g 772 + c 100 + cond 4）或 `base_pca_stats`（953 维 = 上述 + PCA 50+15 + 行统计 12），见 `best_config.json` / `configs.json`。
+- 训练损失：`smoothing=0.001` 的 `WeightedSmoothedBCE` 或普通 BCE（0.0）；早停/OOF/测试始终用硬标签 206 列 BCE。
+- 每折标准化/PCA/行统计/聚类/DeepInsight 映射只在当折 `fit` 行拟合；`transformers/` 是同一套 fit-only 特征变换器。
+- seed 42；7 模型 × 5 折。
+- 注：`configs.json` / checkpoint 的 `train_config.label_smoothing` 是 `TrainConfig` 的遗留占位字段；实际平滑以 `smoothing` 字段和 `WeightedSmoothedBCE` 为准。
+
+## 2. 每模型最终选择
+
+| 模型 | 选择候选 | 优化器 | 特征 | 平滑 | 最终 206 | 最终 203 |
+|---|---|---|---|---:|---:|---:|
+| `res_mlp` | `adamw_953_sm` | adamw | base_pca_stats (953d) | 0.001 | **0.020097** | 0.019145 |
+| `deepinsight_2dcnn` | `adamw_953_sm` | adamw | base_pca_stats (953d) | 0.001 | **0.020099** | 0.018909 |
+| `clustered_branch_1dcnn` | `muon_953_sm` | muon | base_pca_stats (953d) | 0.001 | **0.020287** | 0.019316 |
+| `proj_1dcnn` | `muon_953_sm` | muon | base_pca_stats (953d) | 0.001 | **0.020391** | 0.018956 |
+| `mlp` | `adamw_953_sm` | adamw | base_pca_stats (953d) | 0.001 | **0.020506** | 0.019107 |
+| `direct_1dcnn` | `muon_953_sm` | muon | base_pca_stats (953d) | 0.001 | **0.021367** | 0.020140 |
+| `lr` | `adamw_953_sm` | adamw | base_pca_stats (953d) | 0.001 | **0.023559** | 0.022782 |
+
+候选定义：
+
+| 候选 | 优化器 | 特征 | 平滑 | 配置 |
+|---|---|---|---|---|
+| `adamw_953_sm` | AdamW | 953 `base_pca_stats` | 0.001 | `final` |
+| `muon_953_sm` | Muon | 953 `base_pca_stats` | 0.001 | `final`（Muon lr map；wd=0） |
+| `adamw_876` | AdamW | 876 `base` | 0.0 | baseline（既有 `valtest_sweep`） |
+| `muon_876` | Muon | 876 `base` | 0.0 | baseline arch + Muon lr（既有 `muon_sweep/valtest`） |
+
+各候选的 206/203 分数在 `best_config.json` 的 `candidate_scores` 与 `summary.csv` 中。
+
+## 3. 文件清单
+
+| 文件 | 内容 |
 |---|---|
-| `oof_{model}.npy` | (21,948, 206)，行序 = `folds_drug_group.csv`；每条样本只来自它自己那轮的 `outer_val` |
-| `test_{model}.npy` | (3,982, 206)，行序 = `sample_submission.csv`；5 折等权平均；358 条 `ctl_vehicle` 行已置 0 |
-| `oof_stack.npy` | (7, 21,948, 206)，顺序 = `stack_order` |
-| `test_stack.npy` | (7, 3,982, 206) |
+| `weights/<model>/fold_{0..4}_best.pt` | 35 个最终权重（7 模型 × 5 折）；checkpoint 内含 `state_dict`、`model_config`、`train_config`、`muon`、`smoothing` 等 |
+| `transformers/fold_{0..4}_transformers.pkl` | 每折 fit-only 的 StandardScaler / PCA / 行统计标准化器 |
+| `feature_configs.json` | 6 组特征配置、953 维列定义、PCA 方差曲线 |
+| `best_config.json` | **最终方案**：每模型选中的候选、4 候选分数、超参、权重路径、乐观口径说明 |
+| `configs.json` | 每模型实际使用的 `train_config` / `model_config` / `muon` / 特征 / 平滑 |
+| `inference.py` | 从权重 + 特征缓存复现测试预测（见第 5 节） |
+| `oof_<model>.npy` / `test_<model>.npy` | OOF (21,948×206) / 测试 (3,982×206)；行序分别为 folds / submission；测试 5 折等权、ctl 置 0 |
+| `oof_stack.npy` / `test_stack.npy` | (7, 21,948, 206) / (7, 3,982, 206) |
 | `oof_sig_id.npy` / `test_sig_id.npy` / `test_is_trt.npy` | 行序与掩码 |
-| `summary.csv` | 7 模型 206/203、fold mean/std、参数量、耗时、相对原始锁定版 Δ |
-| `fold_metrics.csv` | 35 行逐折明细（val loss、best epoch、n_fit/n_outer） |
-| `configs.json` | 每个模型的 train_config / model_config / 特征 / 平滑 |
-| `metrics_{model}.json` | 单模型完整指标 |
-| `manifest.json` | 版本、协议、形状、文件大小与 sha256 前 16 位（含权重与 transformers） |
+| `summary.csv` | 7 模型最终选择与 206/203、fold 均值/方差、参数量、耗时、来源 |
+| `fold_metrics.csv` | 35 行逐折明细（含候选与模型） |
+| `metrics_<model>.json` | 单模型完整指标 + 4 候选分数 |
+| `manifest.json` | 文件大小与 sha256（含 35 权重 + 5 transformers） |
 | `README.md` | 本文件 |
-| `weights/<model>/fold_{0..4}_best.pt` | **35 个模型权重**（7 模型 × 5 折）；checkpoint 内含 `state_dict`、`model_config`、`train_config`、`feature_config`、`smoothing` |
-| `transformers/fold_{0..4}_transformers.pkl` | 每折 fit-only 的 `StandardScaler` / PCA / 行统计标准化器，用于从原始特征重建 953 维 |
-| `feature_configs.json` | 953 维 `base_pca_stats` 的列定义（来自 `src/build_features.py`） |
-| `best_config.json` | **最终配置方案**：每模型选 baseline 还是 HPO best、对应 206/203、train_config / model_config、权重路径 |
-| `inference.py` | 从权重 + 特征缓存复现测试预测的脚本（已验证与 `test_*.npy` 逐元素一致） |
-| `predictions/` | `inference.py` 的输出（本地生成；`test_stack.npy`、`submission_res_mlp.csv`） |
 
-`stack_order`：`lr`、`mlp`、`res_mlp`、`proj_1dcnn`、`direct_1dcnn`、`clustered_branch_1dcnn`、`deepinsight_2dcnn`。
+**入库说明**：35 个权重（约 172.5 MiB）与 5 个 transformers（约 11.9 MiB）**已提交**；`oof_*.npy` / `test_*.npy` / `*_stack.npy` 等约 300 MB 预测数组在本地保留并 gitignore，可由 `inference.py` / 重训重建。`predictions/` 为本地推理输出，不进入 manifest。
 
-> **入库说明**：权重（约 172.5 MB，35 个 `.pt`）与 transformers（约 11.9 MB，5 个 `.pkl`）**已提交进代码仓**；`oof_*.npy` / `test_*.npy` / `*_stack.npy` 等约 300 MB 预测数组在本地保留并 gitignore，可用 `inference.py`（测试）或 `src/train_final_handoff.py`（训练/ OOF）重建。
+## 4. 数据与评估契约
 
-## 2. 数据与评估契约（务必先读）
+1. OOF 行序严格等于 `data/processed/folds_drug_group.csv`；测试行序严格等于 `lish-moa/sample_submission.csv`。
+2. OOF 只能用于评估/集成权重；不能再用它早停、调参或做特征选择。
+3. 测试预测是 5 折等权平均；无测试标签，不能声称比 3 折版更准。
+4. **4+1 是乐观口径**：不可与 3 折协议主结果、E 划分、Muon 3 折、主动学习、63 多任务 OOF 直接混比。
+5. 本包是单 seed（42）；每模型选最佳候选也在同一 OOF 上完成，选择偏乐观。
 
-1. **折与角色**：`folds_drug_group.csv` 的 `round_k` 是第 k 轮三角色标签；`fit` 3 折训练、`internal_val` 1 折早停、`outer_val` 1 折只打分。OOF 行序严格等于 `folds_drug_group.csv`。
-2. **输入**：`base_pca_stats` 953 维 = g- 772 + c- 100 + cond 4 + PCA 50+15 + 行统计 12；每折标准化/PCA/统计/聚类/DeepInsight 映射都只在当折 `fit` 行上拟合。5 个原有模型顺序为 `[g, c, cond, pca_g, pca_c, stats]`；两个新 CNN 为 `[g, c, pca_g, pca_c, stats, cond]`，额外 81 维拼到分类头。
-3. **标签平滑**：训练损失 `y' = y(1−ε) + ε/2`，`ε=0.001`；早停、OOF、测试评估仍用硬标签 206 列 BCE。
-4. **指标**：206 列列平均 BCE；203 列是剔除 3 个单药物主导标签后的诊断口径，不能替代官方 206。
-5. **OOF 只能用于评估/集成权重**：不能再用它早停、调参或做特征选择；任何再训练都必须重新按 `round_k` 做折内预处理。
-6. **测试集**：3,982 行（3,624 `trt_cp` + 358 `ctl_vehicle`）；没有测试标签，不能声称最终版比原始版更准。
-7. **不可混比**：E 划分（含 7.6% 记录级同药重叠）、4+1 协议（同折早停、80% 训练数据）、Muon、主动学习（单折 + 轻量 MLP）、63 个多任务 OOF 都是不同口径。
-8. **单 seed**：本版为 seed 42；推荐配置的 3 种子 + 嵌套 CV 尚未做。
-
-## 3. 结果速查
-
-| 模型 | 原始锁定 206 | 最终 206 | Δ | 原始 203 | 最终 203 |
-|---|---:|---:|---:|---:|---:|
-| `res_mlp` | 0.021697 | **0.021334** | −0.000363 | 0.019469 | 0.019443 |
-| `proj_1dcnn` | 0.021268 | 0.021372 | +0.000103 | 0.019317 | 0.019365 |
-| `deepinsight_2dcnn` | 0.023399 | **0.021404** | −0.001995 | 0.020635 | 0.018979 |
-| `clustered_branch_1dcnn` | 0.023606 | **0.021567** | −0.002039 | 0.021279 | 0.019134 |
-| `mlp` | 0.022019 | **0.021592** | −0.000427 | 0.019821 | 0.019457 |
-| `direct_1dcnn` | 0.023276 | **0.023148** | −0.000128 | 0.020589 | 0.020652 |
-| `lr` | 0.026531 | **0.026149** | −0.000382 | 0.024406 | 0.023823 |
-| **均值** | **0.023114** | **0.022366** | **−0.000747** | **0.020788** | **0.020122** |
-
-## 4. 使用示例
-
-```python
-import numpy as np
-
-models = ["lr", "mlp", "res_mlp", "proj_1dcnn", "direct_1dcnn",
-          "clustered_branch_1dcnn", "deepinsight_2dcnn"]
-oof = np.load("handoff/base_models/oof_stack.npy")     # (7, 21948, 206)
-test = np.load("handoff/base_models/test_stack.npy")   # (7, 3982, 206)
-oof_sig = np.load("handoff/base_models/oof_sig_id.npy")
-test_sig = np.load("handoff/base_models/test_sig_id.npy")
-is_trt = np.load("handoff/base_models/test_is_trt.npy")
-
-# 例：等权集成
-p_oof = oof.mean(axis=0)
-p_test = test.mean(axis=0)
-```
-
-提交时按 `test_sig_id.npy` 与 `sample_submission.csv` 对齐；`test_*.npy` 的 `ctl_vehicle` 行已是 0。
-
-## 5. 权重与推理
-
-`weights/<model>/fold_{0..4}_best.pt` 是最终 7 个基模的 35 个 checkpoint；每个 checkpoint 自带 `model_config`、`train_config`、`feature_config`、`smoothing`，可直接重建模型并 `load_state_dict`。`transformers/` 是每折 fit-only 的特征变换器，配合 `feature_configs.json` 可从原始 `train_features.csv` / `test_features.csv` 重建 953 维输入（先运行 `python src/build_features.py` 生成 `results/features/`）。
-
-**一键复现测试预测**（已验证 7 个模型与 `test_<model>.npy` 的最大绝对差为 0）：
+## 5. 推理
 
 ```bash
-# 先确保 results/features/round_{k}_test.npz 存在（否则 python src/build_features.py）
+# 需要 results/features/round_{k}_test.npz（由 python src/build_features.py 生成）
 python handoff/base_models/inference.py \
     --submission handoff/base_models/predictions/submission_res_mlp.csv
 ```
 
-输出：`predictions/test_<model>.npy`、`predictions/test_stack.npy`、`predictions/verification.json`，以及 `--submission` 指定的提交 CSV（默认用 `res_mlp`，可用 `--submission-model` 换模型）。
+`inference.py` 会按 `best_config.json` 的每模型 `feature_config` / `model_config` / `optimizer` 重建模型并加载权重；已验证 7 个模型与 `test_<model>.npy` 最大绝对差为 0。
 
-## 6. 复现训练与配置复核
+## 6. 复现
 
 ```bash
-python src/train_final_handoff.py --models all --config-set final --smoothing 0.001 \
-    --out-dir results/final_handoff --handoff-dir handoff/base_models
-```
+# 训练 4+1 最终配置（AdamW / Muon）
+python src/train_final_handoff.py --protocol valtest --optimizer adamw --models all \
+    --config-set final --smoothing 0.001 --out-dir results/final_4plus1/adamw --skip-handoff
+python src/train_final_handoff.py --protocol valtest --optimizer muon --models all \
+    --config-set final --smoothing 0.001 \
+    --muon-lr-map "lr:0.05,mlp:0.02,res_mlp:0.001,proj_1dcnn:0.05,direct_1dcnn:0.005,clustered_branch_1dcnn:0.01,deepinsight_2dcnn:0.02" \
+    --adam-lr 0.001 --weight-decay 0 --out-dir results/final_4plus1/muon --skip-handoff
 
-配置复核与 2×2 分解见 `FINAL_HANDOFF.md` 第 3、5 节；`best_config.json` 记录了每模型最终选择与 baseline/HPO 对照数字。
+# 选最佳候选并重建 handoff 包
+python tools/build_final_4plus1_handoff.py
+```

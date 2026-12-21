@@ -155,6 +155,9 @@ def main() -> int:
     fh_cmp = pd.read_csv(RES / "final_handoff" / "final_vs_base.csv")
     fh_cfg = pd.read_csv(RES / "final_handoff" / "config_check.csv")
     fh_eff = pd.read_csv(RES / "final_handoff" / "effect_decomposition.csv")
+    fh4 = pd.read_csv(ROOT / "handoff" / "base_models" / "summary.csv")
+    fh4_cfg = json.loads((ROOT / "handoff" / "base_models" / "best_config.json").read_text(encoding="utf-8"))
+    fh4_adamw = pd.read_csv(RES / "final_4plus1" / "adamw" / "summary.csv")
     nonscored = pd.read_csv(ROOT / "data" / "processed" / "trt_targets_nonscored.csv")
     ns_pos = nonscored.iloc[:, 1:].to_numpy().sum(axis=0)
     ns_stats = {
@@ -1782,6 +1785,77 @@ color:#fff;font-size:.8rem;font-weight:700}
 </section>
 """
 
+    # ---- Final 4+1 handoff ----
+    fh4_idx = fh4.set_index("model")
+    fh4_cand_rows = []
+    for m in model_order:
+        r = fh4_idx.loc[m]
+        scores = fh4_cfg["models"][m]["candidate_scores"]
+        cells = []
+        for cid in ("adamw_953_sm", "muon_953_sm", "adamw_876", "muon_876"):
+            v = float(scores[cid]["oof_logloss_206"])
+            if cid == r["candidate"]:
+                cells.append(f"<td class='n'><b>{v:.6f}</b></td>")
+            else:
+                cells.append(f"<td class='n'>{v:.6f}</td>")
+        fh4_cand_rows.append(
+            f"<tr><td><b>{MODEL_CN[m]}</b><br><code>{m}</code></td>"
+            + "".join(cells)
+            + f"<td><code>{r['candidate']}</code></td></tr>"
+        )
+    fh4_cand_table = "".join(fh4_cand_rows)
+
+    fh4_sel_rows = []
+    for m in model_order:
+        r = fh4_idx.loc[m]
+        fh4_sel_rows.append(
+            f"<tr><td><b>{MODEL_CN[m]}</b><br><code>{m}</code></td>"
+            f"<td>{'Muon' if r['optimizer'] == 'muon' else 'AdamW'}</td>"
+            f"<td><code>{r['feature_config']}</code> ({int(r['n_features'])}d)</td>"
+            f"<td class='n'>{float(r['smoothing']):.3f}</td>"
+            f"<td class='n'><b>{float(r['oof_logloss_206']):.6f}</b></td>"
+            f"<td class='n'>{float(r['oof_logloss_203_excl_dominant']):.6f}</td></tr>"
+        )
+    fh4_sel_table = "".join(fh4_sel_rows)
+
+    fh4_mean206 = float(fh4["oof_logloss_206"].mean())
+    fh4_mean203 = float(fh4["oof_logloss_203_excl_dominant"].mean())
+    vt4_mean = float(vt[vt["split"] == "drug_group"]["oof_logloss_206"].mean())
+    fh4_adamw_mean = float(fh4_adamw["oof_logloss_206"].mean())
+    fh3_mean = float(fh["oof_logloss_206"].mean())
+    fh3_base_mean = float(fh_cmp["base_oof206"].mean())
+
+    fh4_html = f"""
+<!-- ============ Final 4+1 handoff ============ -->
+<section id="finalhandoff4plus1">
+<div class="sec-kicker">Part II · Final Protocol</div>
+<h2>最终协议更新：4+1 + drug_group 的 HANDOFF 版本</h2>
+<p class="sec-sub"><b>2026-12-21 更新：最终协议改为 4+1 + <code>drug_group</code></b>（4 折训练 / 1 折同时做验证与测试）。在 4+1 下每模型比较 4 个候选并按 206 OOF 选最佳；<code>handoff/base_models/</code> 已覆盖为这一版。上一节（3 折 + 953 + 0.001）保留为历史对照。</p>
+
+<div class="callout warn"><p class="t">口径警告</p>
+<p>4+1 用评分折早停，OOF 是<b>乐观上界</b>；本版还在同一 OOF 上为每模型选最佳候选，选择本身也偏乐观。它不能与 3 折主结果、E 划分、3 折 Muon、主动学习、63 OOF 直接混比。</p></div>
+
+<h3>4 个候选的 206 OOF（drug_group，4+1）</h3>
+<table>
+<thead><tr><th>模型</th><th class="n">AdamW·953+0.001</th><th class="n">Muon·953+0.001</th><th class="n">AdamW·876</th><th class="n">Muon·876</th><th>选中</th></tr></thead>
+<tbody>{fh4_cand_table}</tbody></table>
+<p class="sec-sub"><b>7/7 模型都选中 953 维 + 0.001 平滑</b>；<code>adamw_876</code> / <code>muon_876</code> 没有在任何模型上胜出。优化器：AdamW 4 个（<code>lr</code>、<code>mlp</code>、<code>res_mlp</code>、<code>deepinsight</code>），Muon 3 个（<code>proj_1dcnn</code>、<code>direct_1dcnn</code>、<code>clustered_branch_1dcnn</code>）。</p>
+
+<h3>最终结果（4+1 + drug_group）</h3>
+<table>
+<thead><tr><th>模型</th><th>优化器</th><th>特征</th><th class="n">平滑</th><th class="n">最终 206</th><th class="n">最终 203</th></tr></thead>
+<tbody>{fh4_sel_table}</tbody></table>
+
+<div class="callout"><p class="t">同协议对比</p>
+<p>4+1 AdamW 876：<b>{vt4_mean:.6f}</b> → 4+1 AdamW 953+0.001：<b>{fh4_adamw_mean:.6f}</b> → 4+1 最终（按模型选 AdamW/Muon）：<b>{fh4_mean206:.6f}</b>（203：{fh4_mean203:.6f}）。</p>
+<p>相对 4+1 AdamW 876 的 Δ = <b>{fh4_mean206 - vt4_mean:+.6f}</b>（特征/平滑约 −0.000750，优化器选择约 −0.000163）；相对 3 折最终（{fh3_mean:.6f}）Δ = {fh4_mean206 - fh3_mean:+.6f}，相对 3 折原始（{fh3_base_mean:.6f}）Δ = {fh4_mean206 - fh3_base_mean:+.6f}——后两者包含协议乐观与优化器选择，不能当纯模型提升。</p></div>
+
+<h3>HANDOFF 包（已覆盖为 4+1 版本）</h3>
+<p><code>handoff/base_models/</code>：35 个权重（约 172.5 MiB）+ 5 个 transformers（约 11.9 MiB）+ <code>best_config.json</code>（每模型 4 候选分数与最终选择）+ <code>configs.json</code> + <code>inference.py</code> + <code>summary.csv</code> + <code>manifest.json</code> + <code>README.md</code>；OOF/test 数组约 300 MB 本地保留并 gitignore。<code>inference.py</code> 已验证 7 个模型与 <code>test_&lt;model&gt;.npy</code> 最大绝对差为 0。</p>
+<p class="sec-sub">契约：OOF 行序 = folds；测试行序 = submission、5 折等权、ctl 置 0；OOF 只能用于评估/集成权重；测试无标签；单 seed 42；与 3 折/E/主动学习/63 OOF 不可混比。完整记录见 <code>FINAL_HANDOFF.md</code> 与 <code>handoff/base_models/README.md</code>。</p>
+</section>
+"""
+
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1791,7 +1865,7 @@ color:#fff;font-size:.8rem;font-weight:700}
 <nav><div class="wrap">
 <span class="brand">MoA 实验报告</span>
 <a href="#story">一分钟看懂</a><a href="#storyline">研究路线</a>
-<a href="#part1">一 数据与验证</a><a href="#valtest">4+1 协议</a><a href="#part2">二 模型与 OOF</a><a href="#muon">Muon</a><a href="#finalhandoff">HANDOFF</a><a href="#part3">三 辅助标签与消融</a><a href="#part4">四 交付与主动学习</a><a href="#part5">五 复现与结论</a>
+<a href="#part1">一 数据与验证</a><a href="#valtest">4+1 协议</a><a href="#part2">二 模型与 OOF</a><a href="#muon">Muon</a><a href="#finalhandoff">HANDOFF</a><a href="#finalhandoff4plus1">4+1 HANDOFF</a><a href="#part3">三 辅助标签与消融</a><a href="#part4">四 交付与主动学习</a><a href="#part5">五 复现与结论</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -1836,10 +1910,10 @@ color:#fff;font-size:.8rem;font-weight:700}
 <thead><tr><th>部分</th><th>要回答的问题</th><th>包含的工作</th><th>关键结论</th></tr></thead>
 <tbody>
 <tr><td><b>一、数据与验证</b></td><td>分数可信吗？</td><td><a href="#data">数据</a>、<a href="#datafeat">数据特征</a>、<a href="#dataproc">数据处理</a>、<a href="#split">药物分组五折</a>、<a href="#schemes">B/D/D+/E</a>、E 泄露审计、<a href="#bench">Benchmark 参照系</a>、<a href="#valtest">4+1 协议对照</a>。</td><td>随机划分同药重叠虚高 20.6%；D+ 严格、E 混合；4+1 协议更乐观（同折早停）。</td></tr>
-<tr><td><b>二、模型与单任务结果</b></td><td>哪个模型好？还能调多少？</td><td><a href="#feat">特征处理路线</a>、<a href="#models">7 个模型</a>、<a href="#newmodels">新模型细节</a>、<a href="#result">主结果</a>、<a href="#splitsweep">21 个 OOF</a>、<a href="#hpo">超参搜索</a>、<a href="#loss-exp">五折加权与损失对照</a>、<a href="#muon">Muon 优化器对照</a>、<a href="#finalhandoff">最终基模 HANDOFF</a>。</td><td><code>proj_1dcnn</code> 0.021268 最优；调参仅小幅改善；Muon 在卷积模型上更好、MLP/LR 上更差；最终版平均改善但未超过原始最优单模型。</td></tr>
+<tr><td><b>二、模型与单任务结果</b></td><td>哪个模型好？还能调多少？</td><td><a href="#feat">特征处理路线</a>、<a href="#models">7 个模型</a>、<a href="#newmodels">新模型细节</a>、<a href="#result">主结果</a>、<a href="#splitsweep">21 个 OOF</a>、<a href="#hpo">超参搜索</a>、<a href="#loss-exp">五折加权与损失对照</a>、<a href="#muon">Muon 优化器对照</a>、<a href="#finalhandoff">最终基模 HANDOFF（3 折对照）</a>、<a href="#finalhandoff4plus1">最终协议 4+1 HANDOFF</a>。</td><td><code>proj_1dcnn</code> 0.021268 最优；调参仅小幅改善；Muon 在卷积模型上更好、MLP/LR 上更差；最终协议 4+1 下 7 模型均值 0.020901（乐观口径）。</td></tr>
 <tr><td><b>三、辅助标签与消融</b></td><td>402 个辅助标签有用吗？各因素贡献多大？</td><td><a href="#auxsweep">63 个多任务 OOF</a>{aux_fusion_link}；<a href="#ablation">特征/分折/多任务消融</a>。</td><td>辅助标签整体无稳定增益；特征工程边际收益小。</td></tr>
 <tr><td><b>四、交付与主动学习</b></td><td>怎么交给队友？下一批标什么？</td><td><a href="#handoff">LightGBM 交付包与契约</a>、跨族集成、<a href="#al">主动学习</a>。</td><td>LightGBM 集成 0.020839；多样性选样省标注不省总 GPU。</td></tr>
-<tr><td><b>五、复现与结论</b></td><td>能否复现？最后怎么收口？</td><td><a href="#repro">审计与实验规模</a>、运行命令、<a href="#finalsummary">结论与下一步</a>。</td><td>1426 次训练；可信、可复现、可交接。</td></tr>
+<tr><td><b>五、复现与结论</b></td><td>能否复现？最后怎么收口？</td><td><a href="#repro">审计与实验规模</a>、运行命令、<a href="#finalsummary">结论与下一步</a>。</td><td>1616 次训练；可信、可复现、可交接。</td></tr>
 </tbody></table>
 <div class="callout"><p class="t">这条路线的主线</p>
 <p>不是“又训了几个模型”，而是把<b>数据 → 验证 → 模型 → OOF → 交付 → 下一轮标注</b>串成一个可复用的闭环：先保证分数是真的，再谈模型好坏；先把可交接的东西做干净，再谈主动学习选样。文末“<a href="#finalsummary">结论与下一步</a>”收口。</p></div>
@@ -2064,6 +2138,8 @@ color:#fff;font-size:.8rem;font-weight:700}
 
 {final_handoff_html}
 
+{fh4_html}
+
 <div class="part-banner" id="part3">
 <div class="p-k">Part III · Auxiliary Labels & Ablations</div>
 <h2>三、辅助标签与消融：402 个额外标签值不值得用</h2>
@@ -2257,6 +2333,7 @@ color:#fff;font-size:.8rem;font-weight:700}
 <p>· 替代协议（4 训练 / 1 验证+测试，7 模型 × 3 划分，105 次训练）完成：21/21 个 OOF 更低（平均 206 −0.001161、203 −0.000644），但早停用评分折、OOF 乐观；主导 3 标签贡献约 45%。</p>
 <p>· Muon 优化器对照（7 模型 × 3 划分 × 2 协议，210 次训练）完成：3 折协议下 Muon 平均 206 比 AdamW 高 +0.000362（11/21 更低），4+1 下高 +0.000389（11/21 更低）；卷积模型（clustered/direct/deep）受益，LR/MLP/ResMLP 变差。</p>
 <p>· 最终基模 HANDOFF（7 模型，953 维 + 0.001 平滑，35 次训练）完成：平均 206 0.023114 → 0.022366（−0.000747），203 0.020788 → 0.020122（−0.000666）；6/7 改善；但原始 <code>proj_1dcnn</code> 0.021268 仍最优，最终版最低 <code>res_mlp</code> 0.021334；交付包在 <code>handoff/base_models/</code>。</p>
+<p>· 最终协议更新为 <b>4+1 + drug_group</b>：每模型比较 4 候选（AdamW/Muon × 953+0.001 / 876），7/7 选中 953+0.001，优化器 AdamW 4 个 + Muon 3 个；平均 206 <b>0.020901</b>、203 0.019765（乐观口径）；<code>handoff/base_models/</code> 已覆盖，<code>inference.py</code> 复现测试预测误差 0。</p>
 <p>· 主动学习 117 次策略训练 + 3 次全量参考已按 <code>internal_val</code> 早停重跑，<code>outer_val</code> 只在最后打分；结果含每模型训练时间与全量参考；旧版泄漏曲线备份在 <code>results/active_learning_legacy/</code>。</p></div>
 <div class="card"><h4>新增产物与运行命令</h4>
 <p>· 新模型：<code>python src/train_extra_conv.py --models both --out-dir results/extra_models</code></p>
@@ -2267,7 +2344,8 @@ color:#fff;font-size:.8rem;font-weight:700}
 <p>· 标签关系融合：<code>python src/train_aux_sweep.py --seeds 42 --models mlp --fusion-alpha 0.8</code>；<code>python src/calibrate_aux_alpha.py</code></p>
 <p>· 4+1 协议：<code>python src/train_valtest_sweep.py --splits drug_group,Dplus,E --models all --out-dir results/valtest_sweep</code>；<code>python tools/analyze_valtest.py</code></p>
 <p>· Muon：<code>python src/train_muon_sweep.py --protocol three|valtest --splits drug_group,Dplus,E --models all --muon-lr-map "..." --adam-lr 0.001 --weight-decay 0 --out-dir results/muon_sweep</code>；<code>python tools/analyze_muon.py</code></p>
-<p>· 最终基模 HANDOFF：<code>python src/train_final_handoff.py --models all --config-set final --smoothing 0.001 --out-dir results/final_handoff --handoff-dir handoff/base_models</code>；<code>python tools/check_final_effects.py</code></p>
+<p>· 最终基模 HANDOFF（3 折对照）：<code>python src/train_final_handoff.py --models all --config-set final --smoothing 0.001 --out-dir results/final_handoff --handoff-dir handoff/base_models</code>；<code>python tools/check_final_effects.py</code></p>
+<p>· 最终协议 4+1：<code>python src/train_final_handoff.py --protocol valtest --optimizer adamw|muon --models all --config-set final --smoothing 0.001 --out-dir results/final_4plus1/adamw|muon --skip-handoff</code>；<code>python tools/build_final_4plus1_handoff.py</code>；<code>python handoff/base_models/inference.py</code></p>
 <p>· 报告：<code>python tools/build_report_html.py</code>；文档：<code>EXTRA_MODELS.md</code>、<code>SPLIT_SWEEP.md</code>、<code>AUX_SWEEP.md</code>、<code>HPO.md</code>、<code>LOSS_AND_WEIGHTING.md</code>、<code>VALTEST_PROTOCOL.md</code>、<code>MUON.md</code>、<code>FINAL_HANDOFF.md</code>、<code>handoff/base_models/README.md</code>、<code>PREPROCESSING.md</code>。</p></div>
 </div>
 
@@ -2292,7 +2370,8 @@ color:#fff;font-size:.8rem;font-weight:700}
 <tr><td>Muon 优化器对照（7 模型 × 3 划分 × 2 协议）</td><td class="n">210</td><td>每协议 105 次；按 run 累计约 160 分钟，两协议并行墙钟约 84 分钟</td></tr>
 <tr><td>最终基模 HANDOFF（7 模型，953 维 + 0.001 平滑）</td><td class="n">35</td><td>7 模型 × 5 折；约 11.5 分钟；按最终设置复核后选定配置</td></tr>
 <tr><td>最终版配置/特征/平滑校验</td><td class="n">85</td><td>baseline vs HPO 复核 30 次 + 2×2 分解 20 次 + 被替换的 HPO-best 首轮 35 次；约 24 分钟</td></tr>
-<tr><td><b>合计</b></td><td class="n hl">1546</td><td>原有 252 + 新增 1294；按 run 累计约 736 分钟（含主动学习重跑约 6.8 分钟；并行时墙钟更短）</td></tr>
+<tr><td>4+1 最终 HANDOFF 训练（AdamW + Muon，7 模型 × 5 折 × 2）</td><td class="n">70</td><td>约 51.7 分钟（按 run 累计）；两优化器并行，墙钟约 31 分钟</td></tr>
+<tr><td><b>合计</b></td><td class="n hl">1616</td><td>原有 252 + 新增 1364；按 run 累计约 788 分钟（含主动学习重跑约 6.8 分钟；并行时墙钟更短）</td></tr>
 </tbody></table>
 
 <h3>运行方式</h3>
@@ -2314,7 +2393,8 @@ color:#fff;font-size:.8rem;font-weight:700}
     <p><b>推荐采用</b>：<code>lr=3e-2</code>、<code>mlp hidden=256</code>、<code>clustered dropout=0.1</code>、<code>deepinsight kernel=5</code>；<code>direct dropout=0.1</code> 边际可选。<b>保留 baseline</b>：<code>res_mlp</code>、<code>proj_1dcnn</code>。</p>
     <p><b>补充对照</b>：<code>proj_1dcnn</code> 上普通 BCE 最好；标签平滑、类别加权、两者结合在 9/9 个比较里都变差。五折数据量加权与等权测试预测在 <code>drug_group</code>/D+ 上最大差 &lt;3e-5，E 上约 7.5e-4；OOF 本身已等于按 <code>n_outer</code> 加权的 fold 均值。</p>
     <p><b>Muon 对照</b>：Muon 在 <code>clustered_branch_1dcnn</code>、<code>direct_1dcnn</code>、<code>deepinsight_2dcnn</code> 上三个划分都优于 AdamW，4+1 下 <code>proj_1dcnn</code> 也略好；但 <code>lr</code>/<code>mlp</code>/<code>res_mlp</code> 明显变差，整体均值反而高 +0.00036（3 折）/ +0.00039（4+1）。</p>
-    <p><b>最终基模 HANDOFF</b>：最佳参数 + 953 维 + 0.001 平滑后，7 模型平均 206 改善 0.00075，两个新 CNN 各改善约 0.002；但原始 <code>proj_1dcnn</code> 0.021268 仍是最优单模型，最终版最低 <code>res_mlp</code> 0.021334。HPO 参数与“最佳输入维度”在最终设置下都不能无条件迁移（<code>res_mlp</code>/<code>clustered</code> 回到 baseline；<code>proj</code> 在 953 维下略差）。</p>
+    <p><b>最终基模 HANDOFF（3 折对照）</b>：最佳参数 + 953 维 + 0.001 平滑后，7 模型平均 206 改善 0.00075，两个新 CNN 各改善约 0.002；但原始 <code>proj_1dcnn</code> 0.021268 仍是最优单模型，最终版最低 <code>res_mlp</code> 0.021334。HPO 参数与“最佳输入维度”在最终设置下都不能无条件迁移（<code>res_mlp</code>/<code>clustered</code> 回到 baseline；<code>proj</code> 在 953 维下略差）。</p>
+    <p><b>最终协议 4+1 + drug_group</b>：每模型 4 候选选最佳，7/7 选中 953+0.001，优化器 AdamW 4 个 + Muon 3 个；平均 206 <b>0.020901</b>、203 0.019765，比 4+1 AdamW 876 低 0.000913。但这是同折早停 + 同 OOF 选候选的乐观口径，不能与 3 折主结果混比；<code>handoff/base_models/</code> 已覆盖为该版本。</p>
   </div>
   <div class="card"><h4>数据与评估：先保证分数是真的</h4>
     <p>随机划分下同药重叠会把分数虚高约 <b>20.6%</b>；因此主结果必须是严格药物分组。<code>D+</code> 是严格新药口径；<code>E</code> 是“折间平衡 + 少量同药”的混合口径，不能当纯新药成绩。</p>
