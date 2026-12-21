@@ -98,6 +98,7 @@ venv/Scripts/python.exe src/train_aux_sweep.py --fusion-alpha 0.8
 
 * `REPORT.html`：可视化实验报告；按五个部分组织：一 数据与验证（含 Benchmark 与 4+1 协议对照）；二 模型与单任务结果；三 辅助标签与消融；四 交付与主动学习；五 复现与结论。含数据特征、数据处理、七个模型总览、两个新增卷积模型、超参搜索、五折加权与损失对照、21/63 OOF、显式标签关系融合、4+1 协议对照、交接与主动学习。
 * `MODELS_MATH.pdf` / `MODELS_MATH.tex`：7 个模型的数学原理 PDF（统一 BCE/早停/折内预处理框架、7 个模型的前向公式与参数量、归纳偏置、可解释性、多任务扩展、对比与附录）；用 XeLaTeX 编译，命令 `xelatex MODELS_MATH.tex`（两遍）。
+* `PRESENTATION_GUIDE.md`：按汇报逻辑整理的完整提纲（六幕结构、15 页 PPT 页序、关键数字速查、汇报禁语、12 个预设问答、5 分钟极简版、产物地图）。
 * `PREPROCESSING.md`：固定五折 + 固定 MLP 下的数据预处理复核（原始值直接 PCA 优于先 StandardScaler 再 PCA）。
 * `tools/audit_data_features.py`：从原始 CSV 复算数据特征审计，输出 `results/data_feature_audit.json` 与 `results/figures/data_features_overview.png`。
 * `tools/audit_split_schemes.py`：复核新分折包 B / D / D+ / E（特别是 E 的“小组整组、大组拆记录”结构与同药泄露率），输出 `results/split_schemes_audit.json`、`results/split_schemes_comparison.csv` 与 `results/E_label_leakage.csv`。
