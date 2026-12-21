@@ -1,0 +1,47 @@
+{
+  "model": "proj_1dcnn",
+  "protocol": "valtest_4train_1val_test",
+  "split": "drug_group",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 1001166,
+  "oof_logloss": 0.020790234449725654,
+  "oof_logloss_excl_dominant": 0.019056116064414225,
+  "fold_mean": 0.020790366234547258,
+  "fold_std": 0.0017117190973552985,
+  "fold_logloss": [
+    0.023963012539262037,
+    0.020698783299180585,
+    0.01885376849416551,
+    0.020510133194369742,
+    0.019926133645758425
+  ],
+  "total_preprocess_seconds": 1.38,
+  "total_train_seconds": 34.33,
+  "total_infer_seconds": 0.11,
+  "total_seconds": 36.65,
+  "n_fit_per_fold": [
+    17559,
+    17558,
+    17558,
+    17559,
+    17558
+  ],
+  "n_val_per_fold": [
+    4389,
+    4390,
+    4390,
+    4389,
+    4390
+  ],
+  "model_config": {
+    "architecture": "proj_1dcnn",
+    "n_features": 876
+  }
+}

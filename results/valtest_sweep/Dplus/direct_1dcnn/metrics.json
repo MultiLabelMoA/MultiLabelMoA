@@ -1,0 +1,47 @@
+{
+  "model": "direct_1dcnn",
+  "protocol": "valtest_4train_1val_test",
+  "split": "Dplus",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 62286,
+  "oof_logloss": 0.022615616393291765,
+  "oof_logloss_excl_dominant": 0.02062673560557372,
+  "fold_mean": 0.02261546331507592,
+  "fold_std": 0.0018285974190935526,
+  "fold_logloss": [
+    0.023611524198656537,
+    0.02109722849779739,
+    0.020773937450892118,
+    0.021895089188609804,
+    0.025699537239423732
+  ],
+  "total_preprocess_seconds": 1.39,
+  "total_train_seconds": 305.63,
+  "total_infer_seconds": 0.76,
+  "total_seconds": 308.68,
+  "n_fit_per_fold": [
+    17558,
+    17559,
+    17559,
+    17558,
+    17558
+  ],
+  "n_val_per_fold": [
+    4390,
+    4389,
+    4389,
+    4390,
+    4390
+  ],
+  "model_config": {
+    "architecture": "direct_1dcnn",
+    "n_features": 876
+  }
+}

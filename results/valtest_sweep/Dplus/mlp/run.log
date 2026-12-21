@@ -1,0 +1,7 @@
+[09:36:46] protocol=valtest model=mlp split=Dplus seed=42 rounds=[0, 1, 2, 3, 4] device=cuda
+[09:36:51] fold_0: val=0.021757 internal=0.021757 best_epoch=15 epochs=25 prep=0.3s train=4.5s infer=0.0s
+[09:36:56] fold_1: val=0.019450 internal=0.019450 best_epoch=14 epochs=24 prep=0.3s train=4.4s infer=0.0s
+[09:37:01] fold_2: val=0.019763 internal=0.019763 best_epoch=17 epochs=27 prep=0.3s train=4.7s infer=0.0s
+[09:37:06] fold_3: val=0.020067 internal=0.020067 best_epoch=15 epochs=25 prep=0.3s train=4.9s infer=0.0s
+[09:37:13] fold_4: val=0.021611 internal=0.021611 best_epoch=19 epochs=29 prep=0.3s train=5.7s infer=0.0s
+[09:37:13] DONE Dplus/mlp: OOF=0.020530 OOF203=0.019540 fold=0.020530±0.000964 n_params=1,084,622 total=27.1s

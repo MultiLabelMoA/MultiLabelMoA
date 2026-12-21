@@ -111,6 +111,7 @@ venv/Scripts/python.exe src/train_aux_sweep.py --fusion-alpha 0.8
 * `src/aux_fusion.py`、`src/calibrate_aux_alpha.py`：显式标签关系融合与 α 校准（MLP，seed 42，三套划分）；结果见 `results/aux_fusion/`，报告 §8.4。
 * `src/train_valtest_sweep.py`、`tools/analyze_valtest.py`：替代五折协议（4 折训练 / 1 折同时做验证与测试）下 7 模型 × 3 划分的 21 个 OOF（105 次训练，约 36 分钟）；结果见 `VALTEST_PROTOCOL.md` 与 `results/valtest_sweep/`。注意同折早停使 OOF 偏乐观，不能替代主协议。
 * `src/muon.py`、`src/train_muon_sweep.py`、`tools/analyze_muon.py`：Muon 优化器（2D 权重正交化 + 1D 参数 AdamW）在 3 折与 4+1 两种协议下各跑 7 模型 × 3 划分（每协议 105 次训练）；结果见 `MUON.md`、`results/muon_sweep/` 与 `results/figures/muon_comparison.png`。
+* **4+1 协议权重已入库**：`results/valtest_sweep/`（AdamW）与 `results/muon_sweep/valtest/`（Muon）各 105 个 `fold_{0..4}_best.pt`，并带 `metrics.json`、`fold_metrics.csv`、`label_metrics.csv`、`history_fold_*.json`、`training_curves.png`；`oof.npy` / `test_mean.npy` 等大文件仍由脚本重建。
 * `handoff/lightgbm/`：给队友的自包含 LightGBM 交付包（数据、分折、脚本、README、manifest）；交付契约、回传结果与集成说明见 `handoff/lightgbm/README.md`，生成脚本 `src/pack_lightgbm_handoff.py`。
 * `src/run_active_learning.py`：主动学习模拟；已修复为只用 `internal_val` 早停、`outer_val` 只打分，并重跑 117 次策略训练 + 3 次全量参考。结果含每模型训练时间与全量参考；注意它是单折 `outer_val`（不是 5 折 OOF），省标注但不省总 GPU。旧版泄漏曲线备份在 `results/active_learning_legacy/`，新结果在 `results/tables/active_learning_curve.csv`、`active_learning_full_budget.csv` 与 `results/figures/active_learning_curve.png`。
 * `tools/preprocess_experiment.py`：可复现的预处理对比脚本（支持 `folds_drug_group` 与 `folds_Dplus`）。

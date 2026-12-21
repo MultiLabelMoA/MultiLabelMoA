@@ -1,0 +1,7 @@
+[09:55:45] protocol=valtest model=clustered_branch_1dcnn split=E seed=42 rounds=[0, 1, 2, 3, 4] device=cuda
+[09:56:04] fold_0: val=0.020511 internal=0.020511 best_epoch=12 epochs=22 prep=0.9s train=17.8s infer=0.1s
+[09:56:30] fold_1: val=0.020446 internal=0.020446 best_epoch=22 epochs=32 prep=0.8s train=25.5s infer=0.1s
+[09:56:50] fold_2: val=0.020830 internal=0.020830 best_epoch=14 epochs=24 prep=0.8s train=19.1s infer=0.1s
+[09:57:11] fold_3: val=0.021170 internal=0.021170 best_epoch=15 epochs=25 prep=0.8s train=19.7s infer=0.1s
+[09:57:33] fold_4: val=0.020491 internal=0.020491 best_epoch=17 epochs=27 prep=0.8s train=21.5s infer=0.1s
+[09:57:34] DONE E/clustered_branch_1dcnn: OOF=0.020690 OOF203=0.020409 fold=0.020689±0.000276 n_params=150,238 total=109.4s

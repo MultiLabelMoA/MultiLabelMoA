@@ -1,0 +1,7 @@
+[09:45:06] protocol=valtest model=deepinsight_2dcnn split=Dplus seed=42 rounds=[0, 1, 2, 3, 4] device=cuda
+[09:45:48] fold_0: val=0.023446 internal=0.023446 best_epoch=61 epochs=71 prep=3.7s train=38.0s infer=0.1s
+[09:46:26] fold_1: val=0.020622 internal=0.020622 best_epoch=54 epochs=64 prep=3.9s train=34.1s infer=0.1s
+[09:47:00] fold_2: val=0.020063 internal=0.020063 best_epoch=44 epochs=54 prep=5.2s train=28.9s infer=0.1s
+[09:47:41] fold_3: val=0.020919 internal=0.020919 best_epoch=55 epochs=65 prep=5.1s train=35.3s infer=0.1s
+[09:48:06] fold_4: val=0.023272 internal=0.023272 best_epoch=28 epochs=38 prep=3.9s train=20.9s infer=0.1s
+[09:48:07] DONE Dplus/deepinsight_2dcnn: OOF=0.021665 OOF203=0.020189 fold=0.021665±0.001412 n_params=328,110 total=180.8s

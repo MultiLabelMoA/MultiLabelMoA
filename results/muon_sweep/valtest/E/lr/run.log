@@ -1,0 +1,7 @@
+[13:02:03] protocol=valtest optimizer=muon model=lr split=E seed=42 muon_lr=0.05 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[13:02:20] round_0: score=0.023780 internal=0.023780 best_epoch=84 epochs=109 prep=0.3s train=17.0s infer=0.0s
+[13:02:38] round_1: score=0.022578 internal=0.022560 best_epoch=86 epochs=111 prep=0.3s train=17.5s infer=0.0s
+[13:02:56] round_2: score=0.023786 internal=0.023786 best_epoch=85 epochs=110 prep=0.3s train=17.4s infer=0.0s
+[13:03:14] round_3: score=0.024112 internal=0.024113 best_epoch=86 epochs=111 prep=0.3s train=17.1s infer=0.0s
+[13:03:31] round_4: score=0.023009 internal=0.022990 best_epoch=83 epochs=108 prep=0.3s train=17.0s infer=0.0s
+[13:03:32] DONE valtest/E/lr: OOF=0.023455 OOF203=0.023404 fold=0.023453±0.000568 n_params=180,662 total=89.2s

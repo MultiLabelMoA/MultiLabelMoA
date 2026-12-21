@@ -1,0 +1,7 @@
+[09:25:38] protocol=valtest model=mlp split=drug_group seed=42 rounds=[0, 1, 2, 3, 4] device=cuda
+[09:25:45] fold_0: val=0.022036 internal=0.022036 best_epoch=20 epochs=30 prep=0.3s train=6.7s infer=0.0s
+[09:25:50] fold_1: val=0.020797 internal=0.020797 best_epoch=14 epochs=24 prep=0.4s train=5.3s infer=0.0s
+[09:25:56] fold_2: val=0.018835 internal=0.018835 best_epoch=15 epochs=25 prep=0.3s train=5.4s infer=0.0s
+[09:26:03] fold_3: val=0.020929 internal=0.020929 best_epoch=19 epochs=29 prep=0.3s train=6.3s infer=0.0s
+[09:26:09] fold_4: val=0.020075 internal=0.020075 best_epoch=13 epochs=23 prep=0.3s train=5.2s infer=0.0s
+[09:26:10] DONE drug_group/mlp: OOF=0.020534 OOF203=0.019266 fold=0.020534±0.001056 n_params=1,084,622 total=32.1s

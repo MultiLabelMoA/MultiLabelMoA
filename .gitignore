@@ -56,11 +56,24 @@ MODELS_MATH.log
 REPORT_MATH.log
 
 # ---- 2026-12-20: 五折加权 / 损失对照 / 4+1 协议 / Muon 的中间产物 ----
-# 只保留各目录顶层的汇总 CSV；逐 run 的 OOF / 权重 / 提交文件体积很大，可由脚本重建。
+# 汇总 CSV 入库；逐 run 的 OOF / 测试预测 / 提交文件体积很大，可由脚本重建。
 results/fold_weighting/*/
 results/loss_experiments/*/
-results/valtest_sweep/*/
-results/muon_sweep/*/*/*/
+# 4+1 协议（AdamW）：权重与小型元数据入库，OOF / 测试预测等 .npy 仍忽略
+results/valtest_sweep/*/*/*
+!results/valtest_sweep/*/*/*.pt
+!results/valtest_sweep/*/*/*.json
+!results/valtest_sweep/*/*/*.csv
+!results/valtest_sweep/*/*/*.log
+!results/valtest_sweep/*/*/*.png
+# Muon：3 折权重仍留在本地；4+1 的权重与小型元数据入库
+results/muon_sweep/three/*/*/
+results/muon_sweep/valtest/*/*/*
+!results/muon_sweep/valtest/*/*/*.pt
+!results/muon_sweep/valtest/*/*/*.json
+!results/muon_sweep/valtest/*/*/*.csv
+!results/muon_sweep/valtest/*/*/*.log
+!results/muon_sweep/valtest/*/*/*.png
 results/loss_experiments_quick/
 results/valtest_sweep_quick/
 results/muon_pilot/
