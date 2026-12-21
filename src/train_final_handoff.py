@@ -41,6 +41,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import time
 from dataclasses import asdict
 from pathlib import Path
@@ -524,10 +525,76 @@ def export_handoff(out_base: Path, handoff_dir: Path, models: list[str], merged:
         json.dumps(configs, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
+    # ---- weights + feature transformers + feature manifest ----
+    for m in models:
+        wdst = handoff_dir / "weights" / m
+        wdst.mkdir(parents=True, exist_ok=True)
+        for p in sorted((out_base / m).glob("fold_*_best.pt")):
+            shutil.copy2(p, wdst / p.name)
+    tsrc = ROOT / "results" / "transformers"
+    if tsrc.is_dir():
+        tdst = handoff_dir / "transformers"
+        tdst.mkdir(parents=True, exist_ok=True)
+        for p in sorted(tsrc.glob("fold_*_transformers.pkl")):
+            shutil.copy2(p, tdst / p.name)
+    fcfg = ROOT / "results" / "feature_configs.json"
+    if fcfg.is_file():
+        shutil.copy2(fcfg, handoff_dir / "feature_configs.json")
+
+    # ---- best_config.json: selected config + selection evidence ----
+    cfg_check = None
+    cfg_check_path = out_base / "config_check.csv"
+    if cfg_check_path.is_file():
+        cfg_check = pd.read_csv(cfg_check_path).set_index("model")
+    best_config: dict = {
+        "version": "final-base-handoff-v1",
+        "protocol": "three_role (fit 3 / internal_val 1 / outer_val 1)",
+        "folds": "data/processed/folds_drug_group.csv",
+        "feature_config": FEATURE_CONFIG,
+        "n_features": N_FEATURES,
+        "feature_order": {
+            "existing_models": ["g", "c", "cond", "pca_g", "pca_c", "stats"],
+            "specialized_cnns": ["g", "c", "pca_g", "pca_c", "stats", "cond"],
+        },
+        "label_smoothing": float(merged["smoothing"].iloc[0]),
+        "seed": 42,
+        "selection_rule": "under 953d + smoothing=0.001, run baseline vs HPO best 5-fold; choose lower 206 OOF (mlp keeps HPO hidden=256 because 206 gap 2.2e-5 is noise and 203 is better)",
+        "models": {},
+    }
+    for m in models:
+        entry = {
+            "selected": configs[m].get("config_set", "final"),
+            "train_config": configs[m]["train_config"],
+            "model_config": configs[m]["model_config"],
+            "weights": f"weights/{m}/fold_{{0..4}}_best.pt",
+            "transformers": "transformers/fold_{0..4}_transformers.pkl",
+        }
+        if cfg_check is not None and m in cfg_check.index:
+            r = cfg_check.loc[m]
+            entry.update(
+                {
+                    "baseline_206": float(r["baseline_206"]),
+                    "baseline_203": float(r["baseline_203"]),
+                    "hpo_best_206": float(r["hpo_best_206"]),
+                    "hpo_best_203": float(r["hpo_best_203"]),
+                    "selected_206": float(r["selected_206"]),
+                    "selected_203": float(r["selected_203"]),
+                }
+            )
+        best_config["models"][m] = entry
+    (handoff_dir / "best_config.json").write_text(
+        json.dumps(best_config, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    # ---- recursive manifest (includes weights/transformers) ----
     files = {}
-    for p in sorted(handoff_dir.iterdir()):
-        if p.is_file() and p.name not in ("manifest.json",):
-            files[p.name] = {"bytes": p.stat().st_size, "sha256_16": _sha256_16(p)}
+    for p in sorted(handoff_dir.rglob("*")):
+        if not p.is_file() or p.name == "manifest.json":
+            continue
+        rel = p.relative_to(handoff_dir).as_posix()
+        if rel.startswith("predictions/"):
+            continue  # local inference outputs; not part of the committed package
+        files[rel] = {"bytes": p.stat().st_size, "sha256_16": _sha256_16(p)}
     manifest = {
         "created": time.strftime("%Y-%m-%d %H:%M:%S"),
         "version": "final-base-handoff-v1",
@@ -545,8 +612,10 @@ def export_handoff(out_base: Path, handoff_dir: Path, models: list[str], merged:
         "stack_order": models,
         "oof_stack_shape": [len(models), int(len(data["train_sig_id"])), N_SCORED],
         "test_stack_shape": [len(models), int(len(data["test_sig_id"])), N_SCORED],
+        "n_weights": len(models) * 5,
+        "n_transformers": 5,
         "files": files,
-        "note": "test_*.npy 的 ctl_vehicle 行已置 0；OOF 行序 = folds_drug_group.csv；test 行序 = sample_submission.csv。",
+        "note": "test_*.npy 的 ctl_vehicle 行已置 0；OOF 行序 = folds_drug_group.csv；test 行序 = sample_submission.csv。权重为 7 模型 × 5 折；transformers 为每折 fit-only 的 StandardScaler/PCA/行统计标准化器。",
     }
     (handoff_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"

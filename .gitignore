@@ -84,3 +84,4 @@ results/final_handoff/*/
 results/final_handoff_baseline_check/*/
 results/final_handoff_res_base/*/
 handoff/base_models/*.npy
+handoff/base_models/predictions/

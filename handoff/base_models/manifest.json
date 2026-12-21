@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-20 23:14:17",
+  "created": "2026-12-20 23:57:44",
   "version": "final-base-handoff-v1",
   "protocol": "three_role (fit 3 / internal_val 1 / outer_val 1)",
   "folds": "data/processed/folds_drug_group.csv",
@@ -39,14 +39,28 @@
     3982,
     206
   ],
+  "n_weights": 35,
+  "n_transformers": 5,
   "files": {
+    "best_config.json": {
+      "bytes": 7730,
+      "sha256_16": "0a77b471d318fef6"
+    },
     "configs.json": {
       "bytes": 4677,
       "sha256_16": "7d2965889090aaaa"
     },
+    "feature_configs.json": {
+      "bytes": 273475,
+      "sha256_16": "8d78de7607c734cd"
+    },
     "fold_metrics.csv": {
       "bytes": 3442,
       "sha256_16": "21f8d75b6da510c4"
+    },
+    "inference.py": {
+      "bytes": 5443,
+      "sha256_16": "98eeffde7b2c7d3c"
     },
     "metrics_clustered_branch_1dcnn.json": {
       "bytes": 1542,
@@ -112,6 +126,10 @@
       "bytes": 126596192,
       "sha256_16": "d6969d2716ca46e1"
     },
+    "README.md": {
+      "bytes": 7101,
+      "sha256_16": "4fff20f2b38a3a6e"
+    },
     "summary.csv": {
       "bytes": 1888,
       "sha256_16": "ef177a2c6ef0d818"
@@ -155,7 +173,167 @@
     "test_stack.npy": {
       "bytes": 22968304,
       "sha256_16": "fc7e68cbd7799066"
+    },
+    "transformers/fold_0_transformers.pkl": {
+      "bytes": 2491542,
+      "sha256_16": "521c6929b11e54d0"
+    },
+    "transformers/fold_1_transformers.pkl": {
+      "bytes": 2491542,
+      "sha256_16": "5b7df2956da4469b"
+    },
+    "transformers/fold_2_transformers.pkl": {
+      "bytes": 2491542,
+      "sha256_16": "f6b442743dad18ca"
+    },
+    "transformers/fold_3_transformers.pkl": {
+      "bytes": 2491542,
+      "sha256_16": "054b75862a0a186b"
+    },
+    "transformers/fold_4_transformers.pkl": {
+      "bytes": 2491542,
+      "sha256_16": "797411ffd7c48827"
+    },
+    "weights/clustered_branch_1dcnn/fold_0_best.pt": {
+      "bytes": 705576,
+      "sha256_16": "40c65a7ac98c14c6"
+    },
+    "weights/clustered_branch_1dcnn/fold_1_best.pt": {
+      "bytes": 705576,
+      "sha256_16": "5240d6a364b84279"
+    },
+    "weights/clustered_branch_1dcnn/fold_2_best.pt": {
+      "bytes": 705576,
+      "sha256_16": "0ea17377ec0dbac1"
+    },
+    "weights/clustered_branch_1dcnn/fold_3_best.pt": {
+      "bytes": 705576,
+      "sha256_16": "85b651fa3fa70634"
+    },
+    "weights/clustered_branch_1dcnn/fold_4_best.pt": {
+      "bytes": 705576,
+      "sha256_16": "27d14c093838c27c"
+    },
+    "weights/deepinsight_2dcnn/fold_0_best.pt": {
+      "bytes": 6686141,
+      "sha256_16": "f7d98471cf93971b"
+    },
+    "weights/deepinsight_2dcnn/fold_1_best.pt": {
+      "bytes": 6686141,
+      "sha256_16": "5b49ba8ce8ef04c0"
+    },
+    "weights/deepinsight_2dcnn/fold_2_best.pt": {
+      "bytes": 6686141,
+      "sha256_16": "f8bc1aa763524f25"
+    },
+    "weights/deepinsight_2dcnn/fold_3_best.pt": {
+      "bytes": 6686141,
+      "sha256_16": "8b646a5188b3fb87"
+    },
+    "weights/deepinsight_2dcnn/fold_4_best.pt": {
+      "bytes": 6686141,
+      "sha256_16": "9f36101310b1a4c2"
+    },
+    "weights/direct_1dcnn/fold_0_best.pt": {
+      "bytes": 258974,
+      "sha256_16": "e48bbf8e01cccc0f"
+    },
+    "weights/direct_1dcnn/fold_1_best.pt": {
+      "bytes": 258974,
+      "sha256_16": "8ceceae348d9651f"
+    },
+    "weights/direct_1dcnn/fold_2_best.pt": {
+      "bytes": 258974,
+      "sha256_16": "927a508a3f736e84"
+    },
+    "weights/direct_1dcnn/fold_3_best.pt": {
+      "bytes": 258974,
+      "sha256_16": "ec1c76f630e9a15c"
+    },
+    "weights/direct_1dcnn/fold_4_best.pt": {
+      "bytes": 258974,
+      "sha256_16": "7ef1b9b68a0c21a8"
+    },
+    "weights/lr/fold_0_best.pt": {
+      "bytes": 788453,
+      "sha256_16": "5dfa140a5d153e6c"
+    },
+    "weights/lr/fold_1_best.pt": {
+      "bytes": 788453,
+      "sha256_16": "73bacd05c96cc6ec"
+    },
+    "weights/lr/fold_2_best.pt": {
+      "bytes": 788453,
+      "sha256_16": "569201934fda1cde"
+    },
+    "weights/lr/fold_3_best.pt": {
+      "bytes": 788453,
+      "sha256_16": "1627ae3018c9e445"
+    },
+    "weights/lr/fold_4_best.pt": {
+      "bytes": 788453,
+      "sha256_16": "62dccdeee58a3041"
+    },
+    "weights/mlp/fold_0_best.pt": {
+      "bytes": 1739925,
+      "sha256_16": "1b8e1f6d5c6afcaa"
+    },
+    "weights/mlp/fold_1_best.pt": {
+      "bytes": 1739925,
+      "sha256_16": "1e445ac2b9e7f9bb"
+    },
+    "weights/mlp/fold_2_best.pt": {
+      "bytes": 1739925,
+      "sha256_16": "2224891e156af54d"
+    },
+    "weights/mlp/fold_3_best.pt": {
+      "bytes": 1739925,
+      "sha256_16": "bafa9ac35e41c779"
+    },
+    "weights/mlp/fold_4_best.pt": {
+      "bytes": 1739925,
+      "sha256_16": "d1bba8ae6be63580"
+    },
+    "weights/proj_1dcnn/fold_0_best.pt": {
+      "bytes": 4338206,
+      "sha256_16": "f206f06e321b3f03"
+    },
+    "weights/proj_1dcnn/fold_1_best.pt": {
+      "bytes": 4338206,
+      "sha256_16": "905c710bab790fcc"
+    },
+    "weights/proj_1dcnn/fold_2_best.pt": {
+      "bytes": 4338206,
+      "sha256_16": "1bd74a287b618c6c"
+    },
+    "weights/proj_1dcnn/fold_3_best.pt": {
+      "bytes": 4338206,
+      "sha256_16": "abe227c10c714f6d"
+    },
+    "weights/proj_1dcnn/fold_4_best.pt": {
+      "bytes": 4338206,
+      "sha256_16": "f01b90e87367f8dd"
+    },
+    "weights/res_mlp/fold_0_best.pt": {
+      "bytes": 21663589,
+      "sha256_16": "90265ba64f65bbee"
+    },
+    "weights/res_mlp/fold_1_best.pt": {
+      "bytes": 21663589,
+      "sha256_16": "80b1c0fdd4395684"
+    },
+    "weights/res_mlp/fold_2_best.pt": {
+      "bytes": 21663589,
+      "sha256_16": "4e17ef19877b2cc7"
+    },
+    "weights/res_mlp/fold_3_best.pt": {
+      "bytes": 21663589,
+      "sha256_16": "9c13e9db679effd6"
+    },
+    "weights/res_mlp/fold_4_best.pt": {
+      "bytes": 21663589,
+      "sha256_16": "fd564f183dbb8699"
     }
   },
-  "note": "test_*.npy 的 ctl_vehicle 行已置 0；OOF 行序 = folds_drug_group.csv；test 行序 = sample_submission.csv。"
+  "note": "test_*.npy 的 ctl_vehicle 行已置 0；OOF 行序 = folds_drug_group.csv；test 行序 = sample_submission.csv。权重为 7 模型 × 5 折；transformers 为每折 fit-only 的 StandardScaler/PCA/行统计标准化器。"
 }

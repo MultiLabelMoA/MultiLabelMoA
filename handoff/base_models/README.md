@@ -17,10 +17,18 @@
 | `fold_metrics.csv` | 35 行逐折明细（val loss、best epoch、n_fit/n_outer） |
 | `configs.json` | 每个模型的 train_config / model_config / 特征 / 平滑 |
 | `metrics_{model}.json` | 单模型完整指标 |
-| `manifest.json` | 版本、协议、形状、文件大小与 sha256 前 16 位 |
+| `manifest.json` | 版本、协议、形状、文件大小与 sha256 前 16 位（含权重与 transformers） |
 | `README.md` | 本文件 |
+| `weights/<model>/fold_{0..4}_best.pt` | **35 个模型权重**（7 模型 × 5 折）；checkpoint 内含 `state_dict`、`model_config`、`train_config`、`feature_config`、`smoothing` |
+| `transformers/fold_{0..4}_transformers.pkl` | 每折 fit-only 的 `StandardScaler` / PCA / 行统计标准化器，用于从原始特征重建 953 维 |
+| `feature_configs.json` | 953 维 `base_pca_stats` 的列定义（来自 `src/build_features.py`） |
+| `best_config.json` | **最终配置方案**：每模型选 baseline 还是 HPO best、对应 206/203、train_config / model_config、权重路径 |
+| `inference.py` | 从权重 + 特征缓存复现测试预测的脚本（已验证与 `test_*.npy` 逐元素一致） |
+| `predictions/` | `inference.py` 的输出（本地生成；`test_stack.npy`、`submission_res_mlp.csv`） |
 
 `stack_order`：`lr`、`mlp`、`res_mlp`、`proj_1dcnn`、`direct_1dcnn`、`clustered_branch_1dcnn`、`deepinsight_2dcnn`。
+
+> **入库说明**：权重（约 172.5 MB，35 个 `.pt`）与 transformers（约 11.9 MB，5 个 `.pkl`）**已提交进代码仓**；`oof_*.npy` / `test_*.npy` / `*_stack.npy` 等约 300 MB 预测数组在本地保留并 gitignore，可用 `inference.py`（测试）或 `src/train_final_handoff.py`（训练/ OOF）重建。
 
 ## 2. 数据与评估契约（务必先读）
 
@@ -66,11 +74,25 @@ p_test = test.mean(axis=0)
 
 提交时按 `test_sig_id.npy` 与 `sample_submission.csv` 对齐；`test_*.npy` 的 `ctl_vehicle` 行已是 0。
 
-## 5. 复现
+## 5. 权重与推理
+
+`weights/<model>/fold_{0..4}_best.pt` 是最终 7 个基模的 35 个 checkpoint；每个 checkpoint 自带 `model_config`、`train_config`、`feature_config`、`smoothing`，可直接重建模型并 `load_state_dict`。`transformers/` 是每折 fit-only 的特征变换器，配合 `feature_configs.json` 可从原始 `train_features.csv` / `test_features.csv` 重建 953 维输入（先运行 `python src/build_features.py` 生成 `results/features/`）。
+
+**一键复现测试预测**（已验证 7 个模型与 `test_<model>.npy` 的最大绝对差为 0）：
+
+```bash
+# 先确保 results/features/round_{k}_test.npz 存在（否则 python src/build_features.py）
+python handoff/base_models/inference.py \
+    --submission handoff/base_models/predictions/submission_res_mlp.csv
+```
+
+输出：`predictions/test_<model>.npy`、`predictions/test_stack.npy`、`predictions/verification.json`，以及 `--submission` 指定的提交 CSV（默认用 `res_mlp`，可用 `--submission-model` 换模型）。
+
+## 6. 复现训练与配置复核
 
 ```bash
 python src/train_final_handoff.py --models all --config-set final --smoothing 0.001 \
     --out-dir results/final_handoff --handoff-dir handoff/base_models
 ```
 
-配置复核与 2×2 分解见 `FINAL_HANDOFF.md` 第 3、5 节。
+配置复核与 2×2 分解见 `FINAL_HANDOFF.md` 第 3、5 节；`best_config.json` 记录了每模型最终选择与 baseline/HPO 对照数字。

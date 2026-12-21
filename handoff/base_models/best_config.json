@@ -1,0 +1,264 @@
+{
+  "version": "final-base-handoff-v1",
+  "protocol": "three_role (fit 3 / internal_val 1 / outer_val 1)",
+  "folds": "data/processed/folds_drug_group.csv",
+  "feature_config": "base_pca_stats",
+  "n_features": 953,
+  "feature_order": {
+    "existing_models": [
+      "g",
+      "c",
+      "cond",
+      "pca_g",
+      "pca_c",
+      "stats"
+    ],
+    "specialized_cnns": [
+      "g",
+      "c",
+      "pca_g",
+      "pca_c",
+      "stats",
+      "cond"
+    ]
+  },
+  "label_smoothing": 0.001,
+  "seed": 42,
+  "selection_rule": "under 953d + smoothing=0.001, run baseline vs HPO best 5-fold; choose lower 206 OOF (mlp keeps HPO hidden=256 because 206 gap 2.2e-5 is noise and 203 is better)",
+  "models": {
+    "lr": {
+      "selected": "final",
+      "train_config": {
+        "epochs": 150,
+        "batch_size": 512,
+        "lr": 0.03,
+        "weight_decay": 0.01,
+        "patience": 25,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "lr",
+        "n_features": 953
+      },
+      "weights": "weights/lr/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl",
+      "baseline_206": 0.026681446945378544,
+      "baseline_203": 0.02471210807752658,
+      "hpo_best_206": 0.026149,
+      "hpo_best_203": 0.023823,
+      "selected_206": 0.026148731507724884,
+      "selected_203": 0.02382310801001465
+    },
+    "mlp": {
+      "selected": "final",
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 256,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "mlp",
+        "n_features": 953
+      },
+      "weights": "weights/mlp/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl",
+      "baseline_206": 0.02157047661444204,
+      "baseline_203": 0.01970262339056681,
+      "hpo_best_206": 0.021592,
+      "hpo_best_203": 0.019457,
+      "selected_206": 0.021592178884609202,
+      "selected_203": 0.019456585264025685
+    },
+    "res_mlp": {
+      "selected": "final",
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "res_mlp",
+        "n_features": 953
+      },
+      "weights": "weights/res_mlp/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl",
+      "baseline_206": 0.02133378125929785,
+      "baseline_203": 0.01944299922943704,
+      "hpo_best_206": 0.021524,
+      "hpo_best_203": 0.019692,
+      "selected_206": 0.02133378125929785,
+      "selected_203": 0.01944299922943704
+    },
+    "proj_1dcnn": {
+      "selected": "final",
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "proj_1dcnn",
+        "n_features": 953
+      },
+      "weights": "weights/proj_1dcnn/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl",
+      "baseline_206": 0.02137172306435843,
+      "baseline_203": 0.019364731109374665,
+      "hpo_best_206": 0.021372,
+      "hpo_best_203": 0.019365,
+      "selected_206": 0.02137172306435843,
+      "selected_203": 0.019364731109374665
+    },
+    "direct_1dcnn": {
+      "selected": "final",
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.1,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "direct_1dcnn",
+        "n_features": 953
+      },
+      "weights": "weights/direct_1dcnn/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl",
+      "baseline_206": 0.02318422418381014,
+      "baseline_203": 0.020637609306924334,
+      "hpo_best_206": 0.023148,
+      "hpo_best_203": 0.020652,
+      "selected_206": 0.023147834066694437,
+      "selected_203": 0.020651734220265762
+    },
+    "clustered_branch_1dcnn": {
+      "selected": "final",
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "clustered_branch_1dcnn",
+        "n_g": 772,
+        "n_c": 100,
+        "n_cond": 81,
+        "g_channels": [
+          32,
+          64,
+          128
+        ],
+        "c_channels": [
+          16,
+          32
+        ],
+        "kernel_size": 5,
+        "dropout": 0.2,
+        "head_hidden": 256,
+        "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+      },
+      "weights": "weights/clustered_branch_1dcnn/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl",
+      "baseline_206": 0.02156687773188788,
+      "baseline_203": 0.01913362460140118,
+      "hpo_best_206": 0.021645,
+      "hpo_best_203": 0.019154,
+      "selected_206": 0.02156687773188788,
+      "selected_203": 0.01913362460140118
+    },
+    "deepinsight_2dcnn": {
+      "selected": "final",
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "deepinsight_2dcnn",
+        "n_features": 872,
+        "n_cond": 81,
+        "channels": [
+          32,
+          64,
+          128,
+          128
+        ],
+        "kernel_size": 5,
+        "dropout": 0.2,
+        "head_hidden": 256,
+        "img_size": 32,
+        "pca_components": 50,
+        "embed_method": "tsne",
+        "tsne_metric": "cosine",
+        "perplexity": 30.0,
+        "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+      },
+      "weights": "weights/deepinsight_2dcnn/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl",
+      "baseline_206": 0.021474127424567908,
+      "baseline_203": 0.018979988603789775,
+      "hpo_best_206": 0.021404,
+      "hpo_best_203": 0.018979,
+      "selected_206": 0.02140409514362958,
+      "selected_203": 0.018979404743212944
+    }
+  }
+}

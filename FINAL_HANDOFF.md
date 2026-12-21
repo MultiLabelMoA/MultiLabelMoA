@@ -86,10 +86,15 @@
 
 ## 4. HANDOFF 交付包
 
-目录：`handoff/base_models/`（数组约 300 MB，`*.npy` 已加入 `.gitignore`；README / manifest / configs / summary / metrics 会提交）。
+目录：`handoff/base_models/`。**权重（35 个 `.pt`，约 172.5 MB）与特征变换器（5 个 `.pkl`，约 11.9 MB）已提交进代码仓**；`oof_*.npy` / `test_*.npy` / `*_stack.npy` 等约 300 MB 预测数组在本地保留并 gitignore，可用 `inference.py`（测试预测）或 `src/train_final_handoff.py`（训练/OOF）重建。
 
 | 文件 | 形状 / 内容 |
 |---|---|
+| `weights/<model>/fold_{0..4}_best.pt` | **35 个最终权重**（7 模型 × 5 折）；checkpoint 内含 `state_dict`、`model_config`、`train_config`、`feature_config`、`smoothing` |
+| `transformers/fold_{0..4}_transformers.pkl` | 每折 fit-only 的 StandardScaler / PCA / 行统计标准化器 |
+| `feature_configs.json` | 953 维 `base_pca_stats` 的列定义 |
+| `best_config.json` | 最终配置方案：每模型选 baseline 还是 HPO best、baseline/HPO/最终 206/203、train_config / model_config、权重路径 |
+| `inference.py` | 从权重 + 特征缓存复现测试预测（已验证 7 个模型与 `test_*.npy` 最大绝对差为 0） |
 | `oof_{model}.npy` | (21,948, 206)，行序 = `folds_drug_group.csv`，每条样本只来自它自己那轮的 `outer_val` |
 | `test_{model}.npy` | (3,982, 206)，行序 = `sample_submission.csv`，5 折等权平均，358 条 `ctl_vehicle` 行已置 0 |
 | `oof_stack.npy` | (7, 21,948, 206)，顺序 = `manifest.json` 的 `stack_order` |
@@ -99,8 +104,9 @@
 | `fold_metrics.csv` | 35 行逐折明细（val loss、best epoch、n_fit/outer） |
 | `configs.json` | 每个模型的 train_config / model_config / 特征 / 平滑 |
 | `metrics_{model}.json` | 单模型完整指标 |
-| `manifest.json` | 版本、协议、形状、文件大小与 sha256 前 16 位 |
-| `README.md` | 交付契约与使用说明 |
+| `manifest.json` | 版本、协议、形状、文件大小与 sha256 前 16 位（递归含 weights/transformers） |
+| `README.md` | 交付契约、权重说明与使用示例 |
+| `predictions/` | `inference.py` 输出（本地；`test_stack.npy`、`submission_res_mlp.csv`） |
 
 **契约**：
 
@@ -139,9 +145,13 @@ python src/train_final_handoff.py --models res_mlp --config-set recommended --sm
 # 2×2 特征/平滑分解
 python tools/check_final_effects.py
 
-# 只重算汇总与 handoff（不重训）
+# 只重算汇总与 handoff（不重训；会复制权重/transformers、写 best_config 与 manifest）
 python src/train_final_handoff.py --models all --summarize-only \
     --out-dir results/final_handoff --handoff-dir handoff/base_models
+
+# 从已保存权重复现测试预测（验证与 test_*.npy 逐元素一致）
+python handoff/base_models/inference.py \
+    --submission handoff/base_models/predictions/submission_res_mlp.csv
 ```
 
 ---
