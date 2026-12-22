@@ -1,0 +1,84 @@
+[
+  {
+    "id": "deep_00_base",
+    "train": {},
+    "arch": {}
+  },
+  {
+    "id": "deep_01_lr3e4",
+    "train": {
+      "lr": 0.0003
+    },
+    "arch": {}
+  },
+  {
+    "id": "deep_02_lr3e3",
+    "train": {
+      "lr": 0.003
+    },
+    "arch": {}
+  },
+  {
+    "id": "deep_03_drop1",
+    "train": {
+      "dropout": 0.1
+    },
+    "arch": {}
+  },
+  {
+    "id": "deep_04_drop3",
+    "train": {
+      "dropout": 0.3
+    },
+    "arch": {}
+  },
+  {
+    "id": "deep_05_head128",
+    "train": {},
+    "arch": {
+      "head_hidden": 128
+    }
+  },
+  {
+    "id": "deep_06_head512",
+    "train": {},
+    "arch": {
+      "head_hidden": 512
+    }
+  },
+  {
+    "id": "deep_07_k5",
+    "train": {},
+    "arch": {
+      "kernel_size": 5
+    }
+  },
+  {
+    "id": "deep_08_pca30",
+    "train": {},
+    "arch": {
+      "pca_components": 30
+    }
+  },
+  {
+    "id": "deep_09_pca80",
+    "train": {},
+    "arch": {
+      "pca_components": 80
+    }
+  },
+  {
+    "id": "deep_10_perp20",
+    "train": {},
+    "arch": {
+      "perplexity": 20.0
+    }
+  },
+  {
+    "id": "deep_11_img48",
+    "train": {},
+    "arch": {
+      "img_size": 48
+    }
+  }
+]

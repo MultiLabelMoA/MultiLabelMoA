@@ -1,0 +1,38 @@
+{
+  "model": "res_mlp",
+  "config_id": "res_04_lr1e4",
+  "task": "scored_only",
+  "n_outputs": 206,
+  "n_params": 5322958,
+  "oof_logloss": 0.02158586680350176,
+  "oof_logloss_excl_dominant": 0.019632195280328876,
+  "fold_mean": 0.02158603073980444,
+  "fold_std": 0.0016788325532256202,
+  "fold_logloss": [
+    0.024252129417182508,
+    0.02123013286703102,
+    0.019359460493918026,
+    0.02251800603352716,
+    0.02057042488736349
+  ],
+  "total_seconds": 53.01,
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_overrides": {
+    "lr": 0.0001
+  },
+  "arch_overrides": {},
+  "config": {
+    "id": "res_04_lr1e4",
+    "train": {
+      "lr": 0.0001
+    },
+    "arch": {}
+  }
+}

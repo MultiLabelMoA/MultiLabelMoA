@@ -1,0 +1,15 @@
+[07:54:19] model=clustered_branch_1dcnn configs=12 rounds=[0, 1, 2, 3, 4] seed=42 device=cuda
+[07:56:37] baseline check: got=0.023606 existing=0.023606 delta=+0.000000
+[07:56:37] [1/12] clust_00_base: oof206=0.023606 oof203=0.021279 fold=0.023606±0.001802 params=150,238 time=136.5s
+[07:59:49] [2/12] clust_01_lr3e4: oof206=0.023243 oof203=0.020889 fold=0.023243±0.001952 params=150,238 time=191.9s
+[08:00:49] [3/12] clust_02_lr3e3: oof206=0.023771 oof203=0.021207 fold=0.023771±0.002354 params=150,238 time=60.3s
+[08:02:39] [4/12] clust_03_drop1: oof206=0.023098 oof203=0.020717 fold=0.023099±0.002088 params=150,238 time=110.0s
+[08:03:50] [5/12] clust_04_drop3: oof206=0.024484 oof203=0.022138 fold=0.024485±0.001884 params=150,238 time=70.7s
+[08:05:25] [6/12] clust_05_head128: oof206=0.023405 oof203=0.021080 fold=0.023405±0.001851 params=102,494 time=94.7s
+[08:06:04] [7/12] clust_06_head512: oof206=0.024546 oof203=0.022295 fold=0.024546±0.001832 params=245,726 time=39.1s
+[08:07:38] [8/12] clust_07_k3: oof206=0.023855 oof203=0.021325 fold=0.023856±0.002164 params=128,638 time=94.2s
+[08:09:14] [9/12] clust_08_k7: oof206=0.023386 oof203=0.021201 fold=0.023386±0.001705 params=171,838 time=96.2s
+[08:10:28] [10/12] clust_09_small: oof206=0.023470 oof203=0.020855 fold=0.023470±0.002359 params=89,046 time=74.4s
+[08:13:22] [11/12] clust_10_large: oof206=0.023501 oof203=0.021149 fold=0.023501±0.001963 params=353,262 time=173.1s
+[08:14:36] [12/12] clust_11_wd1e3: oof206=0.023509 oof203=0.021267 fold=0.023509±0.001728 params=150,238 time=74.1s
+[08:14:36] BEST clustered_branch_1dcnn: clust_03_drop1 oof206=0.023098 oof203=0.020717

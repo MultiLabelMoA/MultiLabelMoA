@@ -1,0 +1,2 @@
+[08:45:01] verify model=lr split=Dplus config=lr_02_lr3e2 seed=42
+[08:45:21] DONE Dplus/lr: OOF=0.025569 OOF203=0.024035 total=19.5s

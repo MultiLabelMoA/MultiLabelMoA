@@ -1,0 +1,100 @@
+[
+  {
+    "id": "clust_00_base",
+    "train": {},
+    "arch": {}
+  },
+  {
+    "id": "clust_01_lr3e4",
+    "train": {
+      "lr": 0.0003
+    },
+    "arch": {}
+  },
+  {
+    "id": "clust_02_lr3e3",
+    "train": {
+      "lr": 0.003
+    },
+    "arch": {}
+  },
+  {
+    "id": "clust_03_drop1",
+    "train": {
+      "dropout": 0.1
+    },
+    "arch": {}
+  },
+  {
+    "id": "clust_04_drop3",
+    "train": {
+      "dropout": 0.3
+    },
+    "arch": {}
+  },
+  {
+    "id": "clust_05_head128",
+    "train": {},
+    "arch": {
+      "head_hidden": 128
+    }
+  },
+  {
+    "id": "clust_06_head512",
+    "train": {},
+    "arch": {
+      "head_hidden": 512
+    }
+  },
+  {
+    "id": "clust_07_k3",
+    "train": {},
+    "arch": {
+      "kernel_size": 3
+    }
+  },
+  {
+    "id": "clust_08_k7",
+    "train": {},
+    "arch": {
+      "kernel_size": 7
+    }
+  },
+  {
+    "id": "clust_09_small",
+    "train": {},
+    "arch": {
+      "g_channels": [
+        16,
+        32,
+        64
+      ],
+      "c_channels": [
+        8,
+        16
+      ]
+    }
+  },
+  {
+    "id": "clust_10_large",
+    "train": {},
+    "arch": {
+      "g_channels": [
+        64,
+        128,
+        256
+      ],
+      "c_channels": [
+        32,
+        64
+      ]
+    }
+  },
+  {
+    "id": "clust_11_wd1e3",
+    "train": {
+      "weight_decay": 0.001
+    },
+    "arch": {}
+  }
+]

@@ -1,0 +1,2 @@
+[08:46:49] verify model=proj_1dcnn split=E config=proj_00_base seed=42
+[08:47:29] DONE E/proj_1dcnn: OOF=0.019016 OOF203=0.018433 total=40.0s

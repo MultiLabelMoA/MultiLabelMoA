@@ -1,0 +1,2 @@
+[08:47:23] verify model=direct_1dcnn split=Dplus config=direct_03_drop1 seed=42
+[08:54:10] DONE Dplus/direct_1dcnn: OOF=0.022567 OOF203=0.020760 total=407.1s

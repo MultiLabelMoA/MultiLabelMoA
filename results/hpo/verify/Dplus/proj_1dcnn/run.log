@@ -1,0 +1,2 @@
+[08:46:47] verify model=proj_1dcnn split=Dplus config=proj_00_base seed=42
+[08:47:22] DONE Dplus/proj_1dcnn: OOF=0.021236 OOF203=0.019422 total=34.9s

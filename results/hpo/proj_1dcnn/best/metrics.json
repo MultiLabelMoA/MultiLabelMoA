@@ -1,0 +1,34 @@
+{
+  "model": "proj_1dcnn",
+  "config_id": "proj_00_base",
+  "task": "scored_only",
+  "n_outputs": 206,
+  "n_params": 1001166,
+  "oof_logloss": 0.021268422005615795,
+  "oof_logloss_excl_dominant": 0.019317051353855835,
+  "fold_mean": 0.021268590936696356,
+  "fold_std": 0.0019815567402885126,
+  "fold_logloss": [
+    0.024893578636918753,
+    0.0209845354189336,
+    0.01903518372910404,
+    0.02135130259291517,
+    0.020078354305610214
+  ],
+  "total_seconds": 47.15,
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_overrides": {},
+  "arch_overrides": {},
+  "config": {
+    "id": "proj_00_base",
+    "train": {},
+    "arch": {}
+  }
+}

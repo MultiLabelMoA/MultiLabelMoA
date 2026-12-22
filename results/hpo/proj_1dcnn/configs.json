@@ -1,0 +1,70 @@
+[
+  {
+    "id": "proj_00_base",
+    "train": {},
+    "arch": {}
+  },
+  {
+    "id": "proj_01_c32",
+    "train": {
+      "proj_channels": 32
+    },
+    "arch": {}
+  },
+  {
+    "id": "proj_02_c128",
+    "train": {
+      "proj_channels": 128
+    },
+    "arch": {}
+  },
+  {
+    "id": "proj_03_l8",
+    "train": {
+      "proj_length": 8
+    },
+    "arch": {}
+  },
+  {
+    "id": "proj_04_l32",
+    "train": {
+      "proj_length": 32
+    },
+    "arch": {}
+  },
+  {
+    "id": "proj_05_lr3e4",
+    "train": {
+      "lr": 0.0003
+    },
+    "arch": {}
+  },
+  {
+    "id": "proj_06_lr3e3",
+    "train": {
+      "lr": 0.003
+    },
+    "arch": {}
+  },
+  {
+    "id": "proj_07_drop1",
+    "train": {
+      "dropout": 0.1
+    },
+    "arch": {}
+  },
+  {
+    "id": "proj_08_drop3",
+    "train": {
+      "dropout": 0.3
+    },
+    "arch": {}
+  },
+  {
+    "id": "proj_09_wd1e3",
+    "train": {
+      "weight_decay": 0.001
+    },
+    "arch": {}
+  }
+]

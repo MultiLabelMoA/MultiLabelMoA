@@ -1,0 +1,51 @@
+[
+  {
+    "id": "lr_00_base",
+    "train": {},
+    "arch": {}
+  },
+  {
+    "id": "lr_01_lr3e3",
+    "train": {
+      "lr": 0.003
+    },
+    "arch": {}
+  },
+  {
+    "id": "lr_02_lr3e2",
+    "train": {
+      "lr": 0.03
+    },
+    "arch": {}
+  },
+  {
+    "id": "lr_03_wd1e3",
+    "train": {
+      "weight_decay": 0.001
+    },
+    "arch": {}
+  },
+  {
+    "id": "lr_04_wd1e1",
+    "train": {
+      "weight_decay": 0.1
+    },
+    "arch": {}
+  },
+  {
+    "id": "lr_05_lr3e3_wd1e3",
+    "train": {
+      "lr": 0.003,
+      "weight_decay": 0.001
+    },
+    "arch": {}
+  },
+  {
+    "id": "lr_06_lr3e2_wd1e1",
+    "train": {
+      "lr": 0.03,
+      "weight_decay": 0.1
+    },
+    "arch": {}
+  }
+]

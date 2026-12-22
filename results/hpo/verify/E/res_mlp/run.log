@@ -1,0 +1,2 @@
+[08:45:54] verify model=res_mlp split=E config=res_04_lr1e4 seed=42
+[08:46:48] DONE E/res_mlp: OOF=0.018977 OOF203=0.018569 total=53.7s

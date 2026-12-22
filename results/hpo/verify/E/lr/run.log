@@ -1,0 +1,2 @@
+[08:45:01] verify model=lr split=E config=lr_02_lr3e2 seed=42
+[08:45:20] DONE E/lr: OOF=0.022669 OOF203=0.022236 total=19.1s

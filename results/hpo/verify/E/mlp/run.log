@@ -1,0 +1,2 @@
+[08:45:21] verify model=mlp split=E config=mlp_01_h256 seed=42
+[08:45:53] DONE E/mlp: OOF=0.018952 OOF203=0.018478 total=32.0s

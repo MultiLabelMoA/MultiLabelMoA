@@ -1,0 +1,16 @@
+{
+  "model": "deepinsight_2dcnn",
+  "config_id": "deep_07_k5",
+  "train_overrides": {},
+  "arch_overrides": {
+    "kernel_size": 5
+  },
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

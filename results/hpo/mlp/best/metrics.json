@@ -1,0 +1,38 @@
+{
+  "model": "mlp",
+  "config_id": "mlp_01_h256",
+  "task": "scored_only",
+  "n_outputs": 206,
+  "n_params": 411342,
+  "oof_logloss": 0.021650748136971456,
+  "oof_logloss_excl_dominant": 0.01944313048840187,
+  "fold_mean": 0.021650936414732924,
+  "fold_std": 0.0021354853038059183,
+  "fold_logloss": [
+    0.025367743085710538,
+    0.02138600339081968,
+    0.018921739067474967,
+    0.022066450052444637,
+    0.020512746477214815
+  ],
+  "total_seconds": 52.62,
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_overrides": {
+    "hidden": 256
+  },
+  "arch_overrides": {},
+  "config": {
+    "id": "mlp_01_h256",
+    "train": {
+      "hidden": 256
+    },
+    "arch": {}
+  }
+}

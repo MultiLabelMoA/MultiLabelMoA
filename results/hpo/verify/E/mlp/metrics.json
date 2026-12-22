@@ -1,0 +1,26 @@
+{
+  "model": "mlp",
+  "split": "E",
+  "config_id": "mlp_01_h256",
+  "seed": 42,
+  "n_params": 411342,
+  "oof_logloss": 0.018952399204019837,
+  "oof_logloss_excl_dominant": 0.018478129980719602,
+  "fold_mean": 0.018956879177746088,
+  "fold_std": 0.0006595959129603196,
+  "fold_logloss": [
+    0.019574633906289267,
+    0.019702121249029276,
+    0.01898337937571235,
+    0.01863109814258624,
+    0.0178931632151133
+  ],
+  "total_preprocess_seconds": 1.26,
+  "total_train_seconds": 29.94,
+  "total_infer_seconds": 0.08,
+  "total_seconds": 31.99,
+  "train_overrides": {
+    "hidden": 256
+  },
+  "arch_overrides": {}
+}

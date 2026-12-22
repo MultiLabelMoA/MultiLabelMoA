@@ -1,0 +1,2 @@
+[08:54:10] verify model=clustered_branch_1dcnn split=Dplus config=clust_03_drop1 seed=42
+[08:57:28] DONE Dplus/clustered_branch_1dcnn: OOF=0.022616 OOF203=0.020839 total=197.8s

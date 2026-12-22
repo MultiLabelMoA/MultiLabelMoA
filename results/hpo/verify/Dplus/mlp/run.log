@@ -1,0 +1,2 @@
+[08:45:22] verify model=mlp split=Dplus config=mlp_01_h256 seed=42
+[08:45:52] DONE Dplus/mlp: OOF=0.020880 OOF203=0.019778 total=30.5s

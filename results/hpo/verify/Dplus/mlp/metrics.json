@@ -1,0 +1,26 @@
+{
+  "model": "mlp",
+  "split": "Dplus",
+  "config_id": "mlp_01_h256",
+  "seed": 42,
+  "n_params": 411342,
+  "oof_logloss": 0.020880422169872896,
+  "oof_logloss_excl_dominant": 0.019777710653459124,
+  "fold_mean": 0.020880332077949558,
+  "fold_std": 0.0010392050428752824,
+  "fold_logloss": [
+    0.02210764946499133,
+    0.01975777200807022,
+    0.020025554614270125,
+    0.02035495975906581,
+    0.02215572454335031
+  ],
+  "total_preprocess_seconds": 1.27,
+  "total_train_seconds": 28.52,
+  "total_infer_seconds": 0.09,
+  "total_seconds": 30.51,
+  "train_overrides": {
+    "hidden": 256
+  },
+  "arch_overrides": {}
+}

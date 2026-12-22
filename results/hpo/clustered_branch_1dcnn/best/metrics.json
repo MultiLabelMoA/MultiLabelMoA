@@ -1,0 +1,38 @@
+{
+  "model": "clustered_branch_1dcnn",
+  "config_id": "clust_03_drop1",
+  "task": "scored_only",
+  "n_outputs": 206,
+  "n_params": 150238,
+  "oof_logloss": 0.023098458753008855,
+  "oof_logloss_excl_dominant": 0.02071671627411667,
+  "fold_mean": 0.02309865693027674,
+  "fold_std": 0.0020883264738745196,
+  "fold_logloss": [
+    0.026823994984864707,
+    0.022502927154955558,
+    0.020959949243847226,
+    0.02372291355105231,
+    0.021483499716663895
+  ],
+  "total_seconds": 110.0,
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_overrides": {
+    "dropout": 0.1
+  },
+  "arch_overrides": {},
+  "config": {
+    "id": "clust_03_drop1",
+    "train": {
+      "dropout": 0.1
+    },
+    "arch": {}
+  }
+}

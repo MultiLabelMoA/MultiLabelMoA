@@ -1,0 +1,2 @@
+[08:59:30] verify model=deepinsight_2dcnn split=E config=deep_07_k5 seed=42
+[09:04:16] DONE E/deepinsight_2dcnn: OOF=0.019938 OOF203=0.019270 total=285.9s

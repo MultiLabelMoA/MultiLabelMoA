@@ -1,0 +1,16 @@
+{
+  "model": "lr",
+  "config_id": "lr_02_lr3e2",
+  "train_overrides": {
+    "lr": 0.03
+  },
+  "arch_overrides": {},
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

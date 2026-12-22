@@ -1,0 +1,26 @@
+{
+  "model": "res_mlp",
+  "split": "Dplus",
+  "config_id": "res_04_lr1e4",
+  "seed": 42,
+  "n_params": 5322958,
+  "oof_logloss": 0.020801996827095607,
+  "oof_logloss_excl_dominant": 0.01968408306063649,
+  "fold_mean": 0.020801920335207152,
+  "fold_std": 0.0010098942319688613,
+  "fold_logloss": [
+    0.02270475138511863,
+    0.02006083560847127,
+    0.019864161093957118,
+    0.02057816427564609,
+    0.020801689312842674
+  ],
+  "total_preprocess_seconds": 1.32,
+  "total_train_seconds": 50.93,
+  "total_infer_seconds": 0.2,
+  "total_seconds": 53.41,
+  "train_overrides": {
+    "lr": 0.0001
+  },
+  "arch_overrides": {}
+}

@@ -1,0 +1,16 @@
+{
+  "model": "direct_1dcnn",
+  "config_id": "direct_03_drop1",
+  "train_overrides": {
+    "dropout": 0.1
+  },
+  "arch_overrides": {},
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

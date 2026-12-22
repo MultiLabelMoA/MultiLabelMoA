@@ -1,0 +1,2 @@
+[08:45:53] verify model=res_mlp split=Dplus config=res_04_lr1e4 seed=42
+[08:46:46] DONE Dplus/res_mlp: OOF=0.020802 OOF203=0.019684 total=53.4s

@@ -1,0 +1,38 @@
+{
+  "model": "deepinsight_2dcnn",
+  "config_id": "deep_07_k5",
+  "task": "scored_only",
+  "n_outputs": 206,
+  "n_params": 754606,
+  "oof_logloss": 0.0224016891344145,
+  "oof_logloss_excl_dominant": 0.020026676965018746,
+  "fold_mean": 0.022401900080112107,
+  "fold_std": 0.0023112481508111623,
+  "fold_logloss": [
+    0.026674099515587933,
+    0.021686778179962906,
+    0.0201653881678569,
+    0.02275953681562043,
+    0.020723697721532357
+  ],
+  "total_seconds": 157.64,
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_overrides": {},
+  "arch_overrides": {
+    "kernel_size": 5
+  },
+  "config": {
+    "id": "deep_07_k5",
+    "train": {},
+    "arch": {
+      "kernel_size": 5
+    }
+  }
+}

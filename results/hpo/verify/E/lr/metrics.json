@@ -1,0 +1,26 @@
+{
+  "model": "lr",
+  "split": "E",
+  "config_id": "lr_02_lr3e2",
+  "seed": 42,
+  "n_params": 180662,
+  "oof_logloss": 0.022668953731531143,
+  "oof_logloss_excl_dominant": 0.022235760118589024,
+  "fold_mean": 0.02267248426912624,
+  "fold_std": 0.0006477293786438091,
+  "fold_logloss": [
+    0.023545356530410406,
+    0.02323567316162473,
+    0.02258025680002384,
+    0.02223211508337193,
+    0.02176901977020029
+  ],
+  "total_preprocess_seconds": 1.28,
+  "total_train_seconds": 17.03,
+  "total_infer_seconds": 0.06,
+  "total_seconds": 19.15,
+  "train_overrides": {
+    "lr": 0.03
+  },
+  "arch_overrides": {}
+}

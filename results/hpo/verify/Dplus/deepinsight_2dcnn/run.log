@@ -1,0 +1,2 @@
+[08:57:29] verify model=deepinsight_2dcnn split=Dplus config=deep_07_k5 seed=42
+[09:02:39] DONE Dplus/deepinsight_2dcnn: OOF=0.021750 OOF203=0.020661 total=309.8s

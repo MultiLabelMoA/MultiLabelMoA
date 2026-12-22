@@ -1,0 +1,26 @@
+{
+  "model": "direct_1dcnn",
+  "split": "E",
+  "config_id": "direct_03_drop1",
+  "seed": 42,
+  "n_params": 62286,
+  "oof_logloss": 0.021010506171907493,
+  "oof_logloss_excl_dominant": 0.020123472980103727,
+  "fold_mean": 0.021013033244103484,
+  "fold_std": 0.00044042887810921027,
+  "fold_logloss": [
+    0.021193637501420032,
+    0.021752397353927255,
+    0.020684276673303754,
+    0.020949552551152488,
+    0.020485302140713896
+  ],
+  "total_preprocess_seconds": 1.24,
+  "total_train_seconds": 491.69,
+  "total_infer_seconds": 1.46,
+  "total_seconds": 495.18,
+  "train_overrides": {
+    "dropout": 0.1
+  },
+  "arch_overrides": {}
+}

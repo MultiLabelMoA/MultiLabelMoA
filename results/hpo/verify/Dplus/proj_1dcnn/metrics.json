@@ -1,0 +1,24 @@
+{
+  "model": "proj_1dcnn",
+  "split": "Dplus",
+  "config_id": "proj_00_base",
+  "seed": 42,
+  "n_params": 1001166,
+  "oof_logloss": 0.021236243328028634,
+  "oof_logloss_excl_dominant": 0.019421921192731863,
+  "fold_mean": 0.021236121178431343,
+  "fold_std": 0.0016340456281790628,
+  "fold_logloss": [
+    0.02166824551951501,
+    0.019931616347914766,
+    0.019859686647784664,
+    0.020484508331247757,
+    0.024236549045694528
+  ],
+  "total_preprocess_seconds": 1.27,
+  "total_train_seconds": 32.75,
+  "total_infer_seconds": 0.15,
+  "total_seconds": 34.87,
+  "train_overrides": {},
+  "arch_overrides": {}
+}

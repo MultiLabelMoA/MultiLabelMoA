@@ -1,0 +1,9 @@
+[07:26:07] model=direct_1dcnn configs=6 rounds=[0, 1, 2, 3, 4] seed=42 device=cuda
+[07:30:55] baseline check: got=0.023276 existing=0.023276 delta=+0.000000
+[07:30:55] [1/6] direct_00_base: oof206=0.023276 oof203=0.020589 fold=0.023276±0.002545 params=62,286 time=287.0s
+[07:36:14] [2/6] direct_01_lr3e4: oof206=0.023482 oof203=0.020918 fold=0.023482±0.002242 params=62,286 time=319.5s
+[07:39:27] [3/6] direct_02_lr3e3: oof206=0.023244 oof203=0.020690 fold=0.023244±0.002416 params=62,286 time=193.0s
+[07:44:59] [4/6] direct_03_drop1: oof206=0.023105 oof203=0.020690 fold=0.023105±0.002165 params=62,286 time=331.6s
+[07:50:04] [5/6] direct_04_drop5: oof206=0.023179 oof203=0.020671 fold=0.023179±0.002171 params=62,286 time=304.6s
+[07:56:13] [6/6] direct_05_wd1e3: oof206=0.023274 oof203=0.020589 fold=0.023274±0.002542 params=62,286 time=369.3s
+[07:56:13] BEST direct_1dcnn: direct_03_drop1 oof206=0.023105 oof203=0.020690

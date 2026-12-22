@@ -1,0 +1,38 @@
+{
+  "model": "lr",
+  "config_id": "lr_02_lr3e2",
+  "task": "scored_only",
+  "n_outputs": 206,
+  "n_params": 180662,
+  "oof_logloss": 0.02605336062823583,
+  "oof_logloss_excl_dominant": 0.02364360050394518,
+  "fold_mean": 0.02605368775532917,
+  "fold_std": 0.004348821567766103,
+  "fold_logloss": [
+    0.03455635087243467,
+    0.02397073114698258,
+    0.022242653165374455,
+    0.02473081008231841,
+    0.024767893509535732
+  ],
+  "total_seconds": 29.95,
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_overrides": {
+    "lr": 0.03
+  },
+  "arch_overrides": {},
+  "config": {
+    "id": "lr_02_lr3e2",
+    "train": {
+      "lr": 0.03
+    },
+    "arch": {}
+  }
+}

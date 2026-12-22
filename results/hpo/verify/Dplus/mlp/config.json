@@ -1,0 +1,16 @@
+{
+  "model": "mlp",
+  "config_id": "mlp_01_h256",
+  "train_overrides": {
+    "hidden": 256
+  },
+  "arch_overrides": {},
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
