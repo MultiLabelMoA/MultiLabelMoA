@@ -1,0 +1,8 @@
+venv/
+lish-moa/
+lish-moa.zip
+__pycache__/
+*.py[cod]
+.scratch/
+*.npy
+*.npz

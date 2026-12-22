@@ -1,0 +1,22 @@
+seed,model,display_name,split,oof_logloss_206,oof_logloss_203_excl_dominant,n_params,total_seconds,source
+42,lr,LR,drug_group,0.026571010351797424,0.024454558536840157,533216,36.86,results\aux_sweep\seed42\drug_group\lr\oof.npy
+42,mlp,MLP,drug_group,0.021845187964818387,0.01946077741501279,1290848,40.42,results\aux_sweep\seed42\drug_group\mlp\oof.npy
+42,res_mlp,ResMLP,drug_group,0.02195857069964335,0.019471098295741413,5735008,119.09,results\aux_sweep\seed42\drug_group\res_mlp\oof.npy
+42,proj_1dcnn,proj_1dcnn,drug_group,0.021320274600135494,0.019187244111855,1053024,129.76,results\aux_sweep\seed42\drug_group\proj_1dcnn\oof.npy
+42,direct_1dcnn,cnn (direct_1dcnn),drug_group,0.023272742959839707,0.020773063988193157,114144,1106.82,results\aux_sweep\seed42\drug_group\direct_1dcnn\oof.npy
+42,clustered_branch_1dcnn,clustered_branch_1dcnn,drug_group,0.023318999045870606,0.02092717165515846,253552,671.36,results\aux_sweep\seed42\drug_group\clustered_branch_1dcnn\oof.npy
+42,deepinsight_2dcnn,deepinsight_2dcnn,drug_group,0.023393952314357876,0.02073640575831874,431424,860.81,results\aux_sweep\seed42\drug_group\deepinsight_2dcnn\oof.npy
+42,lr,LR,Dplus,0.026557047279840044,0.025153694536100644,533216,91.12,results\aux_sweep\seed42\Dplus\lr\oof.npy
+42,mlp,MLP,Dplus,0.020958527871040668,0.020005291428356498,1290848,58.62,results\aux_sweep\seed42\Dplus\mlp\oof.npy
+42,res_mlp,ResMLP,Dplus,0.020828284451121316,0.019546525618108844,5735008,92.51,results\aux_sweep\seed42\Dplus\res_mlp\oof.npy
+42,proj_1dcnn,proj_1dcnn,Dplus,0.021216979193555807,0.01916433469093193,1053024,130.35,results\aux_sweep\seed42\Dplus\proj_1dcnn\oof.npy
+42,direct_1dcnn,cnn (direct_1dcnn),Dplus,0.023282276543845785,0.021155120697865962,114144,796.56,results\aux_sweep\seed42\Dplus\direct_1dcnn\oof.npy
+42,clustered_branch_1dcnn,clustered_branch_1dcnn,Dplus,0.023129141296812806,0.02113242902549687,253552,477.92,results\aux_sweep\seed42\Dplus\clustered_branch_1dcnn\oof.npy
+42,deepinsight_2dcnn,deepinsight_2dcnn,Dplus,0.023235242660460217,0.02110999917922378,431424,278.8,results\aux_sweep\seed42\Dplus\deepinsight_2dcnn\oof.npy
+42,lr,LR,E,0.023769832816104106,0.023411010146545296,533216,51.13,results\aux_sweep\seed42\E\lr\oof.npy
+42,mlp,MLP,E,0.018849151739271663,0.018481159804115715,1290848,66.8,results\aux_sweep\seed42\E\mlp\oof.npy
+42,res_mlp,ResMLP,E,0.01878694009611019,0.018366051041696734,5735008,45.49,results\aux_sweep\seed42\E\res_mlp\oof.npy
+42,proj_1dcnn,proj_1dcnn,E,0.018914178192866605,0.018305333709631156,1053024,105.87,results\aux_sweep\seed42\E\proj_1dcnn\oof.npy
+42,direct_1dcnn,cnn (direct_1dcnn),E,0.02153542188226384,0.020481665394342752,114144,486.6,results\aux_sweep\seed42\E\direct_1dcnn\oof.npy
+42,clustered_branch_1dcnn,clustered_branch_1dcnn,E,0.02133708679434309,0.020438766635345322,253552,260.39,results\aux_sweep\seed42\E\clustered_branch_1dcnn\oof.npy
+42,deepinsight_2dcnn,deepinsight_2dcnn,E,0.02138631404099287,0.02043403864384122,431424,324.51,results\aux_sweep\seed42\E\deepinsight_2dcnn\oof.npy
