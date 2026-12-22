@@ -1,0 +1,7 @@
+[04:17:53] seed=42 split=E model=direct_1dcnn aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
+[04:20:25] round_0: outer=0.022056 internal=0.027645 best_epoch=64 epochs=74 prep=0.3s train=150.4s infer=0.4s
+[04:21:16] round_1: outer=0.022994 internal=0.028175 best_epoch=15 epochs=25 prep=0.3s train=50.9s infer=0.4s
+[04:23:00] round_2: outer=0.020796 internal=0.022868 best_epoch=48 epochs=58 prep=0.3s train=103.1s infer=0.3s
+[04:24:48] round_3: outer=0.021169 internal=0.019345 best_epoch=51 epochs=61 prep=0.3s train=107.4s infer=0.4s
+[04:26:00] round_4: outer=0.020686 internal=0.020568 best_epoch=35 epochs=45 prep=0.3s train=71.0s infer=0.3s
+[04:26:01] DONE seed=42 E/direct_1dcnn: OOF=0.021535 fold_mean=0.021540 ±0.000872 n_params=114,144 total=486.6s
