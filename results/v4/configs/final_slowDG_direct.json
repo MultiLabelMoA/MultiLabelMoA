@@ -1,0 +1,137 @@
+[
+  {
+    "model": "direct_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_g30_c10",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.005,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "final"
+  },
+  {
+    "model": "direct_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_g30_c10",
+    "optimizer": "muon",
+    "seed": 43,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.005,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "final"
+  },
+  {
+    "model": "direct_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_g30_c10",
+    "optimizer": "muon",
+    "seed": 44,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.005,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "final"
+  }
+]

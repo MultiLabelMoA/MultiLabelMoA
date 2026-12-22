@@ -1,0 +1,149 @@
+{
+  "run_id": "drug_group__deepinsight_2dcnn__cnn_rg_pca_stats__adamw__s42__final_w__4e798dd2",
+  "model": "deepinsight_2dcnn",
+  "display_name": "deepinsight_2dcnn",
+  "protocol": "valtest_4train_1val_test",
+  "split": "drug_group",
+  "feature": "cnn_rg_pca_stats",
+  "optimizer": "adamw",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "smoothing": 0.001,
+  "ema_decay": 0.0,
+  "aux": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "clip": 0.0,
+  "n_features": 953,
+  "n_params": 774318,
+  "oof_logloss_206": 0.020026147090950824,
+  "oof_logloss_203_excl_dominant": 0.019025352691466983,
+  "clipped": null,
+  "fold_mean": 0.0200261748542302,
+  "fold_std": 0.00061329401410108,
+  "fold_logloss": [
+    0.019938734621356227,
+    0.020609815786714204,
+    0.019020266622444864,
+    0.020722963542740603,
+    0.0198390936978951
+  ],
+  "total_train_seconds": 300.09,
+  "total_infer_seconds": 1.07,
+  "total_seconds": 304.71,
+  "model_config": {
+    "architecture": "deepinsight_2dcnn",
+    "n_features": 872,
+    "n_cond": 81,
+    "channels": [
+      32,
+      64,
+      128,
+      128
+    ],
+    "kernel_size": 5,
+    "dropout": 0.2,
+    "head_hidden": 256,
+    "img_size": 32,
+    "pca_components": 50,
+    "perplexity": 30.0,
+    "mapping_rep": "rg",
+    "feature": "cnn_rg_pca_stats"
+  },
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 256,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "muon": null,
+  "n_fit_per_fold": [
+    17559,
+    17558,
+    17558,
+    17559,
+    17558
+  ],
+  "n_val_per_fold": [
+    4389,
+    4390,
+    4390,
+    4389,
+    4390
+  ],
+  "best_kinds": [
+    "raw",
+    "raw",
+    "raw",
+    "raw",
+    "raw"
+  ],
+  "config": {
+    "model": "deepinsight_2dcnn",
+    "split": "drug_group",
+    "feature": "cnn_rg_pca_stats",
+    "optimizer": "adamw",
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {
+      "channels": [
+        32,
+        64,
+        128,
+        128
+      ],
+      "kernel_size": 5,
+      "head_hidden": 256,
+      "img_size": 32,
+      "pca_components": 50,
+      "perplexity": 30.0
+    },
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "tag": "final_w",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "save_checkpoints": true,
+    "save_test_folds": false,
+    "run_id": "drug_group__deepinsight_2dcnn__cnn_rg_pca_stats__adamw__s42__final_w__4e798dd2"
+  }
+}

@@ -1,0 +1,486 @@
+[
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 128,
+      "n_layers": 4,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 128,
+      "n_layers": 4,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 128,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 128,
+      "n_layers": 4,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 4,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.5,
+      "pretrain_epochs": 10,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 128,
+      "n_layers": 4,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.5,
+      "pretrain_epochs": 10,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_g30_c10_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  },
+  {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_g100_c20_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "mlpfv"
+  }
+]

@@ -1,0 +1,6130 @@
+[
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "std_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "std",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "rg",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_pca_g30_c10_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "std_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 1e-05,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "reswd"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "reswd"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.2,
+      "pretrain_epochs": 10,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "respre"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.5,
+      "pretrain_epochs": 20,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "respre"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.98
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resema"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.99
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resema"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.0005,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "resmuon"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.001,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "resmuon"
+  },
+  {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.002,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "resmuon"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "std_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "std",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "rg",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_pca_g30_c10_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "std_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resfeat"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 512,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resgrid"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 1e-05,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "reswd"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "reswd"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.2,
+      "pretrain_epochs": 10,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "respre"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.5,
+      "pretrain_epochs": 20,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "respre"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.98
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resema"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.99
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "resema"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.0005,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "resmuon"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.001,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "resmuon"
+  },
+  {
+    "model": "res_mlp",
+    "split": "drug_group",
+    "feature": "raw_stats_extra",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.002,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "resmuon"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_g30_c10_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_g30_c10",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_g100_c20_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "rg_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "std_pca",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 32,
+      "proj_length": 8
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 32,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 32,
+      "proj_length": 24
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 32,
+      "proj_length": 32
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 8
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 24
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 32
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 96,
+      "proj_length": 8
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 96,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 96,
+      "proj_length": 24
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 96,
+      "proj_length": 32
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 128,
+      "proj_length": 8
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 128,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 128,
+      "proj_length": 24
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 128,
+      "proj_length": 32
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.2,
+      "pretrain_epochs": 10,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projpre"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.5,
+      "pretrain_epochs": 20,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projpre"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.5,
+      "pretrain_epochs": 10,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projpre"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.98
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projema"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.99
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projema"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.02,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "projmuon"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.05,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "projmuon"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.08,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "projmuon"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats_extra",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_g30_c10_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_g30_c10",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_g100_c20_nostd",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "rg_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "std_pca",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projfeat"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 32,
+      "proj_length": 8
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 32,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 32,
+      "proj_length": 24
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 32,
+      "proj_length": 32
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 8
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 24
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 32
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 96,
+      "proj_length": 8
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 96,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 96,
+      "proj_length": 24
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 96,
+      "proj_length": 32
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 128,
+      "proj_length": 8
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 128,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 128,
+      "proj_length": 24
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 128,
+      "proj_length": 32
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projarch"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projgrid"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.2,
+      "pretrain_epochs": 10,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projpre"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.5,
+      "pretrain_epochs": 20,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projpre"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.5,
+      "pretrain_epochs": 10,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projpre"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.98
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projema"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.99
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "tag": "projema"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.02,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "projmuon"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.05,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "projmuon"
+  },
+  {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "muon",
+    "seed": 42,
+    "rounds": [
+      0
+    ],
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "save_checkpoints": false,
+    "save_test_folds": false,
+    "muon": {
+      "muon_lr": 0.08,
+      "adam_lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "tag": "projmuon"
+  }
+]

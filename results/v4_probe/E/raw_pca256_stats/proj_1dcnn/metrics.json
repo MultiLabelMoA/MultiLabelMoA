@@ -1,0 +1,79 @@
+{
+  "model": "proj_1dcnn",
+  "variant": "raw_pca256_stats",
+  "split": "E",
+  "protocol": "valtest_4train_1val_test",
+  "optimizer": "adamw",
+  "config_set": "final",
+  "seed": 42,
+  "pca_solver": "covariance_eigh",
+  "smoothing": 0.001,
+  "n_features": 256,
+  "n_params": 366286,
+  "oof_shape": [
+    21948,
+    206
+  ],
+  "test_mean_shape": [
+    3982,
+    206
+  ],
+  "oof_finite": true,
+  "test_mean_finite": true,
+  "test_ctl_rows_zero": true,
+  "test_is_trt_count": 3624,
+  "oof_logloss": 0.017918727004785296,
+  "oof_logloss_excl_dominant": 0.01791531763291885,
+  "fold_mean": 0.017917429275239843,
+  "fold_std": 0.0002985942126333112,
+  "fold_logloss": [
+    0.017666977033438995,
+    0.01758585346812649,
+    0.018021327174271903,
+    0.018428546444703413,
+    0.01788444225565841
+  ],
+  "max_fold_recompute_diff": 0.0,
+  "train_seconds": 68.96,
+  "infer_seconds": 0.13,
+  "total_seconds": 69.09,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_fit_per_fold": [
+    17548,
+    17615,
+    17594,
+    17524,
+    17511
+  ],
+  "n_val_per_fold": [
+    4400,
+    4333,
+    4354,
+    4424,
+    4437
+  ],
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 1024,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "model_config": {
+    "architecture": "proj_1dcnn",
+    "n_features": 256
+  }
+}

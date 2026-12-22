@@ -1,0 +1,1262 @@
+{
+  "created": "2026-12-21 17:34:47",
+  "version": "v4-final-config-seed42-checkpoints",
+  "note": "Seed-42 fold checkpoints for the 14 v4 final configurations. The canonical 14 results in results/v4/final/summary_14.csv are 3-seed averages (seeds 42/43/44). Seeds 43/44 weights are not included; regenerate with results/v4/configs/final_*.json and save_checkpoints=true.",
+  "n_cells": 14,
+  "n_files": 70,
+  "cells": [
+    {
+      "split": "E",
+      "model": "clustered_branch_1dcnn",
+      "run_id": "E__clustered_branch_1dcnn__cnn_raw_pca_stats__adamw__s42__final_w__467e8da9",
+      "seed": 42,
+      "feature": "cnn_raw_pca_stats",
+      "optimizer": "adamw",
+      "n_features": 953,
+      "n_params": 112350,
+      "oof_logloss_206": 0.01778006192232763,
+      "oof_logloss_203_excl_dominant": 0.017755139653109608,
+      "config": {
+        "model": "clustered_branch_1dcnn",
+        "split": "E",
+        "feature": "cnn_raw_pca_stats",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.2,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {
+          "g_channels": [
+            32,
+            64,
+            128
+          ],
+          "c_channels": [
+            16,
+            32
+          ],
+          "kernel_size": 5,
+          "head_hidden": 128
+        },
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "none",
+          "weight": 0.0
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "E__clustered_branch_1dcnn__cnn_raw_pca_stats__adamw__s42__final_w__467e8da9"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\E\\clustered_branch_1dcnn\\fold_0_best.pt",
+          "bytes": 474216,
+          "sha256": "64e625c7f015fdd8661a2d2dd3dec4baa177ffc3cee71bc3f9c84db5555e8092"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\E\\clustered_branch_1dcnn\\fold_1_best.pt",
+          "bytes": 474216,
+          "sha256": "53c2d05963cb4b9d6ad0920440253a8369689573fb76bd9329d29509b3e79e3d"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\E\\clustered_branch_1dcnn\\fold_2_best.pt",
+          "bytes": 474216,
+          "sha256": "73299d98287ffb47d83b76c8dad8d3a4360e1750bd2d9ad8d90a192a50bc1c22"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\E\\clustered_branch_1dcnn\\fold_3_best.pt",
+          "bytes": 474216,
+          "sha256": "7eaa3f0ec38789a3d09edaab1c2765944ecd50b0816b4e0c6d7e1d0a2e4748b9"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\E\\clustered_branch_1dcnn\\fold_4_best.pt",
+          "bytes": 474216,
+          "sha256": "615f86b54ace22b1e8c6615c45376ef5b74c8a48fcb3fd4a9e612068051cc9d6"
+        }
+      ]
+    },
+    {
+      "split": "E",
+      "model": "deepinsight_2dcnn",
+      "run_id": "E__deepinsight_2dcnn__cnn_raw_pca_stats__adamw__s42__final_w__03f52924",
+      "seed": 42,
+      "feature": "cnn_raw_pca_stats",
+      "optimizer": "adamw",
+      "n_features": 953,
+      "n_params": 774318,
+      "oof_logloss_206": 0.01774701932894006,
+      "oof_logloss_203_excl_dominant": 0.017727080207772097,
+      "config": {
+        "model": "deepinsight_2dcnn",
+        "split": "E",
+        "feature": "cnn_raw_pca_stats",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.2,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {
+          "channels": [
+            32,
+            64,
+            128,
+            128
+          ],
+          "kernel_size": 5,
+          "head_hidden": 256,
+          "img_size": 48,
+          "pca_components": 30,
+          "perplexity": 20
+        },
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "none",
+          "weight": 0.0
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "E__deepinsight_2dcnn__cnn_raw_pca_stats__adamw__s42__final_w__03f52924"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\E\\deepinsight_2dcnn\\fold_0_best.pt",
+          "bytes": 11150781,
+          "sha256": "43bfe55927c9a386e72f545de9348818021478563a4b5ffc12be738f7d1ef2ea"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\E\\deepinsight_2dcnn\\fold_1_best.pt",
+          "bytes": 11150781,
+          "sha256": "fe066169f067468cae8c791ebfa49fa8e8eb772dc3ce99541a4ebde75bc6a8f0"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\E\\deepinsight_2dcnn\\fold_2_best.pt",
+          "bytes": 11150781,
+          "sha256": "c31ff5432f1457b3e862c8a3466bbd479eb82df19614335a7c30959bf6d88e8d"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\E\\deepinsight_2dcnn\\fold_3_best.pt",
+          "bytes": 11150781,
+          "sha256": "a1948398867e14d9aba3a6db8606519b8b92384cebc5c08b3533fa0a7c9adcab"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\E\\deepinsight_2dcnn\\fold_4_best.pt",
+          "bytes": 11150781,
+          "sha256": "05120905193596d8e51eb45460488a705b956acb59ba0ae5adf0a2cef6e6e3d3"
+        }
+      ]
+    },
+    {
+      "split": "E",
+      "model": "direct_1dcnn",
+      "run_id": "E__direct_1dcnn__raw_pca_g30_c10__adamw__s42__final_w__385fad1c",
+      "seed": 42,
+      "feature": "raw_pca_g30_c10",
+      "optimizer": "adamw",
+      "n_features": 44,
+      "n_params": 62286,
+      "oof_logloss_206": 0.018389965836051344,
+      "oof_logloss_203_excl_dominant": 0.01826845342474523,
+      "config": {
+        "model": "direct_1dcnn",
+        "split": "E",
+        "feature": "raw_pca_g30_c10",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.002,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.1,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "none",
+          "weight": 0.0
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "E__direct_1dcnn__raw_pca_g30_c10__adamw__s42__final_w__385fad1c"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\E\\direct_1dcnn\\fold_0_best.pt",
+          "bytes": 259102,
+          "sha256": "d51a8235484442e5315540c57f4059b56bd1d39e351d6a4272bafdf2c6ce69b6"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\E\\direct_1dcnn\\fold_1_best.pt",
+          "bytes": 259102,
+          "sha256": "ba77cfa493e40fa6a919c380e9f8cf0c0979a3b6cbead718c921300b583bb030"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\E\\direct_1dcnn\\fold_2_best.pt",
+          "bytes": 259102,
+          "sha256": "cb9d09686d1bce1351c83d7d1b0e743ba68bc01fff63e7357c92e15d95f6168a"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\E\\direct_1dcnn\\fold_3_best.pt",
+          "bytes": 259102,
+          "sha256": "9ab20a730db133e98ca2906236b980c34fbe7c93d900e549ae2a6040665ae4f3"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\E\\direct_1dcnn\\fold_4_best.pt",
+          "bytes": 259102,
+          "sha256": "7b3a2982ff14b83246f9a46c1a96645cb22049898b534867f18d6b7d2a545762"
+        }
+      ]
+    },
+    {
+      "split": "E",
+      "model": "lr",
+      "run_id": "E__lr__raw_pca_g30_c10__adamw__s42__final_w__511a64f7",
+      "seed": 42,
+      "feature": "raw_pca_g30_c10",
+      "optimizer": "adamw",
+      "n_features": 44,
+      "n_params": 27360,
+      "oof_logloss_206": 0.018483613091442093,
+      "oof_logloss_203_excl_dominant": 0.018412161741515134,
+      "config": {
+        "model": "lr",
+        "split": "E",
+        "feature": "raw_pca_g30_c10",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 150,
+          "batch_size": 512,
+          "lr": 0.03,
+          "weight_decay": 0.01,
+          "patience": 25,
+          "scheduler": "plateau",
+          "dropout": 0.2,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "pretrain",
+          "weight": 0.2,
+          "pretrain_epochs": 10,
+          "finetune_lr_scale": 0.5
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "E__lr__raw_pca_g30_c10__adamw__s42__final_w__511a64f7"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\E\\lr\\fold_0_best.pt",
+          "bytes": 39653,
+          "sha256": "4ea54cc5369d54e1a03c342f2f102be080945c4bbf08bb6294ed9637170525fb"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\E\\lr\\fold_1_best.pt",
+          "bytes": 39653,
+          "sha256": "713ac0f153c087b3a0a235b6e47c25a4afcd550ded2e815218fd328654fb34cd"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\E\\lr\\fold_2_best.pt",
+          "bytes": 39653,
+          "sha256": "487c57f50e62a98d17b8190fa0c8d901e05d5278db1357d824e7480442e14136"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\E\\lr\\fold_3_best.pt",
+          "bytes": 39653,
+          "sha256": "07181f09c2f05cce3a9258a281aeb33cd903ab3e02f744577cdab532fceb0ccb"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\E\\lr\\fold_4_best.pt",
+          "bytes": 39653,
+          "sha256": "af511a8e2801b6cd2eb275aa1a883ebd13248e0f8cb2ae817a4a5e38c32b6bb2"
+        }
+      ]
+    },
+    {
+      "split": "E",
+      "model": "mlp",
+      "run_id": "E__mlp__raw_pca_nostd__adamw__s42__final_w__841f59da",
+      "seed": 42,
+      "feature": "raw_pca_nostd",
+      "optimizer": "adamw",
+      "n_features": 69,
+      "n_params": 86606,
+      "oof_logloss_206": 0.017474422739618228,
+      "oof_logloss_203_excl_dominant": 0.017480857649199218,
+      "config": {
+        "model": "mlp",
+        "split": "E",
+        "feature": "raw_pca_nostd",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.002,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.3,
+          "hidden": 128,
+          "n_layers": 4,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "none",
+          "weight": 0.0
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "E__mlp__raw_pca_nostd__adamw__s42__final_w__841f59da"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\E\\mlp\\fold_0_best.pt",
+          "bytes": 362941,
+          "sha256": "69eb8da373ab3cc4a098ba3402baf85ee3c734b34409de3b73f3f6200f92d48d"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\E\\mlp\\fold_1_best.pt",
+          "bytes": 362941,
+          "sha256": "52e17bc4d30de0a29565516df8808e43aa43a4abe03a7fa37f48a32b6d7e2b65"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\E\\mlp\\fold_2_best.pt",
+          "bytes": 362941,
+          "sha256": "b631b923e5b6cb84ad1a7bf1bc2218c7c6f847d01af99a9999149a7707d8224c"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\E\\mlp\\fold_3_best.pt",
+          "bytes": 362941,
+          "sha256": "9c6337aba12eb09ec0e892ac6268255973f0eed53191feda81a11813196913e9"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\E\\mlp\\fold_4_best.pt",
+          "bytes": 362941,
+          "sha256": "ece08058be2370844ae773a47b35ca7c52ee0ac811d665c39bbe217744464d88"
+        }
+      ]
+    },
+    {
+      "split": "E",
+      "model": "proj_1dcnn",
+      "run_id": "E__proj_1dcnn__raw_pca_nostd__adamw__s42__final_w__fc426c9b",
+      "seed": 42,
+      "feature": "raw_pca_nostd",
+      "optimizer": "adamw",
+      "n_features": 69,
+      "n_params": 226656,
+      "oof_logloss_206": 0.017519636554872098,
+      "oof_logloss_203_excl_dominant": 0.017522344418300598,
+      "config": {
+        "model": "proj_1dcnn",
+        "split": "E",
+        "feature": "raw_pca_nostd",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.002,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.3,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "pretrain",
+          "weight": 0.5,
+          "pretrain_epochs": 20,
+          "finetune_lr_scale": 0.5
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "E__proj_1dcnn__raw_pca_nostd__adamw__s42__final_w__fc426c9b"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\E\\proj_1dcnn\\fold_0_best.pt",
+          "bytes": 717598,
+          "sha256": "dc9b884399a5b13c6834124a6d7a03ae47def4007982c6bc0fc4e34fbf972b82"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\E\\proj_1dcnn\\fold_1_best.pt",
+          "bytes": 717598,
+          "sha256": "23beaf081a9e262665de92d68505ecd7703068658b8e9c5e2beed4f109eb1566"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\E\\proj_1dcnn\\fold_2_best.pt",
+          "bytes": 717598,
+          "sha256": "3a03e189ec9cbf12d8275f5f1a8c331af3dd36beb5680c9b23c69f7a0a56ef0a"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\E\\proj_1dcnn\\fold_3_best.pt",
+          "bytes": 717598,
+          "sha256": "f5aa91d4b7a4fbc61e4c990aa20f311399271afab0ef246f8ac4a96ab7075574"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\E\\proj_1dcnn\\fold_4_best.pt",
+          "bytes": 717598,
+          "sha256": "7577b43d5f807fecf921f40cda3da18165ca9fce29614b4669c499df7c6bd064"
+        }
+      ]
+    },
+    {
+      "split": "E",
+      "model": "res_mlp",
+      "run_id": "E__res_mlp__raw_stats__adamw__s42__final_w__c9121c49",
+      "seed": 42,
+      "feature": "raw_stats",
+      "optimizer": "adamw",
+      "n_features": 888,
+      "n_params": 5335246,
+      "oof_logloss_206": 0.01787002425736596,
+      "oof_logloss_203_excl_dominant": 0.017876081837164264,
+      "config": {
+        "model": "res_mlp",
+        "split": "E",
+        "feature": "raw_stats",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.0005,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.2,
+          "hidden": 1024,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.98
+        },
+        "aux": {
+          "mode": "none",
+          "weight": 0.0
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "E__res_mlp__raw_stats__adamw__s42__final_w__c9121c49"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\E\\res_mlp\\fold_0_best.pt",
+          "bytes": 21397477,
+          "sha256": "924b5cd7c409bbaa9713324ae80f6931c2636089363635174b60d244ddda4786"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\E\\res_mlp\\fold_1_best.pt",
+          "bytes": 21397477,
+          "sha256": "f227c915b04ed8be5a166cbb023de10a083e994e7b4da956b574b93fa81a85fb"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\E\\res_mlp\\fold_2_best.pt",
+          "bytes": 21397477,
+          "sha256": "5d9611611770ffbe051c2b5b3f624e30381f9618c76563d75b32ede505581e15"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\E\\res_mlp\\fold_3_best.pt",
+          "bytes": 21397477,
+          "sha256": "2601bbec9dbde10f810ff457c0401dc477180b15516f7fff6d4db6a557c6b8ea"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\E\\res_mlp\\fold_4_best.pt",
+          "bytes": 21397477,
+          "sha256": "b6b790a3f251edf0666a112365d80a71af13594b94e35f16ed48be3b28b61a52"
+        }
+      ]
+    },
+    {
+      "split": "drug_group",
+      "model": "clustered_branch_1dcnn",
+      "run_id": "drug_group__clustered_branch_1dcnn__cnn_rg_pca_stats__adamw__s42__final_w__728c9fa0",
+      "seed": 42,
+      "feature": "cnn_rg_pca_stats",
+      "optimizer": "adamw",
+      "n_features": 953,
+      "n_params": 169950,
+      "oof_logloss_206": 0.0201854459744685,
+      "oof_logloss_203_excl_dominant": 0.01901442094520232,
+      "config": {
+        "model": "clustered_branch_1dcnn",
+        "split": "drug_group",
+        "feature": "cnn_rg_pca_stats",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.1,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {
+          "g_channels": [
+            32,
+            64,
+            128
+          ],
+          "c_channels": [
+            16,
+            32
+          ],
+          "kernel_size": 5,
+          "head_hidden": 256
+        },
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "none",
+          "weight": 0.0
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "drug_group__clustered_branch_1dcnn__cnn_rg_pca_stats__adamw__s42__final_w__728c9fa0"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\drug_group\\clustered_branch_1dcnn\\fold_0_best.pt",
+          "bytes": 705640,
+          "sha256": "a1c61c48c963dafb9af6c536851248099958f8243efa96bf68598502c9b2abdc"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\drug_group\\clustered_branch_1dcnn\\fold_1_best.pt",
+          "bytes": 705640,
+          "sha256": "4077ac4ea5524720671036776099920e65d8e65a76003b067cb795ac1cc65e5d"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\drug_group\\clustered_branch_1dcnn\\fold_2_best.pt",
+          "bytes": 705640,
+          "sha256": "cc8cac2902ecb35c33a740a50ce4c16322e4d59a9790ad565714acf602c716d1"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\drug_group\\clustered_branch_1dcnn\\fold_3_best.pt",
+          "bytes": 705640,
+          "sha256": "280b426cca060d16240bc83f056c873a40297ff991d55d3711c26a19254cfb67"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\drug_group\\clustered_branch_1dcnn\\fold_4_best.pt",
+          "bytes": 705640,
+          "sha256": "5eca550abe8d78b9a52e64cbf062bd2b8cd1f1030e5750aaa45dbcf0a2b61299"
+        }
+      ]
+    },
+    {
+      "split": "drug_group",
+      "model": "deepinsight_2dcnn",
+      "run_id": "drug_group__deepinsight_2dcnn__cnn_rg_pca_stats__adamw__s42__final_w__4e798dd2",
+      "seed": 42,
+      "feature": "cnn_rg_pca_stats",
+      "optimizer": "adamw",
+      "n_features": 953,
+      "n_params": 774318,
+      "oof_logloss_206": 0.020026147090950824,
+      "oof_logloss_203_excl_dominant": 0.019025352691466983,
+      "config": {
+        "model": "deepinsight_2dcnn",
+        "split": "drug_group",
+        "feature": "cnn_rg_pca_stats",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.2,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {
+          "channels": [
+            32,
+            64,
+            128,
+            128
+          ],
+          "kernel_size": 5,
+          "head_hidden": 256,
+          "img_size": 32,
+          "pca_components": 50,
+          "perplexity": 30.0
+        },
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "none",
+          "weight": 0.0
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "drug_group__deepinsight_2dcnn__cnn_rg_pca_stats__adamw__s42__final_w__4e798dd2"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\drug_group\\deepinsight_2dcnn\\fold_0_best.pt",
+          "bytes": 6686205,
+          "sha256": "030f28fed3fa14a2be1e32492f4babba431232b3865b3d77ceb62dae974835d7"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\drug_group\\deepinsight_2dcnn\\fold_1_best.pt",
+          "bytes": 6686205,
+          "sha256": "10258df3a4fe8f26e24f33ba56d20145d0e484031d2210ede6a5ec39a5852f4e"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\drug_group\\deepinsight_2dcnn\\fold_2_best.pt",
+          "bytes": 6686205,
+          "sha256": "7d125dccd9b33a5e29b8ea5039676a775737824b00e9f096ddf8ff7393b52514"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\drug_group\\deepinsight_2dcnn\\fold_3_best.pt",
+          "bytes": 6686205,
+          "sha256": "c595c11127005603397eb2e3e6e6a76f4b5a4c75dd80ae916875a55fbeb14d6d"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\drug_group\\deepinsight_2dcnn\\fold_4_best.pt",
+          "bytes": 6686205,
+          "sha256": "77d89ddc93f1080e6775868bb5030a6895a738881b7be3aa59299448f5807c1d"
+        }
+      ]
+    },
+    {
+      "split": "drug_group",
+      "model": "direct_1dcnn",
+      "run_id": "drug_group__direct_1dcnn__raw_pca_g30_c10__muon__s42__final_w__80cb1a24",
+      "seed": 42,
+      "feature": "raw_pca_g30_c10",
+      "optimizer": "muon",
+      "n_features": 44,
+      "n_params": 62286,
+      "oof_logloss_206": 0.020888693986144315,
+      "oof_logloss_203_excl_dominant": 0.019539067665083013,
+      "config": {
+        "model": "direct_1dcnn",
+        "split": "drug_group",
+        "feature": "raw_pca_g30_c10",
+        "optimizer": "muon",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.1,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "none",
+          "weight": 0.0
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "muon": {
+          "muon_lr": 0.005,
+          "adam_lr": 0.001,
+          "weight_decay": 0.0
+        },
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "drug_group__direct_1dcnn__raw_pca_g30_c10__muon__s42__final_w__80cb1a24"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\drug_group\\direct_1dcnn\\fold_0_best.pt",
+          "bytes": 259294,
+          "sha256": "86601c91bfef68088fb6c0f345a47253ced4f316c211a349722604e24ed680ed"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\drug_group\\direct_1dcnn\\fold_1_best.pt",
+          "bytes": 259294,
+          "sha256": "2753ceeaa2420b1c9e99c4a99daf3fa5fb3e15eb35bef2791296698af5d8fec2"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\drug_group\\direct_1dcnn\\fold_2_best.pt",
+          "bytes": 259294,
+          "sha256": "50c04d10ed49af19402939c8cd134824f684fa208046229921ae52830ebd09d1"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\drug_group\\direct_1dcnn\\fold_3_best.pt",
+          "bytes": 259294,
+          "sha256": "f2fc92f6abb0c7eb3b0feebc1923f2139a6c4bd78704f8baffd5bfed1ea701e3"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\drug_group\\direct_1dcnn\\fold_4_best.pt",
+          "bytes": 259294,
+          "sha256": "c03afc04c0bad5675c1cb6b9ae5a6e6d6402768209026c2c81720ba6a666e39d"
+        }
+      ]
+    },
+    {
+      "split": "drug_group",
+      "model": "lr",
+      "run_id": "drug_group__lr__raw_pca__adamw__s42__final_w__dc5d9397",
+      "seed": 42,
+      "feature": "raw_pca",
+      "optimizer": "adamw",
+      "n_features": 69,
+      "n_params": 42560,
+      "oof_logloss_206": 0.02039219177727199,
+      "oof_logloss_203_excl_dominant": 0.01960535602366363,
+      "config": {
+        "model": "lr",
+        "split": "drug_group",
+        "feature": "raw_pca",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 150,
+          "batch_size": 512,
+          "lr": 0.03,
+          "weight_decay": 0.01,
+          "patience": 25,
+          "scheduler": "plateau",
+          "dropout": 0.2,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "pretrain",
+          "weight": 0.5,
+          "pretrain_epochs": 20,
+          "finetune_lr_scale": 0.5
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "drug_group__lr__raw_pca__adamw__s42__final_w__dc5d9397"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\drug_group\\lr\\fold_0_best.pt",
+          "bytes": 60261,
+          "sha256": "1d995a79eba6254a3e748bb16528c150102ee81bc9b80d63b377bc644beade26"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\drug_group\\lr\\fold_1_best.pt",
+          "bytes": 60261,
+          "sha256": "5c8e20b790fcb78f7b1cda01e21be6df0fd88ae65c7c5c65dfbacb266f82ae2f"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\drug_group\\lr\\fold_2_best.pt",
+          "bytes": 60261,
+          "sha256": "0c542d0d89030363d8d3bad38314dea9817e068704413a2dd05bfd6ed21d144c"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\drug_group\\lr\\fold_3_best.pt",
+          "bytes": 60261,
+          "sha256": "d60f84b39283b001e1da7c1f0f1526af39bf353e33a28cf1da6e3ffb2face711"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\drug_group\\lr\\fold_4_best.pt",
+          "bytes": 60261,
+          "sha256": "6326edb797cfe31a201bdb0b71fce45841f1a21dfa29688a9589cbcbacf3bdc9"
+        }
+      ]
+    },
+    {
+      "split": "drug_group",
+      "model": "mlp",
+      "run_id": "drug_group__mlp__raw_pca_nostd__adamw__s42__final_w__19911a47",
+      "seed": 42,
+      "feature": "raw_pca_nostd",
+      "optimizer": "adamw",
+      "n_features": 69,
+      "n_params": 308064,
+      "oof_logloss_206": 0.019690258398966785,
+      "oof_logloss_203_excl_dominant": 0.018794646235155154,
+      "config": {
+        "model": "mlp",
+        "split": "drug_group",
+        "feature": "raw_pca_nostd",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.2,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "pretrain",
+          "weight": 0.2,
+          "pretrain_epochs": 10,
+          "finetune_lr_scale": 0.5
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "drug_group__mlp__raw_pca_nostd__adamw__s42__final_w__19911a47"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\drug_group\\mlp\\fold_0_best.pt",
+          "bytes": 834901,
+          "sha256": "ec268a4b883c08a8a221fb5b7e8d2b742c2a87c986ed93b6064f1ebfc711f58d"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\drug_group\\mlp\\fold_1_best.pt",
+          "bytes": 834901,
+          "sha256": "0ee5ca4aeb6e21e3567bad17d34839896803f585d76ef15785445e563348d8a0"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\drug_group\\mlp\\fold_2_best.pt",
+          "bytes": 834901,
+          "sha256": "4dd027990aa2c13c2e04562feee13afdc065ee97002dd2c6d731de255c178f51"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\drug_group\\mlp\\fold_3_best.pt",
+          "bytes": 834901,
+          "sha256": "197196e02fae99d235c03fc79db84fc170354f6aef71f3d48fc3c598a0481071"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\drug_group\\mlp\\fold_4_best.pt",
+          "bytes": 834901,
+          "sha256": "2e9608cb2798abb664ac778a75b20874f40f9445f85027624f43ccb8e4f57113"
+        }
+      ]
+    },
+    {
+      "split": "drug_group",
+      "model": "proj_1dcnn",
+      "run_id": "drug_group__proj_1dcnn__raw_pca_stats__adamw__s42__final_w__9ce19dff",
+      "seed": 42,
+      "feature": "raw_pca_stats",
+      "optimizer": "adamw",
+      "n_features": 81,
+      "n_params": 358752,
+      "oof_logloss_206": 0.0195723277775094,
+      "oof_logloss_203_excl_dominant": 0.01857485295808496,
+      "config": {
+        "model": "proj_1dcnn",
+        "split": "drug_group",
+        "feature": "raw_pca_stats",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.2,
+          "hidden": 256,
+          "n_layers": 3,
+          "proj_channels": 96,
+          "proj_length": 24
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.0
+        },
+        "aux": {
+          "mode": "pretrain",
+          "weight": 0.5,
+          "pretrain_epochs": 20,
+          "finetune_lr_scale": 0.5
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "drug_group__proj_1dcnn__raw_pca_stats__adamw__s42__final_w__9ce19dff"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\drug_group\\proj_1dcnn\\fold_0_best.pt",
+          "bytes": 1256222,
+          "sha256": "b7c81c7097bd15055be99ef1be2235c00f93d42376c4db2710d2557badc82329"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\drug_group\\proj_1dcnn\\fold_1_best.pt",
+          "bytes": 1256222,
+          "sha256": "2071172c371fa0c6c4b9aace96d11ec40d6f74034839dca3e9be42ed24a5f7bc"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\drug_group\\proj_1dcnn\\fold_2_best.pt",
+          "bytes": 1256222,
+          "sha256": "7f1e6d74f8de710f4d307b20b3ab219aa9f80d7bdbc144c0fa98a5015b0e2252"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\drug_group\\proj_1dcnn\\fold_3_best.pt",
+          "bytes": 1256222,
+          "sha256": "9cb23f928bb351099fe544cd4804ae881592ad4bb9d0d59c6d09dfc60528ed3c"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\drug_group\\proj_1dcnn\\fold_4_best.pt",
+          "bytes": 1256222,
+          "sha256": "b5e062cd915a968f1e952f03db8db5e5fe6c4cb1bfe4922cf97056c956cab7ce"
+        }
+      ]
+    },
+    {
+      "split": "drug_group",
+      "model": "res_mlp",
+      "run_id": "drug_group__res_mlp__raw_stats_extra__adamw__s42__final_w__828606de",
+      "seed": 42,
+      "feature": "raw_stats_extra",
+      "optimizer": "adamw",
+      "n_features": 908,
+      "n_params": 5355726,
+      "oof_logloss_206": 0.019920429286367287,
+      "oof_logloss_203_excl_dominant": 0.019063697405193772,
+      "config": {
+        "model": "res_mlp",
+        "split": "drug_group",
+        "feature": "raw_stats_extra",
+        "optimizer": "adamw",
+        "train": {
+          "epochs": 80,
+          "batch_size": 512,
+          "lr": 0.0005,
+          "weight_decay": 0.0001,
+          "patience": 10,
+          "scheduler": "plateau",
+          "dropout": 0.2,
+          "hidden": 1024,
+          "n_layers": 3,
+          "proj_channels": 64,
+          "proj_length": 16
+        },
+        "arch": {},
+        "smoothing": 0.001,
+        "ema": {
+          "decay": 0.98
+        },
+        "aux": {
+          "mode": "none",
+          "weight": 0.0
+        },
+        "clip": 0.0,
+        "tag": "final_w",
+        "seed": 42,
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "save_checkpoints": true,
+        "save_test_folds": false,
+        "run_id": "drug_group__res_mlp__raw_stats_extra__adamw__s42__final_w__828606de"
+      },
+      "weights": [
+        {
+          "fold": 0,
+          "path": "results\\v4\\final_weights\\drug_group\\res_mlp\\fold_0_best.pt",
+          "bytes": 21479397,
+          "sha256": "1982674d13481df768b80e97deadcc7f3c0aba2f689e797a68baac504ffbc243"
+        },
+        {
+          "fold": 1,
+          "path": "results\\v4\\final_weights\\drug_group\\res_mlp\\fold_1_best.pt",
+          "bytes": 21479397,
+          "sha256": "b91dda3556ff102141d465b059e37fa08862ae97729db061209675387c534f0a"
+        },
+        {
+          "fold": 2,
+          "path": "results\\v4\\final_weights\\drug_group\\res_mlp\\fold_2_best.pt",
+          "bytes": 21479397,
+          "sha256": "e312ee5d3547dbcdcfb694d059ae44b0895a5cb9f3e52f5c37f4b34468117046"
+        },
+        {
+          "fold": 3,
+          "path": "results\\v4\\final_weights\\drug_group\\res_mlp\\fold_3_best.pt",
+          "bytes": 21479397,
+          "sha256": "233ecd06eaeff54f0d99148f33d73023d89baa6e7b09de9ffc7036a8c68c5789"
+        },
+        {
+          "fold": 4,
+          "path": "results\\v4\\final_weights\\drug_group\\res_mlp\\fold_4_best.pt",
+          "bytes": 21479397,
+          "sha256": "9c3e7f91bfee99ab2143e5d23de65b1a5d86a344ce952341ff67bc6a7e8287b3"
+        }
+      ]
+    }
+  ]
+}

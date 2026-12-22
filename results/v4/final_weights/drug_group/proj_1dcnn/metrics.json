@@ -1,0 +1,126 @@
+{
+  "run_id": "drug_group__proj_1dcnn__raw_pca_stats__adamw__s42__final_w__9ce19dff",
+  "model": "proj_1dcnn",
+  "display_name": "proj_1dcnn",
+  "protocol": "valtest_4train_1val_test",
+  "split": "drug_group",
+  "feature": "raw_pca_stats",
+  "optimizer": "adamw",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "smoothing": 0.001,
+  "ema_decay": 0.0,
+  "aux": {
+    "mode": "pretrain",
+    "weight": 0.5,
+    "pretrain_epochs": 20,
+    "finetune_lr_scale": 0.5
+  },
+  "clip": 0.0,
+  "n_features": 81,
+  "n_params": 358752,
+  "oof_logloss_206": 0.0195723277775094,
+  "oof_logloss_203_excl_dominant": 0.01857485295808496,
+  "clipped": null,
+  "fold_mean": 0.019572352194122872,
+  "fold_std": 0.0006052673652679627,
+  "fold_logloss": [
+    0.019600047977476796,
+    0.0201826408580805,
+    0.01847801774335747,
+    0.02008055224344657,
+    0.019520502148253016
+  ],
+  "total_train_seconds": 75.1,
+  "total_infer_seconds": 0.17,
+  "total_seconds": 77.54,
+  "model_config": {
+    "architecture": "proj_1dcnn",
+    "n_features": 81
+  },
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 256,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 96,
+    "proj_length": 24
+  },
+  "muon": null,
+  "n_fit_per_fold": [
+    17559,
+    17558,
+    17558,
+    17559,
+    17558
+  ],
+  "n_val_per_fold": [
+    4389,
+    4390,
+    4390,
+    4389,
+    4390
+  ],
+  "best_kinds": [
+    "raw",
+    "raw",
+    "raw",
+    "raw",
+    "raw"
+  ],
+  "config": {
+    "model": "proj_1dcnn",
+    "split": "drug_group",
+    "feature": "raw_pca_stats",
+    "optimizer": "adamw",
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 96,
+      "proj_length": 24
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.5,
+      "pretrain_epochs": 20,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "tag": "final_w",
+    "seed": 42,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "save_checkpoints": true,
+    "save_test_folds": false,
+    "run_id": "drug_group__proj_1dcnn__raw_pca_stats__adamw__s42__final_w__9ce19dff"
+  }
+}

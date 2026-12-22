@@ -1,0 +1,181 @@
+[11:15:41] probe start: splits=['E'] models=['mlp', 'proj_1dcnn', 'lr'] variants=['std_pca_stats', 'raw_pca', 'raw_pca_stats', 'std_pca', 'rg_pca', 'raw', 'raw_pca256_stats'] rounds=[0, 1, 2, 3, 4] seed=42 solver=covariance_eigh smoothing=0.001 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\v4_probe
+[11:15:41] cfg mlp: lr=0.001 wd=0.0001 dropout=0.2 hidden=256 epochs=80 patience=10 batch=512 proj=64x16
+[11:15:41] cfg proj_1dcnn: lr=0.001 wd=0.0001 dropout=0.2 hidden=1024 epochs=80 patience=10 batch=512 proj=64x16
+[11:15:41] cfg lr: lr=0.03 wd=0.01 dropout=0.3 hidden=1024 epochs=150 patience=25 batch=512 proj=64x16
+[11:15:43] [E] loaded: n_trt=21948 n_test=3982 test_trt=3624 keep=203/206
+[11:15:43] [E] pending runs: 21
+[11:15:59] [E] fold 0: prep=15.5s std_g50=0.618, std_c15=0.905, rg_g50=0.533, rg_c15=0.611, raw_g200=0.825, raw_c40=0.946
+[11:16:09]   [E] fold 0 std_pca_stats/mlp: val=0.017529 internal=0.017529 ep=34 best=24 train=10.2s infer=0.0s
+[11:16:19]   [E] fold 0 std_pca_stats/proj_1dcnn: val=0.017710 internal=0.017710 ep=42 best=32 train=9.8s infer=0.0s
+[11:16:24]   [E] fold 0 std_pca_stats/lr: val=0.021464 internal=0.021465 ep=51 best=26 train=4.8s infer=0.0s
+[11:16:36]   [E] fold 0 raw_pca/mlp: val=0.017627 internal=0.017627 ep=50 best=40 train=12.2s infer=0.0s
+[11:16:51]   [E] fold 0 raw_pca/proj_1dcnn: val=0.017397 internal=0.017397 ep=60 best=50 train=14.9s infer=0.0s
+[11:17:07]   [E] fold 0 raw_pca/lr: val=0.018374 internal=0.018374 ep=125 best=124 train=15.2s infer=0.0s
+[11:17:18]   [E] fold 0 raw_pca_stats/mlp: val=0.017699 internal=0.017699 ep=50 best=40 train=11.4s infer=0.0s
+[11:17:32]   [E] fold 0 raw_pca_stats/proj_1dcnn: val=0.017394 internal=0.017394 ep=59 best=49 train=13.9s infer=0.0s
+[11:17:47]   [E] fold 0 raw_pca_stats/lr: val=0.018465 internal=0.018465 ep=125 best=124 train=14.6s infer=0.0s
+[11:18:00]   [E] fold 0 std_pca/mlp: val=0.017858 internal=0.017858 ep=43 best=33 train=13.2s infer=0.0s
+[11:18:17]   [E] fold 0 std_pca/proj_1dcnn: val=0.017606 internal=0.017606 ep=49 best=39 train=15.7s infer=0.1s
+[11:18:30]   [E] fold 0 std_pca/lr: val=0.018487 internal=0.018487 ep=106 best=81 train=13.9s infer=0.0s
+[11:18:42]   [E] fold 0 rg_pca/mlp: val=0.017932 internal=0.017932 ep=37 best=27 train=11.5s infer=0.0s
+[11:18:57]   [E] fold 0 rg_pca/proj_1dcnn: val=0.017644 internal=0.017644 ep=52 best=42 train=14.8s infer=0.0s
+[11:19:11]   [E] fold 0 rg_pca/lr: val=0.018509 internal=0.018509 ep=120 best=120 train=13.4s infer=0.0s
+[11:19:23]   [E] fold 0 raw/mlp: val=0.017613 internal=0.017613 ep=37 best=27 train=11.7s infer=0.0s
+[11:19:34]   [E] fold 0 raw/proj_1dcnn: val=0.017711 internal=0.017711 ep=39 best=29 train=11.4s infer=0.0s
+[11:19:44]   [E] fold 0 raw/lr: val=0.030138 internal=0.030304 ep=84 best=59 train=9.1s infer=0.0s
+[11:19:57]   [E] fold 0 raw_pca256_stats/mlp: val=0.018147 internal=0.018147 ep=39 best=29 train=13.2s infer=0.0s
+[11:20:09]   [E] fold 0 raw_pca256_stats/proj_1dcnn: val=0.017667 internal=0.017667 ep=42 best=32 train=12.2s infer=0.0s
+[11:20:16]   [E] fold 0 raw_pca256_stats/lr: val=0.019697 internal=0.019697 ep=63 best=38 train=6.4s infer=0.0s
+[11:20:16] [E] fold 0 done: 21 runs in 257.1s
+[11:20:51] [E] fold 1: prep=35.5s std_g50=0.619, std_c15=0.905, rg_g50=0.534, rg_c15=0.613, raw_g200=0.826, raw_c40=0.946
+[11:21:02]   [E] fold 1 std_pca_stats/mlp: val=0.017522 internal=0.017522 ep=32 best=22 train=10.4s infer=0.0s
+[11:21:14]   [E] fold 1 std_pca_stats/proj_1dcnn: val=0.017631 internal=0.017631 ep=36 best=26 train=11.3s infer=0.0s
+[11:21:21]   [E] fold 1 std_pca_stats/lr: val=0.020781 internal=0.020762 ep=51 best=26 train=7.1s infer=0.0s
+[11:21:36]   [E] fold 1 raw_pca/mlp: val=0.017538 internal=0.017538 ep=42 best=32 train=13.8s infer=0.0s
+[11:21:59]   [E] fold 1 raw_pca/proj_1dcnn: val=0.017279 internal=0.017279 ep=67 best=57 train=22.9s infer=0.0s
+[11:22:21]   [E] fold 1 raw_pca/lr: val=0.018065 internal=0.018065 ep=150 best=150 train=22.6s infer=0.0s
+[11:22:42]   [E] fold 1 raw_pca_stats/mlp: val=0.017549 internal=0.017549 ep=53 best=43 train=20.4s infer=0.0s
+[11:23:03]   [E] fold 1 raw_pca_stats/proj_1dcnn: val=0.017265 internal=0.017265 ep=63 best=53 train=20.7s infer=0.0s
+[11:23:27]   [E] fold 1 raw_pca_stats/lr: val=0.018080 internal=0.018080 ep=149 best=149 train=23.9s infer=0.0s
+[11:23:42]   [E] fold 1 std_pca/mlp: val=0.017804 internal=0.017804 ep=39 best=29 train=14.7s infer=0.0s
+[11:24:02]   [E] fold 1 std_pca/proj_1dcnn: val=0.017423 internal=0.017423 ep=53 best=43 train=20.2s infer=0.0s
+[11:24:18]   [E] fold 1 std_pca/lr: val=0.018261 internal=0.018261 ep=107 best=82 train=15.9s infer=0.0s
+[11:24:34]   [E] fold 1 rg_pca/mlp: val=0.017847 internal=0.017847 ep=45 best=35 train=15.3s infer=0.0s
+[11:24:48]   [E] fold 1 rg_pca/proj_1dcnn: val=0.017540 internal=0.017540 ep=46 best=36 train=14.2s infer=0.0s
+[11:25:03]   [E] fold 1 rg_pca/lr: val=0.018348 internal=0.018348 ep=132 best=132 train=14.7s infer=0.0s
+[11:25:16]   [E] fold 1 raw/mlp: val=0.017469 internal=0.017469 ep=35 best=25 train=12.4s infer=0.0s
+[11:25:29]   [E] fold 1 raw/proj_1dcnn: val=0.017633 internal=0.017633 ep=38 best=28 train=12.9s infer=0.0s
+[11:25:41]   [E] fold 1 raw/lr: val=0.029188 internal=0.029189 ep=88 best=63 train=11.7s infer=0.0s
+[11:25:58]   [E] fold 1 raw_pca256_stats/mlp: val=0.017940 internal=0.017940 ep=47 best=37 train=16.4s infer=0.0s
+[11:26:14]   [E] fold 1 raw_pca256_stats/proj_1dcnn: val=0.017586 internal=0.017586 ep=47 best=37 train=16.4s infer=0.0s
+[11:26:32]   [E] fold 1 raw_pca256_stats/lr: val=0.019333 internal=0.019333 ep=113 best=113 train=17.2s infer=0.0s
+[11:26:32] [E] fold 1 done: 21 runs in 340.1s
+[11:27:05] [E] fold 2: prep=33.8s std_g50=0.619, std_c15=0.904, rg_g50=0.534, rg_c15=0.612, raw_g200=0.826, raw_c40=0.946
+[11:27:14]   [E] fold 2 std_pca_stats/mlp: val=0.017944 internal=0.017944 ep=36 best=26 train=8.8s infer=0.0s
+[11:27:26]   [E] fold 2 std_pca_stats/proj_1dcnn: val=0.018083 internal=0.018083 ep=38 best=28 train=11.0s infer=0.0s
+[11:27:32]   [E] fold 2 std_pca_stats/lr: val=0.021747 internal=0.021747 ep=56 best=31 train=6.5s infer=0.0s
+[11:27:45]   [E] fold 2 raw_pca/mlp: val=0.018064 internal=0.018064 ep=40 best=30 train=12.9s infer=0.0s
+[11:28:03]   [E] fold 2 raw_pca/proj_1dcnn: val=0.017716 internal=0.017716 ep=54 best=44 train=17.5s infer=0.0s
+[11:28:22]   [E] fold 2 raw_pca/lr: val=0.018782 internal=0.018782 ep=150 best=150 train=19.0s infer=0.0s
+[11:28:35]   [E] fold 2 raw_pca_stats/mlp: val=0.018004 internal=0.018004 ep=40 best=30 train=12.5s infer=0.0s
+[11:28:56]   [E] fold 2 raw_pca_stats/proj_1dcnn: val=0.017816 internal=0.017816 ep=60 best=50 train=20.1s infer=0.1s
+[11:29:16]   [E] fold 2 raw_pca_stats/lr: val=0.018830 internal=0.018830 ep=150 best=150 train=20.3s infer=0.0s
+[11:29:30]   [E] fold 2 std_pca/mlp: val=0.018179 internal=0.018179 ep=42 best=32 train=13.9s infer=0.0s
+[11:29:47]   [E] fold 2 std_pca/proj_1dcnn: val=0.017900 internal=0.017900 ep=53 best=43 train=17.3s infer=0.0s
+[11:30:03]   [E] fold 2 std_pca/lr: val=0.018900 internal=0.018900 ep=150 best=150 train=15.1s infer=0.0s
+[11:30:16]   [E] fold 2 rg_pca/mlp: val=0.018211 internal=0.018211 ep=40 best=30 train=13.0s infer=0.0s
+[11:30:31]   [E] fold 2 rg_pca/proj_1dcnn: val=0.017953 internal=0.017953 ep=49 best=39 train=14.9s infer=0.0s
+[11:30:51]   [E] fold 2 rg_pca/lr: val=0.018829 internal=0.018829 ep=150 best=150 train=19.8s infer=0.0s
+[11:31:02]   [E] fold 2 raw/mlp: val=0.018017 internal=0.018017 ep=36 best=26 train=10.8s infer=0.0s
+[11:31:14]   [E] fold 2 raw/proj_1dcnn: val=0.018051 internal=0.018051 ep=42 best=32 train=11.5s infer=0.0s
+[11:31:24]   [E] fold 2 raw/lr: val=0.030646 internal=0.030671 ep=83 best=58 train=10.3s infer=0.0s
+[11:31:36]   [E] fold 2 raw_pca256_stats/mlp: val=0.018416 internal=0.018416 ep=40 best=30 train=11.7s infer=0.0s
+[11:31:49]   [E] fold 2 raw_pca256_stats/proj_1dcnn: val=0.018021 internal=0.018021 ep=43 best=33 train=12.7s infer=0.0s
+[11:31:58]   [E] fold 2 raw_pca256_stats/lr: val=0.020019 internal=0.020019 ep=74 best=49 train=8.6s infer=0.0s
+[11:31:58] [E] fold 2 done: 21 runs in 292.1s
+[11:32:28] [E] fold 3: prep=30.1s std_g50=0.618, std_c15=0.905, rg_g50=0.533, rg_c15=0.613, raw_g200=0.825, raw_c40=0.946
+[11:32:37]   [E] fold 3 std_pca_stats/mlp: val=0.018469 internal=0.018469 ep=34 best=24 train=9.0s infer=0.0s
+[11:32:54]   [E] fold 3 std_pca_stats/proj_1dcnn: val=0.018515 internal=0.018515 ep=44 best=34 train=16.4s infer=0.1s
+[11:33:02]   [E] fold 3 std_pca_stats/lr: val=0.022246 internal=0.022246 ep=54 best=29 train=8.2s infer=0.1s
+[11:33:18]   [E] fold 3 raw_pca/mlp: val=0.018459 internal=0.018459 ep=45 best=35 train=15.6s infer=0.0s
+[11:33:38]   [E] fold 3 raw_pca/proj_1dcnn: val=0.018115 internal=0.018115 ep=54 best=52 train=19.0s infer=0.0s
+[11:33:58]   [E] fold 3 raw_pca/lr: val=0.019372 internal=0.019340 ep=150 best=150 train=20.7s infer=0.0s
+[11:34:16]   [E] fold 3 raw_pca_stats/mlp: val=0.018436 internal=0.018436 ep=46 best=36 train=17.6s infer=0.0s
+[11:34:38]   [E] fold 3 raw_pca_stats/proj_1dcnn: val=0.018110 internal=0.018110 ep=65 best=55 train=21.1s infer=0.0s
+[11:35:00]   [E] fold 3 raw_pca_stats/lr: val=0.019382 internal=0.019367 ep=150 best=149 train=22.4s infer=0.0s
+[11:35:17]   [E] fold 3 std_pca/mlp: val=0.018611 internal=0.018611 ep=45 best=35 train=16.9s infer=0.0s
+[11:35:31]   [E] fold 3 std_pca/proj_1dcnn: val=0.018228 internal=0.018228 ep=55 best=45 train=13.3s infer=0.0s
+[11:35:51]   [E] fold 3 std_pca/lr: val=0.019592 internal=0.019578 ep=150 best=150 train=19.9s infer=0.0s
+[11:36:05]   [E] fold 3 rg_pca/mlp: val=0.018752 internal=0.018752 ep=41 best=31 train=14.4s infer=0.0s
+[11:36:22]   [E] fold 3 rg_pca/proj_1dcnn: val=0.018367 internal=0.018367 ep=49 best=39 train=16.2s infer=0.0s
+[11:36:41]   [E] fold 3 rg_pca/lr: val=0.019515 internal=0.019515 ep=150 best=150 train=18.9s infer=0.0s
+[11:36:54]   [E] fold 3 raw/mlp: val=0.018429 internal=0.018429 ep=36 best=26 train=12.7s infer=0.0s
+[11:37:06]   [E] fold 3 raw/proj_1dcnn: val=0.018512 internal=0.018512 ep=37 best=27 train=12.4s infer=0.0s
+[11:37:18]   [E] fold 3 raw/lr: val=0.031551 internal=0.031542 ep=93 best=68 train=11.9s infer=0.0s
+[11:37:30]   [E] fold 3 raw_pca256_stats/mlp: val=0.018942 internal=0.018942 ep=36 best=26 train=11.8s infer=0.1s
+[11:37:45]   [E] fold 3 raw_pca256_stats/proj_1dcnn: val=0.018429 internal=0.018429 ep=43 best=33 train=14.1s infer=0.0s
+[11:37:55]   [E] fold 3 raw_pca256_stats/lr: val=0.020555 internal=0.020555 ep=82 best=57 train=10.3s infer=0.0s
+[11:37:55] [E] fold 3 done: 21 runs in 327.6s
+[11:38:15] [E] fold 4: prep=19.7s std_g50=0.619, std_c15=0.904, rg_g50=0.533, rg_c15=0.612, raw_g200=0.826, raw_c40=0.946
+[11:38:24]   [E] fold 4 std_pca_stats/mlp: val=0.017770 internal=0.017770 ep=35 best=25 train=9.3s infer=0.0s
+[11:38:38]   [E] fold 4 std_pca_stats/proj_1dcnn: val=0.017858 internal=0.017858 ep=40 best=30 train=13.2s infer=0.1s
+[11:38:45]   [E] fold 4 std_pca_stats/lr: val=0.021368 internal=0.021350 ep=51 best=26 train=7.1s infer=0.0s
+[11:38:58]   [E] fold 4 raw_pca/mlp: val=0.017779 internal=0.017779 ep=39 best=29 train=12.9s infer=0.0s
+[11:39:19]   [E] fold 4 raw_pca/proj_1dcnn: val=0.017505 internal=0.017505 ep=66 best=56 train=20.4s infer=0.1s
+[11:39:36]   [E] fold 4 raw_pca/lr: val=0.018512 internal=0.018512 ep=150 best=150 train=16.9s infer=0.0s
+[11:39:56]   [E] fold 4 raw_pca_stats/mlp: val=0.017726 internal=0.017726 ep=61 best=51 train=19.9s infer=0.0s
+[11:40:18]   [E] fold 4 raw_pca_stats/proj_1dcnn: val=0.017452 internal=0.017452 ep=66 best=56 train=20.9s infer=0.1s
+[11:40:39]   [E] fold 4 raw_pca_stats/lr: val=0.018560 internal=0.018560 ep=150 best=150 train=20.8s infer=0.0s
+[11:40:55]   [E] fold 4 std_pca/mlp: val=0.017870 internal=0.017870 ep=41 best=31 train=15.6s infer=0.0s
+[11:41:12]   [E] fold 4 std_pca/proj_1dcnn: val=0.017629 internal=0.017629 ep=64 best=54 train=17.0s infer=0.0s
+[11:41:26]   [E] fold 4 std_pca/lr: val=0.018638 internal=0.018638 ep=122 best=122 train=14.2s infer=0.0s
+[11:41:42]   [E] fold 4 rg_pca/mlp: val=0.018070 internal=0.018070 ep=49 best=39 train=15.8s infer=0.0s
+[11:41:58]   [E] fold 4 rg_pca/proj_1dcnn: val=0.017734 internal=0.017734 ep=50 best=40 train=15.4s infer=0.0s
+[11:42:19]   [E] fold 4 rg_pca/lr: val=0.018722 internal=0.018722 ep=150 best=150 train=20.8s infer=0.0s
+[11:42:30]   [E] fold 4 raw/mlp: val=0.017733 internal=0.017733 ep=32 best=22 train=10.6s infer=0.0s
+[11:42:45]   [E] fold 4 raw/proj_1dcnn: val=0.017903 internal=0.017903 ep=45 best=35 train=15.4s infer=0.0s
+[11:43:04]   [E] fold 4 raw/lr: val=0.029185 internal=0.029226 ep=150 best=149 train=18.6s infer=0.0s
+[11:43:19]   [E] fold 4 raw_pca256_stats/mlp: val=0.018227 internal=0.018227 ep=41 best=31 train=14.2s infer=0.0s
+[11:43:33]   [E] fold 4 raw_pca256_stats/proj_1dcnn: val=0.017884 internal=0.017884 ep=40 best=30 train=13.5s infer=0.0s
+[11:43:47]   [E] fold 4 raw_pca256_stats/lr: val=0.019810 internal=0.019810 ep=111 best=111 train=14.0s infer=0.0s
+[11:43:47] [E] fold 4 done: 21 runs in 332.1s
+[11:43:48] DONE E/std_pca_stats/mlp: OOF=0.017848 OOF203=0.017851 fold=0.017847±0.000349 n_params=431,054 (47.8s)
+[11:43:48] DONE E/std_pca_stats/proj_1dcnn: OOF=0.017961 OOF203=0.017940 fold=0.017959±0.000317 n_params=1,080,014 (62.0s)
+[11:43:49] DONE E/std_pca_stats/lr: OOF=0.021524 OOF203=0.021477 fold=0.021521±0.000480 n_params=196,524 (33.9s)
+[11:43:49] DONE E/raw_pca/mlp: OOF=0.017894 OOF203=0.017884 fold=0.017893±0.000334 n_params=204,750 (67.4s)
+[11:43:50] DONE E/raw_pca/proj_1dcnn: OOF=0.017604 OOF203=0.017600 fold=0.017602±0.000294 n_params=174,798 (94.8s)
+[11:43:51] DONE E/raw_pca/lr: OOF=0.018623 OOF203=0.018597 fold=0.018621±0.000441 n_params=14,420 (94.4s)
+[11:43:52] DONE E/raw_pca_stats/mlp: OOF=0.017884 OOF203=0.017884 fold=0.017883±0.000313 n_params=207,822 (81.8s)
+[11:43:52] DONE E/raw_pca_stats/proj_1dcnn: OOF=0.017608 OOF203=0.017608 fold=0.017607±0.000311 n_params=187,086 (97.0s)
+[11:43:53] DONE E/raw_pca_stats/lr: OOF=0.018666 OOF203=0.018651 fold=0.018663±0.000432 n_params=16,892 (102.0s)
+[11:43:53] DONE E/std_pca/mlp: OOF=0.018065 OOF203=0.018039 fold=0.018064±0.000303 n_params=204,750 (74.2s)
+[11:43:54] DONE E/std_pca/proj_1dcnn: OOF=0.017758 OOF203=0.017738 fold=0.017757±0.000280 n_params=174,798 (83.7s)
+[11:43:55] DONE E/std_pca/lr: OOF=0.018777 OOF203=0.018732 fold=0.018776±0.000458 n_params=14,420 (79.1s)
+[11:43:55] DONE E/rg_pca/mlp: OOF=0.018164 OOF203=0.018145 fold=0.018163±0.000320 n_params=204,750 (70.0s)
+[11:43:56] DONE E/rg_pca/proj_1dcnn: OOF=0.017849 OOF203=0.017825 fold=0.017848±0.000293 n_params=174,798 (75.5s)
+[11:43:56] DONE E/rg_pca/lr: OOF=0.018787 OOF203=0.018750 fold=0.018785±0.000401 n_params=14,420 (87.6s)
+[11:43:57] DONE E/raw/mlp: OOF=0.017854 OOF203=0.017859 fold=0.017852±0.000340 n_params=411,342 (58.3s)
+[11:43:58] DONE E/raw/proj_1dcnn: OOF=0.017964 OOF203=0.017945 fold=0.017962±0.000311 n_params=1,001,166 (63.8s)
+[11:43:58] DONE E/raw/lr: OOF=0.030143 OOF203=0.030117 fold=0.030142±0.000901 n_params=180,662 (61.8s)
+[11:43:59] DONE E/raw_pca256_stats/mlp: OOF=0.018336 OOF203=0.018331 fold=0.018335±0.000340 n_params=252,622 (67.4s)
+[11:44:00] DONE E/raw_pca256_stats/proj_1dcnn: OOF=0.017919 OOF203=0.017915 fold=0.017917±0.000299 n_params=366,286 (69.1s)
+[11:44:00] DONE E/raw_pca256_stats/lr: OOF=0.019885 OOF203=0.019884 fold=0.019883±0.000403 n_params=52,942 (56.5s)
+[11:44:00] probe runs finished in 1699.2s
+[11:44:16] [summary] wrote E:\Desktop\大三上\ML\MultiLabelsMoA\results\v4_probe\summary.csv (21 runs) and README.md
+[11:44:16] probe total wall time 1715.3s
+[11:45:13] probe start: splits=['E'] models=['res_mlp'] variants=['std_pca_stats', 'raw_pca', 'raw_pca_stats', 'std_pca', 'rg_pca', 'raw', 'raw_pca256_stats'] rounds=[0, 1, 2, 3, 4] seed=42 solver=covariance_eigh smoothing=0.001 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\v4_probe
+[11:45:13] cfg res_mlp: lr=0.0005 wd=0.0001 dropout=0.2 hidden=1024 epochs=80 patience=10 batch=512 proj=64x16
+[11:45:15] [E] loaded: n_trt=21948 n_test=3982 test_trt=3624 keep=203/206
+[11:45:15] [E] pending runs: 7
+[11:45:32] [E] fold 0: prep=17.0s std_g50=0.618, std_c15=0.905, rg_g50=0.533, rg_c15=0.611, raw_g200=0.825, raw_c40=0.946
+[11:45:41]   [E] fold 0 std_pca_stats/res_mlp: val=0.017716 internal=0.017716 ep=16 best=6 train=8.7s infer=0.0s
+[11:45:48]   [E] fold 0 raw_pca/res_mlp: val=0.017762 internal=0.017762 ep=17 best=7 train=6.0s infer=0.0s
+[11:45:54]   [E] fold 0 raw_pca_stats/res_mlp: val=0.017775 internal=0.017775 ep=17 best=7 train=6.0s infer=0.0s
+[11:46:00]   [E] fold 0 std_pca/res_mlp: val=0.017972 internal=0.017972 ep=18 best=8 train=6.4s infer=0.0s
+[11:46:06]   [E] fold 0 rg_pca/res_mlp: val=0.017983 internal=0.017983 ep=15 best=5 train=5.4s infer=0.0s
+[11:46:13]   [E] fold 0 raw/res_mlp: val=0.017600 internal=0.017600 ep=17 best=7 train=6.7s infer=0.0s
+[11:46:18]   [E] fold 0 raw_pca256_stats/res_mlp: val=0.018085 internal=0.018085 ep=15 best=5 train=5.8s infer=0.0s
+[11:46:19] [E] fold 0 done: 7 runs in 46.1s
+[11:46:37] [E] fold 1: prep=18.1s std_g50=0.619, std_c15=0.905, rg_g50=0.534, rg_c15=0.613, raw_g200=0.826, raw_c40=0.946
+[11:46:43]   [E] fold 1 std_pca_stats/res_mlp: val=0.017638 internal=0.017638 ep=16 best=6 train=6.6s infer=0.0s
+[11:46:50]   [E] fold 1 raw_pca/res_mlp: val=0.017748 internal=0.017748 ep=16 best=6 train=6.0s infer=0.0s
+[11:46:56]   [E] fold 1 raw_pca_stats/res_mlp: val=0.017712 internal=0.017712 ep=16 best=6 train=6.0s infer=0.0s
+[11:47:02]   [E] fold 1 std_pca/res_mlp: val=0.017932 internal=0.017932 ep=16 best=6 train=6.2s infer=0.0s
+[11:47:08]   [E] fold 1 rg_pca/res_mlp: val=0.018027 internal=0.018027 ep=14 best=4 train=5.3s infer=0.0s
+[11:47:15]   [E] fold 1 raw/res_mlp: val=0.017589 internal=0.017589 ep=17 best=7 train=7.0s infer=0.0s
+[11:47:21]   [E] fold 1 raw_pca256_stats/res_mlp: val=0.017917 internal=0.017917 ep=15 best=5 train=6.1s infer=0.0s
+[11:47:21] [E] fold 1 done: 7 runs in 44.3s
+[11:47:44] [E] fold 2: prep=23.0s std_g50=0.619, std_c15=0.904, rg_g50=0.534, rg_c15=0.612, raw_g200=0.826, raw_c40=0.946
+[11:47:51]   [E] fold 2 std_pca_stats/res_mlp: val=0.018168 internal=0.018168 ep=16 best=6 train=7.3s infer=0.0s
+[11:47:58]   [E] fold 2 raw_pca/res_mlp: val=0.018307 internal=0.018307 ep=16 best=6 train=6.4s infer=0.0s
+[11:48:04]   [E] fold 2 raw_pca_stats/res_mlp: val=0.018190 internal=0.018190 ep=15 best=5 train=5.7s infer=0.0s
+[11:48:10]   [E] fold 2 std_pca/res_mlp: val=0.018403 internal=0.018403 ep=16 best=6 train=6.4s infer=0.0s
+[11:48:16]   [E] fold 2 rg_pca/res_mlp: val=0.018428 internal=0.018428 ep=14 best=4 train=5.8s infer=0.0s
+[11:48:23]   [E] fold 2 raw/res_mlp: val=0.018055 internal=0.018055 ep=16 best=6 train=6.8s infer=0.0s
+[11:48:29]   [E] fold 2 raw_pca256_stats/res_mlp: val=0.018411 internal=0.018411 ep=14 best=4 train=5.5s infer=0.0s
+[11:48:29] [E] fold 2 done: 7 runs in 45.0s
+[11:48:48] [E] fold 3: prep=19.1s std_g50=0.618, std_c15=0.905, rg_g50=0.533, rg_c15=0.613, raw_g200=0.825, raw_c40=0.946
+[11:48:55]   [E] fold 3 std_pca_stats/res_mlp: val=0.018564 internal=0.018564 ep=17 best=7 train=7.1s infer=0.0s
+[11:49:01]   [E] fold 3 raw_pca/res_mlp: val=0.018595 internal=0.018595 ep=15 best=5 train=5.0s infer=0.0s
+[11:49:06]   [E] fold 3 raw_pca_stats/res_mlp: val=0.018654 internal=0.018654 ep=15 best=5 train=5.4s infer=0.0s
+[11:49:11]   [E] fold 3 std_pca/res_mlp: val=0.018721 internal=0.018721 ep=15 best=5 train=5.2s infer=0.0s

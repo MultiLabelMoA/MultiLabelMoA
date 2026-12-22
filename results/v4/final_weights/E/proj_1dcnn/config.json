@@ -1,0 +1,43 @@
+{
+  "model": "proj_1dcnn",
+  "split": "E",
+  "feature": "raw_pca_nostd",
+  "optimizer": "adamw",
+  "train": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.3,
+    "hidden": 256,
+    "n_layers": 3,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "arch": {},
+  "smoothing": 0.001,
+  "ema": {
+    "decay": 0.0
+  },
+  "aux": {
+    "mode": "pretrain",
+    "weight": 0.5,
+    "pretrain_epochs": 20,
+    "finetune_lr_scale": 0.5
+  },
+  "clip": 0.0,
+  "tag": "final_w",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "save_checkpoints": true,
+  "save_test_folds": false,
+  "run_id": "E__proj_1dcnn__raw_pca_nostd__adamw__s42__final_w__fc426c9b"
+}

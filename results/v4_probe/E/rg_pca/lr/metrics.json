@@ -1,0 +1,79 @@
+{
+  "model": "lr",
+  "variant": "rg_pca",
+  "split": "E",
+  "protocol": "valtest_4train_1val_test",
+  "optimizer": "adamw",
+  "config_set": "final",
+  "seed": 42,
+  "pca_solver": "covariance_eigh",
+  "smoothing": 0.001,
+  "n_features": 69,
+  "n_params": 14420,
+  "oof_shape": [
+    21948,
+    206
+  ],
+  "test_mean_shape": [
+    3982,
+    206
+  ],
+  "oof_finite": true,
+  "test_mean_finite": true,
+  "test_ctl_rows_zero": true,
+  "test_is_trt_count": 3624,
+  "oof_logloss": 0.018786574392072035,
+  "oof_logloss_excl_dominant": 0.01874984172163694,
+  "fold_mean": 0.018784643750866498,
+  "fold_std": 0.0004013967873395914,
+  "fold_logloss": [
+    0.01850862074163214,
+    0.01834835112893639,
+    0.018829482608370043,
+    0.019514793417824472,
+    0.01872197085756943
+  ],
+  "max_fold_recompute_diff": 0.0,
+  "train_seconds": 87.55,
+  "infer_seconds": 0.05,
+  "total_seconds": 87.6,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_fit_per_fold": [
+    17548,
+    17615,
+    17594,
+    17524,
+    17511
+  ],
+  "n_val_per_fold": [
+    4400,
+    4333,
+    4354,
+    4424,
+    4437
+  ],
+  "train_config": {
+    "epochs": 150,
+    "batch_size": 512,
+    "lr": 0.03,
+    "weight_decay": 0.01,
+    "patience": 25,
+    "scheduler": "plateau",
+    "dropout": 0.3,
+    "hidden": 1024,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "model_config": {
+    "architecture": "lr",
+    "n_features": 69
+  }
+}
