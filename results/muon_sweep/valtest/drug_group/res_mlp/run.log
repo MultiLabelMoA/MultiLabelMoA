@@ -1,0 +1,7 @@
+[12:09:27] protocol=valtest optimizer=muon model=res_mlp split=drug_group seed=42 muon_lr=0.001 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[12:10:22] round_0: score=0.022974 internal=0.022974 best_epoch=39 epochs=49 prep=0.4s train=54.9s infer=0.0s
+[12:11:15] round_1: score=0.022519 internal=0.022495 best_epoch=37 epochs=47 prep=0.4s train=52.6s infer=0.0s
+[12:12:11] round_2: score=0.021233 internal=0.021233 best_epoch=40 epochs=50 prep=0.4s train=55.4s infer=0.0s
+[12:13:04] round_3: score=0.023212 internal=0.023212 best_epoch=37 epochs=47 prep=0.4s train=52.4s infer=0.0s
+[12:13:55] round_4: score=0.022776 internal=0.022756 best_epoch=36 epochs=46 prep=0.4s train=50.4s infer=0.0s
+[12:13:56] DONE valtest/drug_group/res_mlp: OOF=0.022543 OOF203=0.021238 fold=0.022543±0.000693 n_params=5,322,958 total=269.6s

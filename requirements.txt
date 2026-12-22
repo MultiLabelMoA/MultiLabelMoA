@@ -1,0 +1,27 @@
+# Kaggle MoA 项目运行环境 (五折划分 + 特征工程 + 深度学习流水线)
+# Python 3.14.7 / Windows x64
+#
+# 安装:
+#   python -m venv venv
+#   venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# torch 必须装 CUDA 版 (PyPI 上的 Windows 默认 wheel 是 CPU-only):
+#   venv\Scripts\python.exe -m pip install torch==2.11.0+cu128 ^
+#       --index-url https://download.pytorch.org/whl/cu128
+# 若机器没有 NVIDIA GPU, 直接 `pip install torch` 装 CPU 版即可,
+# 流水线会自动回退到 CPU (run_overnight.py 打印实际设备)。
+
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.8.0
+matplotlib==3.11.2
+torch==2.11.0+cu128
+
+# 可选依赖: 多标签分层划分。
+# Python 3.14 目前没有可安装的 iterative-strat 发行版; 缺失时
+# src/make_folds.py 会自动把方案 B 回退为 KFold (随机种子固定)。
+# iterative-strat==0.1.9
+
+# 注意: scikit-learn 固定 1.8.0。本机验证 1.10.0 的 Windows wheel 无法加载其
+# C++ 扩展 (DLL load failed: sparsefuncs_fast), 1.8.0 正常。

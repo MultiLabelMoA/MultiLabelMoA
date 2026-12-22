@@ -1,0 +1,7 @@
+[12:34:08] protocol=valtest optimizer=muon model=lr split=Dplus seed=42 muon_lr=0.05 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[12:34:24] round_0: score=0.026381 internal=0.026343 best_epoch=83 epochs=108 prep=0.3s train=15.8s infer=0.0s
+[12:34:40] round_1: score=0.025190 internal=0.025178 best_epoch=81 epochs=106 prep=0.4s train=15.3s infer=0.0s
+[12:34:56] round_2: score=0.024871 internal=0.024836 best_epoch=82 epochs=107 prep=0.3s train=15.9s infer=0.0s
+[12:35:12] round_3: score=0.024818 internal=0.024818 best_epoch=85 epochs=110 prep=0.3s train=16.0s infer=0.0s
+[12:35:28] round_4: score=0.027552 internal=0.027513 best_epoch=72 epochs=97 prep=0.3s train=14.9s infer=0.0s
+[12:35:29] DONE valtest/Dplus/lr: OOF=0.025762 OOF203=0.024913 fold=0.025762±0.001058 n_params=180,662 total=80.9s

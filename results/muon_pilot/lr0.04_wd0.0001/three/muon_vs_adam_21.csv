@@ -1,0 +1,2 @@
+optimizer,protocol,model,display_name,split,oof_logloss_206,oof_logloss_203_excl_dominant,fold_mean,fold_std,n_params,total_seconds,muon_lr,adam_lr,source,adam_oof206,adam_oof203,delta_206_muon_minus_adam,delta_203_muon_minus_adam
+muon,three,proj_1dcnn,proj_1dcnn,drug_group,0.02159752414513097,0.019598717569430504,0.021597665089339867,0.001671255198296967,1001166,43.59,0.04,0.001,results\muon_pilot\lr0.04_wd0.0001\three\drug_group\proj_1dcnn\oof.npy,0.021268422005615795,0.019317051353855835,0.000329102139515175,0.0002816662155746691
