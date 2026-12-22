@@ -1,0 +1,55 @@
+{
+  "created": "2026-12-15 06:45:36",
+  "source_folds": "data/processed/folds_drug_group.csv",
+  "n_trt": 21948,
+  "n_test": 3982,
+  "n_test_trt": 3624,
+  "n_labels_scored": 206,
+  "n_labels_nonscored": 402,
+  "n_features": {
+    "g": 772,
+    "c": 100,
+    "cond": 4,
+    "stats": 12,
+    "base": 876,
+    "base_stats": 888
+  },
+  "folds": {
+    "0": 4389,
+    "1": 4390,
+    "2": 4390,
+    "3": 4389,
+    "4": 4390
+  },
+  "files": {
+    "features_test.npz": {
+      "bytes": 11269849,
+      "sha256_16": "33064ac3c56637dc"
+    },
+    "features_trt.npz": {
+      "bytes": 61747954,
+      "sha256_16": "4ee7ca615ab4ad21"
+    },
+    "folds.csv": {
+      "bytes": 1470599,
+      "sha256_16": "0a3382b9467a1e02"
+    },
+    "README.md": {
+      "bytes": 12615,
+      "sha256_16": "02cfd9877ab986ac"
+    },
+    "targets_nonscored.csv": {
+      "bytes": 17963727,
+      "sha256_16": "1c557e0176e6b253"
+    },
+    "targets_scored.csv": {
+      "bytes": 9354685,
+      "sha256_16": "a3d9c2b18023a49c"
+    },
+    "train_lightgbm.py": {
+      "bytes": 15479,
+      "sha256_16": "8570d964e5e16bf4"
+    }
+  },
+  "note": "folds.csv 的 sha256 与 data/processed/fold_audit_report.md 记录的 0a3382b9467a1e02 一致"
+}
