@@ -1,0 +1,70 @@
+{
+  "model": "deepinsight_2dcnn",
+  "protocol": "valtest",
+  "optimizer": "muon",
+  "split": "Dplus",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 328110,
+  "oof_logloss": 0.020780063321057713,
+  "oof_logloss_excl_dominant": 0.020028770784668394,
+  "fold_mean": 0.020780019614374062,
+  "fold_std": 0.0012969084920504805,
+  "fold_logloss": [
+    0.02317787658595201,
+    0.0204962430054985,
+    0.0201045219303302,
+    0.020798479513965,
+    0.019322977036124598
+  ],
+  "total_preprocess_seconds": 31.45,
+  "total_train_seconds": 174.34,
+  "total_infer_seconds": 0.61,
+  "total_seconds": 207.48,
+  "muon": {
+    "muon_lr": 0.02,
+    "adam_lr": 0.001,
+    "weight_decay": 0.0,
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "scope": "all"
+  },
+  "model_config": {
+    "architecture": "deepinsight_2dcnn",
+    "channels": [
+      32,
+      64,
+      128,
+      128
+    ],
+    "kernel_size": 3,
+    "dropout": 0.2,
+    "head_hidden": 256,
+    "img_size": 32,
+    "pca_components": 50,
+    "embed_method": "tsne",
+    "tsne_metric": "cosine",
+    "perplexity": 30.0
+  },
+  "n_fit_per_fold": [
+    17558,
+    17559,
+    17559,
+    17558,
+    17558
+  ],
+  "n_score_per_fold": [
+    4390,
+    4389,
+    4389,
+    4390,
+    4390
+  ]
+}

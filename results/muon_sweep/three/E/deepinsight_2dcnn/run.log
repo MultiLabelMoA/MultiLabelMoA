@@ -1,0 +1,7 @@
+[13:18:52] protocol=three optimizer=muon model=deepinsight_2dcnn split=E seed=42 muon_lr=0.02 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[13:19:55] round_0: score=0.019722 internal=0.022524 best_epoch=32 epochs=42 prep=5.3s train=57.1s infer=0.2s
+[13:21:03] round_1: score=0.019607 internal=0.023125 best_epoch=35 epochs=45 prep=6.6s train=61.7s infer=0.2s
+[13:21:54] round_2: score=0.019645 internal=0.022042 best_epoch=23 epochs=33 prep=5.8s train=44.6s infer=0.2s
+[13:22:47] round_3: score=0.019842 internal=0.018740 best_epoch=25 epochs=35 prep=4.7s train=47.8s infer=0.2s
+[13:23:52] round_4: score=0.018693 internal=0.019362 best_epoch=36 epochs=46 prep=5.7s train=59.2s infer=0.2s
+[13:23:53] DONE three/E/deepinsight_2dcnn: OOF=0.019500 OOF203=0.018981 fold=0.019502±0.000412 n_params=328,110 total=300.8s

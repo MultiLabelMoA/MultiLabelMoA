@@ -1,0 +1,7 @@
+[13:12:40] protocol=three optimizer=muon model=clustered_branch_1dcnn split=E seed=42 muon_lr=0.01 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[13:14:00] round_0: score=0.020812 internal=0.023394 best_epoch=35 epochs=45 prep=0.8s train=78.9s infer=0.2s
+[13:15:10] round_1: score=0.020926 internal=0.025332 best_epoch=28 epochs=38 prep=0.9s train=68.2s infer=0.2s
+[13:16:22] round_2: score=0.020152 internal=0.022691 best_epoch=29 epochs=39 prep=0.8s train=71.0s infer=0.2s
+[13:17:38] round_3: score=0.020111 internal=0.018811 best_epoch=32 epochs=42 prep=0.8s train=75.5s infer=0.2s
+[13:18:50] round_4: score=0.019550 internal=0.019942 best_epoch=29 epochs=39 prep=0.7s train=70.8s infer=0.2s
+[13:18:51] DONE three/E/clustered_branch_1dcnn: OOF=0.020307 OOF203=0.019648 fold=0.020310±0.000505 n_params=150,238 total=370.9s

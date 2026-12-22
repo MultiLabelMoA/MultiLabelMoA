@@ -1,0 +1,57 @@
+{
+  "model": "lr",
+  "protocol": "valtest",
+  "optimizer": "muon",
+  "split": "Dplus",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 180662,
+  "oof_logloss": 0.025762364586695945,
+  "oof_logloss_excl_dominant": 0.024913350609013597,
+  "fold_mean": 0.02576229792199499,
+  "fold_std": 0.0010579989001927683,
+  "fold_logloss": [
+    0.026380551160915713,
+    0.025190434206934734,
+    0.024871004780638886,
+    0.024817963598469373,
+    0.02755153586301626
+  ],
+  "total_preprocess_seconds": 1.6,
+  "total_train_seconds": 77.9,
+  "total_infer_seconds": 0.06,
+  "total_seconds": 80.48,
+  "muon": {
+    "muon_lr": 0.05,
+    "adam_lr": 0.001,
+    "weight_decay": 0.0,
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "scope": "all"
+  },
+  "model_config": {
+    "architecture": "lr",
+    "n_features": 876
+  },
+  "n_fit_per_fold": [
+    17558,
+    17559,
+    17559,
+    17558,
+    17558
+  ],
+  "n_score_per_fold": [
+    4390,
+    4389,
+    4389,
+    4390,
+    4390
+  ]
+}
