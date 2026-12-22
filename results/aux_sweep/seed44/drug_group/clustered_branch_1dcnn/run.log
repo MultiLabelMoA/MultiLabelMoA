@@ -1,0 +1,7 @@
+[03:46:20] seed=44 split=drug_group model=clustered_branch_1dcnn aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
+[03:47:29] round_0: outer=0.027429 internal=0.022372 best_epoch=10 epochs=20 prep=2.5s train=66.0s infer=0.4s
+[03:49:25] round_1: outer=0.022676 internal=0.021805 best_epoch=20 epochs=30 prep=1.2s train=113.9s infer=0.5s
+[03:53:08] round_2: outer=0.021153 internal=0.023225 best_epoch=42 epochs=52 prep=1.2s train=221.1s infer=0.7s
+[03:55:30] round_3: outer=0.023812 internal=0.021777 best_epoch=19 epochs=29 prep=0.6s train=140.8s infer=0.7s
+[04:00:17] round_4: outer=0.022271 internal=0.024434 best_epoch=59 epochs=69 prep=0.9s train=285.2s infer=0.5s
+[04:00:18] DONE seed=44 drug_group/clustered_branch_1dcnn: OOF=0.023468 fold_mean=0.023468 ±0.002155 n_params=253,552 total=836.8s

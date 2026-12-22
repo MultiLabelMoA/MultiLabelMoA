@@ -1,0 +1,8 @@
+[02:57:04] seed=43 split=drug_group model=direct_1dcnn aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
+[03:20:00] seed=43 split=drug_group model=direct_1dcnn aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
+[03:24:22] round_0: outer=0.027381 internal=0.022170 best_epoch=45 epochs=55 prep=0.3s train=259.9s infer=0.9s
+[03:30:47] round_1: outer=0.022352 internal=0.021457 best_epoch=73 epochs=80 prep=0.3s train=384.3s infer=1.0s
+[03:36:22] round_2: outer=0.021225 internal=0.023213 best_epoch=72 epochs=80 prep=0.3s train=333.6s infer=0.5s
+[03:41:28] round_3: outer=0.023453 internal=0.021850 best_epoch=75 epochs=80 prep=0.3s train=304.9s infer=0.5s
+[03:42:53] round_4: outer=0.022324 internal=0.026443 best_epoch=20 epochs=30 prep=0.3s train=84.4s infer=0.6s
+[03:42:54] DONE seed=43 drug_group/direct_1dcnn: OOF=0.023347 fold_mean=0.023347 ±0.002136 n_params=114,144 total=1372.6s

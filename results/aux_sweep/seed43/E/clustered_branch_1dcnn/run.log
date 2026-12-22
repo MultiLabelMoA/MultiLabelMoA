@@ -1,0 +1,7 @@
+[04:36:04] seed=43 split=E model=clustered_branch_1dcnn aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
+[04:36:24] round_0: outer=0.022264 internal=0.027221 best_epoch=9 epochs=19 prep=2.1s train=18.0s infer=0.2s
+[04:36:56] round_1: outer=0.022255 internal=0.027934 best_epoch=15 epochs=25 prep=0.8s train=30.6s infer=0.2s
+[04:37:51] round_2: outer=0.020763 internal=0.023287 best_epoch=28 epochs=38 prep=0.8s train=54.3s infer=0.2s
+[04:38:26] round_3: outer=0.021124 internal=0.019372 best_epoch=14 epochs=24 prep=0.8s train=33.8s infer=0.2s
+[04:39:08] round_4: outer=0.020404 internal=0.020701 best_epoch=19 epochs=29 prep=0.8s train=40.5s infer=0.2s
+[04:39:09] DONE seed=43 E/clustered_branch_1dcnn: OOF=0.021359 fold_mean=0.021362 ±0.000767 n_params=253,552 total=184.1s

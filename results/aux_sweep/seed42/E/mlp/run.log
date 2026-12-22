@@ -1,0 +1,7 @@
+[04:14:12] seed=42 split=E model=mlp aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
+[04:14:28] round_0: outer=0.019086 internal=0.022341 best_epoch=31 epochs=41 prep=0.4s train=14.6s infer=0.0s
+[04:14:43] round_1: outer=0.019642 internal=0.023557 best_epoch=32 epochs=42 prep=0.3s train=14.8s infer=0.0s
+[04:14:57] round_2: outer=0.019004 internal=0.021440 best_epoch=27 epochs=37 prep=0.3s train=13.7s infer=0.0s
+[04:15:07] round_3: outer=0.018647 internal=0.018214 best_epoch=23 epochs=33 prep=0.3s train=10.0s infer=0.0s
+[04:15:19] round_4: outer=0.017890 internal=0.018719 best_epoch=27 epochs=37 prep=0.3s train=11.5s infer=0.0s
+[04:15:20] DONE seed=42 E/mlp: OOF=0.018849 fold_mean=0.018854 ±0.000578 n_params=1,290,848 total=66.8s
