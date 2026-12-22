@@ -1,0 +1,7 @@
+[12:30:36] protocol=valtest optimizer=muon model=deepinsight_2dcnn split=drug_group seed=42 muon_lr=0.02 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[12:31:26] round_0: score=0.019760 internal=0.019760 best_epoch=23 epochs=33 prep=6.3s train=44.1s infer=0.2s
+[12:32:08] round_1: score=0.021651 internal=0.021651 best_epoch=23 epochs=33 prep=4.8s train=36.2s infer=0.1s
+[12:32:54] round_2: score=0.020255 internal=0.020255 best_epoch=34 epochs=44 prep=6.0s train=39.7s infer=0.1s
+[12:33:33] round_3: score=0.022565 internal=0.022565 best_epoch=25 epochs=35 prep=7.8s train=31.8s infer=0.1s
+[12:34:05] round_4: score=0.020936 internal=0.020936 best_epoch=15 epochs=25 prep=7.4s train=23.4s infer=0.1s
+[12:34:06] DONE valtest/drug_group/deepinsight_2dcnn: OOF=0.021034 OOF203=0.019963 fold=0.021034±0.000997 n_params=328,110 total=210.0s
