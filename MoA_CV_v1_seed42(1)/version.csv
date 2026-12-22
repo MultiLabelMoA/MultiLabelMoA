@@ -1,0 +1,5 @@
+﻿版本,方案,正式文件,研究版本,外层种子,内验方法,训练池内验目标比例,源文件摘要
+MoA_CV_v1_seed42,B,folds_B.csv,cv5_v1,42,覆盖保护,0.2,72bc0150ed1aaa57e3a39268ab7b4db898812ff07c0c2ac1ced68ade2d10a0d4
+MoA_CV_v1_seed42,D,folds_D.csv,cv5_v1,42,覆盖保护,0.2,d3ee376b1efeddae659cbab2014deb6e03fc001016322b50a87a9c70b703a27b
+MoA_CV_v1_seed42,D+,folds_Dplus.csv,cv5_v1,42,覆盖保护,0.2,7259ae7caf316780603c361a249691c7e9035a38a2a93f71b501189d203b0859
+MoA_CV_v1_seed42,E,folds_E.csv,e_v1,42,覆盖保护,0.2,5bc30379afa6ea0fd5851907568018baf71ea28b8d5602d4f2c5496aeee7489e
