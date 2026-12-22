@@ -1,0 +1,7 @@
+[22:47:03] final-handoff model=direct_1dcnn config_set=baseline feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0001 dropout=0.3 epochs=80 patience=10
+[22:47:44] round_0: val=0.027447 internal=0.022110 best_epoch=45 epochs=55 train=40.6s infer=0.2s
+[22:48:15] round_1: val=0.022251 internal=0.021554 best_epoch=32 epochs=42 train=30.7s infer=0.2s
+[22:48:56] round_2: val=0.021275 internal=0.023320 best_epoch=45 epochs=55 train=40.2s infer=0.2s
+[22:49:55] round_3: val=0.023300 internal=0.021585 best_epoch=71 epochs=80 train=58.5s infer=0.2s
+[22:51:13] round_4: val=0.021650 internal=0.024168 best_epoch=77 epochs=80 train=78.0s infer=0.2s
+[22:51:14] DONE direct_1dcnn: OOF=0.023184 OOF203=0.020638 fold=0.023184±0.002238 n_params=62,286 total=250.9s

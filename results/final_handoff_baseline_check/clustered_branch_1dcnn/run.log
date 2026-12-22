@@ -1,0 +1,7 @@
+[22:51:15] final-handoff model=clustered_branch_1dcnn config_set=baseline feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0001 dropout=0.2 epochs=80 patience=10
+[22:51:52] round_0: val=0.025917 internal=0.021186 best_epoch=29 epochs=39 train=36.1s infer=0.1s
+[22:52:38] round_1: val=0.021077 internal=0.019277 best_epoch=46 epochs=56 train=45.1s infer=0.1s
+[22:53:25] round_2: val=0.018892 internal=0.020863 best_epoch=47 epochs=57 train=45.6s infer=0.2s
+[22:53:55] round_3: val=0.021843 internal=0.020332 best_epoch=30 epochs=40 train=28.9s infer=0.1s
+[22:54:32] round_4: val=0.020107 internal=0.022725 best_epoch=45 epochs=55 train=36.0s infer=0.1s
+[22:54:33] DONE clustered_branch_1dcnn: OOF=0.021567 OOF203=0.019134 fold=0.021567±0.002389 n_params=169,950 total=197.3s

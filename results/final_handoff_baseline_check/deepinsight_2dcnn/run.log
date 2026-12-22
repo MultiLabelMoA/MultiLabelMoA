@@ -1,0 +1,14 @@
+[22:54:34] final-handoff model=deepinsight_2dcnn config_set=baseline feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0001 dropout=0.2 epochs=80 patience=10
+[22:55:09] round_0: val=0.025991 internal=0.020918 best_epoch=40 epochs=50 train=30.2s infer=0.1s
+[22:55:51] round_1: val=0.020847 internal=0.019145 best_epoch=53 epochs=63 train=37.7s infer=0.1s
+[22:56:26] round_2: val=0.018832 internal=0.020864 best_epoch=42 epochs=52 train=31.2s infer=0.1s
+[22:56:58] round_3: val=0.021287 internal=0.020205 best_epoch=32 epochs=42 train=25.3s infer=0.1s
+[22:57:35] round_4: val=0.020065 internal=0.021694 best_epoch=43 epochs=53 train=31.9s infer=0.1s
+[22:57:36] DONE deepinsight_2dcnn: OOF=0.021404 OOF203=0.018979 fold=0.021404±0.002440 n_params=774,318 total=182.0s
+[22:59:03] final-handoff model=deepinsight_2dcnn config_set=baseline feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0001 dropout=0.2 epochs=80 patience=10
+[22:59:31] round_0: val=0.026282 internal=0.021026 best_epoch=35 epochs=45 train=22.1s infer=0.1s
+[23:00:05] round_1: val=0.020822 internal=0.019052 best_epoch=54 epochs=64 train=28.5s infer=0.1s
+[23:00:34] round_2: val=0.018819 internal=0.020752 best_epoch=42 epochs=52 train=23.3s infer=0.1s
+[23:00:57] round_3: val=0.021475 internal=0.020211 best_epoch=32 epochs=42 train=18.8s infer=0.1s
+[23:01:24] round_4: val=0.019974 internal=0.020502 best_epoch=40 epochs=50 train=22.6s infer=0.1s
+[23:01:25] DONE deepinsight_2dcnn: OOF=0.021474 OOF203=0.018980 fold=0.021474±0.002563 n_params=347,822 total=141.5s

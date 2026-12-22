@@ -1,0 +1,8 @@
+[22:45:58] final-handoff models=['lr', 'mlp', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] config_set=baseline feature_config=base_pca_stats n_features=953 smoothing=0.001 rounds=[0, 1, 2, 3, 4] seed=42 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\final_handoff_baseline_check
+[22:46:35] finished lr in 37.8s
+[22:47:02] finished mlp in 26.8s
+[22:51:14] finished direct_1dcnn in 252.0s
+[22:54:33] finished clustered_branch_1dcnn in 198.3s
+[22:57:36] finished deepinsight_2dcnn in 183.0s
+[22:59:02] final-handoff models=['deepinsight_2dcnn'] config_set=baseline feature_config=base_pca_stats n_features=953 smoothing=0.001 rounds=[0, 1, 2, 3, 4] seed=42 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\final_handoff_baseline_check
+[23:01:25] finished deepinsight_2dcnn in 142.4s

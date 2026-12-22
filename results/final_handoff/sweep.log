@@ -1,0 +1,16 @@
+[22:30:07] final-handoff models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] config_set=best feature_config=base_pca_stats n_features=953 smoothing=0.001 rounds=[0, 1, 2, 3, 4] seed=42 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\final_handoff
+[22:30:32] finished lr in 25.0s
+[22:31:09] finished mlp in 36.8s
+[22:31:56] finished res_mlp in 46.3s
+[22:32:41] finished proj_1dcnn in 45.1s
+[22:36:17] finished direct_1dcnn in 216.2s
+[22:39:16] finished clustered_branch_1dcnn in 179.2s
+[22:42:20] finished deepinsight_2dcnn in 184.4s
+[23:02:33] final-handoff models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 rounds=[0, 1, 2, 3, 4] seed=42 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\final_handoff
+[23:02:58] finished lr in 24.6s
+[23:03:34] finished mlp in 36.1s
+[23:04:00] finished res_mlp in 25.9s
+[23:04:45] finished proj_1dcnn in 44.5s
+[23:08:21] finished direct_1dcnn in 216.1s
+[23:11:08] finished clustered_branch_1dcnn in 167.6s
+[23:14:13] finished deepinsight_2dcnn in 184.1s

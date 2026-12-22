@@ -1,0 +1,7 @@
+[22:46:36] final-handoff model=mlp config_set=baseline feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0001 dropout=0.2 epochs=80 patience=10
+[22:46:41] round_0: val=0.024473 internal=0.021252 best_epoch=15 epochs=25 train=4.3s infer=0.0s
+[22:46:46] round_1: val=0.021368 internal=0.020006 best_epoch=20 epochs=30 train=5.0s infer=0.0s
+[22:46:51] round_2: val=0.019104 internal=0.021013 best_epoch=19 epochs=29 train=4.7s infer=0.0s
+[22:46:56] round_3: val=0.021583 internal=0.020503 best_epoch=16 epochs=26 train=4.2s infer=0.0s
+[22:47:01] round_4: val=0.021325 internal=0.022726 best_epoch=22 epochs=32 train=5.3s infer=0.0s
+[22:47:02] DONE mlp: OOF=0.021570 OOF203=0.019703 fold=0.021571±0.001709 n_params=1,124,046 total=25.8s
