@@ -1,0 +1,7 @@
+[13:12:43] protocol=valtest optimizer=muon model=direct_1dcnn split=E seed=42 muon_lr=0.005 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[13:15:04] round_0: score=0.019314 internal=0.019314 best_epoch=80 epochs=80 prep=0.3s train=140.6s infer=0.3s
+[13:17:25] round_1: score=0.019131 internal=0.019131 best_epoch=80 epochs=80 prep=0.3s train=140.3s infer=0.2s
+[13:19:39] round_2: score=0.019593 internal=0.019593 best_epoch=74 epochs=80 prep=0.4s train=132.8s infer=0.2s
+[13:21:39] round_3: score=0.020022 internal=0.020022 best_epoch=66 epochs=76 prep=0.3s train=120.0s infer=0.2s
+[13:23:48] round_4: score=0.019321 internal=0.019321 best_epoch=78 epochs=80 prep=0.3s train=127.6s infer=0.2s
+[13:23:48] DONE valtest/E/direct_1dcnn: OOF=0.019477 OOF203=0.019297 fold=0.019476±0.000310 n_params=62,286 total=665.4s

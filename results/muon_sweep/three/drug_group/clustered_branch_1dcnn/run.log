@@ -1,0 +1,7 @@
+[12:22:29] protocol=three optimizer=muon model=clustered_branch_1dcnn split=drug_group seed=42 muon_lr=0.01 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[12:23:38] round_0: score=0.025104 internal=0.021934 best_epoch=30 epochs=40 prep=0.8s train=68.1s infer=0.2s
+[12:24:50] round_1: score=0.022049 internal=0.020883 best_epoch=31 epochs=41 prep=0.8s train=70.4s infer=0.2s
+[12:25:51] round_2: score=0.020971 internal=0.023405 best_epoch=30 epochs=40 prep=0.8s train=60.5s infer=0.2s
+[12:26:54] round_3: score=0.023427 internal=0.021887 best_epoch=30 epochs=40 prep=0.8s train=61.3s infer=0.2s
+[12:27:56] round_4: score=0.021560 internal=0.022806 best_epoch=30 epochs=40 prep=0.9s train=61.4s infer=0.2s
+[12:27:57] DONE three/drug_group/clustered_branch_1dcnn: OOF=0.022622 OOF203=0.020566 fold=0.022622±0.001483 n_params=150,238 total=328.2s
