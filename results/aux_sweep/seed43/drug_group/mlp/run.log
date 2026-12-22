@@ -1,0 +1,14 @@
+[02:52:08] seed=43 split=drug_group model=mlp aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
+[02:52:14] round_0: outer=0.025295 internal=0.021202 best_epoch=22 epochs=32 prep=0.3s train=6.0s infer=0.0s
+[02:52:23] round_1: outer=0.021465 internal=0.019650 best_epoch=31 epochs=41 prep=0.3s train=7.7s infer=0.0s
+[02:52:31] round_2: outer=0.019159 internal=0.021492 best_epoch=33 epochs=43 prep=0.3s train=8.3s infer=0.0s
+[02:52:39] round_3: outer=0.022510 internal=0.020294 best_epoch=28 epochs=38 prep=0.3s train=7.5s infer=0.0s
+[02:52:47] round_4: outer=0.020479 internal=0.022300 best_epoch=27 epochs=37 prep=0.3s train=7.5s infer=0.0s
+[02:52:48] DONE seed=43 drug_group/mlp: OOF=0.021781 fold_mean=0.021782 ±0.002076 n_params=1,290,848 total=39.3s
+[03:15:42] seed=43 split=drug_group model=mlp aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
+[03:15:49] round_0: outer=0.025295 internal=0.021202 best_epoch=22 epochs=32 prep=0.4s train=6.6s infer=0.0s
+[03:15:58] round_1: outer=0.021465 internal=0.019650 best_epoch=31 epochs=41 prep=0.3s train=8.3s infer=0.0s
+[03:16:07] round_2: outer=0.019159 internal=0.021492 best_epoch=33 epochs=43 prep=0.3s train=8.6s infer=0.0s
+[03:16:15] round_3: outer=0.022510 internal=0.020294 best_epoch=28 epochs=38 prep=0.3s train=7.4s infer=0.0s
+[03:16:22] round_4: outer=0.020479 internal=0.022300 best_epoch=27 epochs=37 prep=0.3s train=7.1s infer=0.0s
+[03:16:23] DONE seed=43 drug_group/mlp: OOF=0.021781 fold_mean=0.021782 ±0.002076 n_params=1,290,848 total=40.2s
