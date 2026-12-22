@@ -1,0 +1,25 @@
+[02:51:31] seed=42 splits=['drug_group', 'Dplus', 'E'] models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] rounds=[0, 1, 2, 3, 4] out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\aux_sweep\seed42
+[02:51:33] === seed 42 split drug_group: 21948 rows, folds=folds_drug_group.csv ===
+[02:52:11] finished seed=42 drug_group/lr in 37.9s
+[02:52:52] finished seed=42 drug_group/mlp in 41.6s
+[02:54:53] finished seed=42 drug_group/res_mlp in 120.2s
+[02:57:03] finished seed=42 drug_group/proj_1dcnn in 130.7s
+[03:15:31] finished seed=42 drug_group/direct_1dcnn in 1107.8s
+[03:26:43] finished seed=42 drug_group/clustered_branch_1dcnn in 672.4s
+[03:41:05] finished seed=42 drug_group/deepinsight_2dcnn in 861.8s
+[03:41:07] === seed 42 split Dplus: 21948 rows, folds=folds_Dplus.csv ===
+[03:42:39] finished seed=42 Dplus/lr in 92.0s
+[03:43:38] finished seed=42 Dplus/mlp in 59.5s
+[03:45:12] finished seed=42 Dplus/res_mlp in 93.5s
+[03:47:23] finished seed=42 Dplus/proj_1dcnn in 131.3s
+[04:00:40] finished seed=42 Dplus/direct_1dcnn in 797.4s
+[04:08:39] finished seed=42 Dplus/clustered_branch_1dcnn in 478.9s
+[04:13:19] finished seed=42 Dplus/deepinsight_2dcnn in 279.9s
+[04:13:20] === seed 42 split E: 21948 rows, folds=folds_E.csv ===
+[04:14:12] finished seed=42 E/lr in 52.0s
+[04:15:20] finished seed=42 E/mlp in 67.7s
+[04:16:07] finished seed=42 E/res_mlp in 46.4s
+[04:17:53] finished seed=42 E/proj_1dcnn in 106.8s
+[04:26:01] finished seed=42 E/direct_1dcnn in 487.5s
+[04:30:22] finished seed=42 E/clustered_branch_1dcnn in 261.3s
+[04:35:48] finished seed=42 E/deepinsight_2dcnn in 325.4s
