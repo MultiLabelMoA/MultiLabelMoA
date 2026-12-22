@@ -1,0 +1,7 @@
+[11:49:36] protocol=three optimizer=muon model=direct_1dcnn split=drug_group seed=42 muon_lr=0.01 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[11:50:18] round_0: score=0.027346 internal=0.022065 best_epoch=44 epochs=54 prep=0.3s train=40.7s infer=0.2s
+[11:51:15] round_1: score=0.022166 internal=0.020654 best_epoch=68 epochs=78 prep=0.3s train=56.8s infer=0.2s
+[11:51:58] round_2: score=0.020656 internal=0.022724 best_epoch=48 epochs=58 prep=0.2s train=42.4s infer=0.2s
+[11:52:48] round_3: score=0.023163 internal=0.021273 best_epoch=57 epochs=67 prep=0.2s train=48.9s infer=0.2s
+[11:53:33] round_4: score=0.021245 internal=0.021759 best_epoch=52 epochs=62 prep=0.2s train=45.2s infer=0.1s
+[11:53:34] DONE three/drug_group/direct_1dcnn: OOF=0.022915 OOF203=0.020323 fold=0.022915±0.002373 n_params=62,286 total=238.8s
