@@ -1,0 +1,2 @@
+[10:42:23] protocol=three optimizer=muon split=drug_group models=['lr'] rounds=[0, 1, 2, 3, 4] muon_lr=0.05 adam_lr=0.001 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\muon_pilot\m_lr_lr0.05
+[10:43:22] finished drug_group/lr in 59.2s

@@ -1,0 +1,7 @@
+[13:01:48] protocol=three optimizer=muon model=res_mlp split=E seed=42 muon_lr=0.001 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[13:02:40] round_0: score=0.020883 internal=0.023620 best_epoch=50 epochs=60 prep=0.3s train=52.2s infer=0.0s
+[13:03:26] round_1: score=0.020886 internal=0.023754 best_epoch=45 epochs=55 prep=0.4s train=45.5s infer=0.0s
+[13:04:15] round_2: score=0.021200 internal=0.023047 best_epoch=46 epochs=56 prep=0.3s train=48.1s infer=0.0s
+[13:05:05] round_3: score=0.020688 internal=0.019897 best_epoch=47 epochs=57 prep=0.3s train=49.2s infer=0.0s
+[13:05:55] round_4: score=0.019999 internal=0.020478 best_epoch=46 epochs=56 prep=0.4s train=49.9s infer=0.0s
+[13:05:56] DONE three/E/res_mlp: OOF=0.020728 OOF203=0.020263 fold=0.020731±0.000401 n_params=5,322,958 total=248.4s

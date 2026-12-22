@@ -1,0 +1,2 @@
+[11:54:33] protocol=three optimizer=muon split=drug_group models=['clustered_branch_1dcnn'] rounds=[0, 1, 2, 3, 4] muon_lr=0.005 adam_lr=0.001 out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\muon_pilot\m_clustered_branch_1dcnn_lr0.005
+[11:58:28] finished drug_group/clustered_branch_1dcnn in 235.0s

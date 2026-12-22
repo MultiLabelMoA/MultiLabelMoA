@@ -1,0 +1,2 @@
+optimizer,protocol,model,display_name,split,oof_logloss_206,oof_logloss_203_excl_dominant,fold_mean,fold_std,n_params,total_seconds,muon_lr,adam_lr,source
+muon,three,clustered_branch_1dcnn,clustered_branch_1dcnn,drug_group,0.022677076699270323,0.02053784753436001,0.02267725153099691,0.0017668451541793192,150238,233.79,0.005,0.001,results\muon_pilot\m_clustered_branch_1dcnn_lr0.005\three\drug_group\clustered_branch_1dcnn\oof.npy

@@ -1,0 +1,2 @@
+optimizer,protocol,model,display_name,split,oof_logloss_206,oof_logloss_203_excl_dominant,fold_mean,fold_std,n_params,total_seconds,muon_lr,adam_lr,source
+muon,three,res_mlp,ResMLP,drug_group,0.024335790788447633,0.022542340155965245,0.02433592249550101,0.0015574128598745322,5322958,61.32,0.02,0.001,results\muon_pilot\m_res_mlp_lr0.02\three\drug_group\res_mlp\oof.npy

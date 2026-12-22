@@ -1,0 +1,7 @@
+[13:05:57] protocol=three optimizer=muon model=proj_1dcnn split=E seed=42 muon_lr=0.05 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[13:06:06] round_0: score=0.019144 internal=0.022414 best_epoch=11 epochs=21 prep=0.3s train=9.0s infer=0.0s
+[13:06:16] round_1: score=0.019435 internal=0.023847 best_epoch=12 epochs=22 prep=0.3s train=9.5s infer=0.0s
+[13:06:26] round_2: score=0.019302 internal=0.021433 best_epoch=11 epochs=21 prep=0.3s train=8.9s infer=0.0s
+[13:06:35] round_3: score=0.018804 internal=0.018470 best_epoch=11 epochs=21 prep=0.3s train=9.2s infer=0.0s
+[13:06:45] round_4: score=0.018361 internal=0.018886 best_epoch=12 epochs=22 prep=0.3s train=9.5s infer=0.0s
+[13:06:46] DONE three/E/proj_1dcnn: OOF=0.019006 OOF203=0.018486 fold=0.019009±0.000387 n_params=1,001,166 total=49.2s

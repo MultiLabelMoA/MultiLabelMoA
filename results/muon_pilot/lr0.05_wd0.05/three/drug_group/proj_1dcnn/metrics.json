@@ -1,0 +1,56 @@
+{
+  "model": "proj_1dcnn",
+  "protocol": "three",
+  "optimizer": "muon",
+  "split": "drug_group",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 1001166,
+  "oof_logloss": 0.02246560981295508,
+  "oof_logloss_excl_dominant": 0.02047737611010598,
+  "fold_mean": 0.022465768013896572,
+  "fold_std": 0.0018619585772939387,
+  "fold_logloss": [
+    0.02572604020780834,
+    0.022011596999774733,
+    0.019982164295437446,
+    0.022677690083738943,
+    0.02193134848272339
+  ],
+  "total_preprocess_seconds": 1.35,
+  "total_train_seconds": 49.39,
+  "total_infer_seconds": 0.13,
+  "total_seconds": 53.06,
+  "muon": {
+    "muon_lr": 0.05,
+    "adam_lr": 0.001,
+    "weight_decay": 0.05,
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5
+  },
+  "model_config": {
+    "architecture": "proj_1dcnn",
+    "n_features": 876
+  },
+  "n_fit_per_fold": [
+    13169,
+    13168,
+    13169,
+    13169,
+    13169
+  ],
+  "n_score_per_fold": [
+    4389,
+    4390,
+    4390,
+    4389,
+    4390
+  ]
+}
