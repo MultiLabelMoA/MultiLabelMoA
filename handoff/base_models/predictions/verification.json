@@ -1,0 +1,27 @@
+{
+  "models": {
+    "lr": {
+      "max_abs_diff_vs_handoff": 0.0
+    },
+    "mlp": {
+      "max_abs_diff_vs_handoff": 0.0
+    },
+    "res_mlp": {
+      "max_abs_diff_vs_handoff": 0.0
+    },
+    "proj_1dcnn": {
+      "max_abs_diff_vs_handoff": 0.0
+    },
+    "direct_1dcnn": {
+      "max_abs_diff_vs_handoff": 0.0
+    },
+    "clustered_branch_1dcnn": {
+      "max_abs_diff_vs_handoff": 0.0
+    },
+    "deepinsight_2dcnn": {
+      "max_abs_diff_vs_handoff": 0.0
+    }
+  },
+  "device": "cuda",
+  "features_dir": "results\\features_E"
+}

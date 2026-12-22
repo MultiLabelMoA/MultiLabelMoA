@@ -1,0 +1,7 @@
+[04:01:10] final-handoff model=direct_1dcnn protocol=valtest optimizer=muon config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0 dropout=0.1 epochs=80 patience=10 muon_lr=0.005 adam_lr=0.001
+[04:04:22] round_0: val=0.018919 internal=0.018919 best_epoch=71 epochs=80 train=191.2s infer=0.2s
+[04:15:30] round_1: val=0.018753 internal=0.018753 best_epoch=78 epochs=80 train=667.5s infer=0.5s
+[04:18:22] round_2: val=0.019263 internal=0.019263 best_epoch=75 epochs=80 train=171.3s infer=0.3s
+[04:20:26] round_3: val=0.019554 internal=0.019554 best_epoch=77 epochs=80 train=123.8s infer=0.2s
+[04:22:16] round_4: val=0.019110 internal=0.019110 best_epoch=61 epochs=71 train=109.4s infer=0.2s
+[04:22:17] DONE direct_1dcnn: OOF=0.019121 OOF203=0.018951 fold=0.019120±0.000277 n_params=62,286 total=1267.1s

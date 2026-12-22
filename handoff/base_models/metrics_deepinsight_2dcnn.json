@@ -1,0 +1,69 @@
+{
+  "model": "deepinsight_2dcnn",
+  "protocol": "valtest_4train_1val_test",
+  "candidate": "adamw_953_sm",
+  "optimizer": "adamw",
+  "feature_config": "base_pca_stats",
+  "n_features": 953,
+  "smoothing": 0.001,
+  "config_set": "final",
+  "oof_logloss": 0.017874030529585562,
+  "oof_logloss_excl_dominant": 0.017832709441627504,
+  "fold_mean": 0.017872886630202322,
+  "fold_std": 0.0003232960537433676,
+  "n_params": 774318,
+  "total_seconds": 911.51,
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 1024,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "model_config": {
+    "architecture": "deepinsight_2dcnn",
+    "n_features": 872,
+    "n_cond": 81,
+    "channels": [
+      32,
+      64,
+      128,
+      128
+    ],
+    "kernel_size": 5,
+    "dropout": 0.2,
+    "head_hidden": 256,
+    "img_size": 32,
+    "pca_components": 50,
+    "embed_method": "tsne",
+    "tsne_metric": "cosine",
+    "perplexity": 30.0,
+    "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+  },
+  "muon": null,
+  "candidate_scores": {
+    "adamw_953_sm": {
+      "oof_logloss_206": 0.017874030529585562,
+      "oof_logloss_203": 0.017832709441627504
+    },
+    "muon_953_sm": {
+      "oof_logloss_206": 0.01814231665063078,
+      "oof_logloss_203": 0.0181125650075181
+    },
+    "adamw_876": {
+      "oof_logloss_206": 0.018476498601527055,
+      "oof_logloss_203": 0.018430649309479914
+    },
+    "muon_876": {
+      "oof_logloss_206": 0.01885365125511197,
+      "oof_logloss_203": 0.018792886198225823
+    }
+  }
+}

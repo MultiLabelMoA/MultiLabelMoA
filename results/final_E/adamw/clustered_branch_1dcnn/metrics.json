@@ -1,0 +1,80 @@
+{
+  "model": "clustered_branch_1dcnn",
+  "protocol": "valtest",
+  "optimizer": "adamw",
+  "feature_config": "base_pca_stats",
+  "n_features": 953,
+  "smoothing": 0.001,
+  "config_set": "final",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 169950,
+  "oof_logloss": 0.017960875005213296,
+  "oof_logloss_excl_dominant": 0.017919193568594873,
+  "fold_mean": 0.017959663178565906,
+  "fold_std": 0.0003159117319608514,
+  "fold_logloss": [
+    0.017732258085584818,
+    0.01757206508181231,
+    0.018147031345209598,
+    0.018465467902736666,
+    0.017881493477486132
+  ],
+  "total_train_seconds": 278.48,
+  "total_infer_seconds": 0.82,
+  "total_seconds": 284.14,
+  "model_config": {
+    "architecture": "clustered_branch_1dcnn",
+    "n_g": 772,
+    "n_c": 100,
+    "n_cond": 81,
+    "g_channels": [
+      32,
+      64,
+      128
+    ],
+    "c_channels": [
+      16,
+      32
+    ],
+    "kernel_size": 5,
+    "dropout": 0.2,
+    "head_hidden": 256,
+    "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+  },
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 1024,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "muon": null,
+  "n_fit_per_fold": [
+    17548,
+    17615,
+    17594,
+    17524,
+    17511
+  ],
+  "n_outer_per_fold": [
+    4400,
+    4333,
+    4354,
+    4424,
+    4437
+  ]
+}

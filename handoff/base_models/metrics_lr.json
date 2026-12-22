@@ -1,0 +1,53 @@
+{
+  "model": "lr",
+  "protocol": "valtest_4train_1val_test",
+  "candidate": "adamw_953_sm",
+  "optimizer": "adamw",
+  "feature_config": "base_pca_stats",
+  "n_features": 953,
+  "smoothing": 0.001,
+  "config_set": "final",
+  "oof_logloss": 0.021496290895281614,
+  "oof_logloss_excl_dominant": 0.021449812750948007,
+  "fold_mean": 0.021494153144185117,
+  "fold_std": 0.00046232059170386045,
+  "n_params": 196524,
+  "total_seconds": 27.99,
+  "train_config": {
+    "epochs": 150,
+    "batch_size": 512,
+    "lr": 0.03,
+    "weight_decay": 0.01,
+    "patience": 25,
+    "scheduler": "plateau",
+    "dropout": 0.3,
+    "hidden": 1024,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "model_config": {
+    "architecture": "lr",
+    "n_features": 953
+  },
+  "muon": null,
+  "candidate_scores": {
+    "adamw_953_sm": {
+      "oof_logloss_206": 0.021496290895281614,
+      "oof_logloss_203": 0.021449812750948007
+    },
+    "adamw_876": {
+      "oof_logloss_206": 0.021543806111959184,
+      "oof_logloss_203": 0.02150655556431088
+    },
+    "muon_953_sm": {
+      "oof_logloss_206": 0.023363310241649216,
+      "oof_logloss_203": 0.02333448278253977
+    },
+    "muon_876": {
+      "oof_logloss_206": 0.023454892077874896,
+      "oof_logloss_203": 0.023403985455097014
+    }
+  }
+}

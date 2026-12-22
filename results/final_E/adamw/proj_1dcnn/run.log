@@ -1,0 +1,7 @@
+[03:47:31] final-handoff model=proj_1dcnn protocol=valtest optimizer=adamw config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0001 dropout=0.2 epochs=80 patience=10
+[03:47:41] round_0: val=0.017738 internal=0.017738 best_epoch=32 epochs=42 train=9.5s infer=0.0s
+[03:47:49] round_1: val=0.017635 internal=0.017635 best_epoch=35 epochs=36 train=8.1s infer=0.0s
+[03:47:58] round_2: val=0.018085 internal=0.018085 best_epoch=28 epochs=38 train=8.4s infer=0.0s
+[03:48:08] round_3: val=0.018519 internal=0.018519 best_epoch=34 epochs=44 train=9.6s infer=0.0s
+[03:48:17] round_4: val=0.017859 internal=0.017859 best_epoch=30 epochs=40 train=8.7s infer=0.0s
+[03:48:18] DONE proj_1dcnn: OOF=0.017968 OOF203=0.017948 fold=0.017967±0.000314 n_params=1,080,014 total=46.8s

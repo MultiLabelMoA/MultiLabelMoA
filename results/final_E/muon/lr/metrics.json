@@ -1,0 +1,72 @@
+{
+  "model": "lr",
+  "protocol": "valtest",
+  "optimizer": "muon",
+  "feature_config": "base_pca_stats",
+  "n_features": 953,
+  "smoothing": 0.001,
+  "config_set": "final",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 196524,
+  "oof_logloss": 0.023363310241649216,
+  "oof_logloss_excl_dominant": 0.02333448278253977,
+  "fold_mean": 0.023360457321244983,
+  "fold_std": 0.0005540549794832984,
+  "fold_logloss": [
+    0.023672981372263063,
+    0.022419706562552585,
+    0.02353854664318109,
+    0.024043332572279676,
+    0.023127719455948506
+  ],
+  "total_train_seconds": 89.08,
+  "total_infer_seconds": 0.07,
+  "total_seconds": 92.54,
+  "model_config": {
+    "architecture": "lr",
+    "n_features": 953
+  },
+  "train_config": {
+    "epochs": 150,
+    "batch_size": 512,
+    "lr": 0.03,
+    "weight_decay": 0.0,
+    "patience": 25,
+    "scheduler": "plateau",
+    "dropout": 0.3,
+    "hidden": 1024,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "muon": {
+    "muon_lr": 0.05,
+    "adam_lr": 0.001,
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "scope": "all"
+  },
+  "n_fit_per_fold": [
+    17548,
+    17615,
+    17594,
+    17524,
+    17511
+  ],
+  "n_outer_per_fold": [
+    4400,
+    4333,
+    4354,
+    4424,
+    4437
+  ]
+}

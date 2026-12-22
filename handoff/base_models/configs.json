@@ -1,0 +1,257 @@
+{
+  "lr": {
+    "candidate": "adamw_953_sm",
+    "protocol": "valtest_4train_1val_test",
+    "optimizer": "adamw",
+    "feature_config": "base_pca_stats",
+    "n_features": 953,
+    "smoothing": 0.001,
+    "config_set": "final",
+    "train_config": {
+      "epochs": 150,
+      "batch_size": 512,
+      "lr": 0.03,
+      "weight_decay": 0.01,
+      "patience": 25,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "lr",
+      "n_features": 953
+    },
+    "muon": null,
+    "weights": "weights/lr/fold_{0..4}_best.pt",
+    "transformers": "transformers/fold_{0..4}_transformers.pkl"
+  },
+  "mlp": {
+    "candidate": "adamw_953_sm",
+    "protocol": "valtest_4train_1val_test",
+    "optimizer": "adamw",
+    "feature_config": "base_pca_stats",
+    "n_features": 953,
+    "smoothing": 0.001,
+    "config_set": "final",
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "mlp",
+      "n_features": 953
+    },
+    "muon": null,
+    "weights": "weights/mlp/fold_{0..4}_best.pt",
+    "transformers": "transformers/fold_{0..4}_transformers.pkl"
+  },
+  "res_mlp": {
+    "candidate": "adamw_876",
+    "protocol": "valtest_4train_1val_test",
+    "optimizer": "adamw",
+    "feature_config": "base",
+    "n_features": 876,
+    "smoothing": 0.0,
+    "config_set": "baseline",
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "res_mlp",
+      "n_features": 876
+    },
+    "muon": null,
+    "weights": "weights/res_mlp/fold_{0..4}_best.pt",
+    "transformers": "transformers/fold_{0..4}_transformers.pkl"
+  },
+  "proj_1dcnn": {
+    "candidate": "muon_953_sm",
+    "protocol": "valtest_4train_1val_test",
+    "optimizer": "muon",
+    "feature_config": "base_pca_stats",
+    "n_features": 953,
+    "smoothing": 0.001,
+    "config_set": "final",
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "proj_1dcnn",
+      "n_features": 953
+    },
+    "muon": {
+      "muon_lr": 0.05,
+      "adam_lr": 0.001,
+      "momentum": 0.95,
+      "nesterov": true,
+      "ns_steps": 5,
+      "scope": "all"
+    },
+    "weights": "weights/proj_1dcnn/fold_{0..4}_best.pt",
+    "transformers": "transformers/fold_{0..4}_transformers.pkl"
+  },
+  "direct_1dcnn": {
+    "candidate": "muon_953_sm",
+    "protocol": "valtest_4train_1val_test",
+    "optimizer": "muon",
+    "feature_config": "base_pca_stats",
+    "n_features": 953,
+    "smoothing": 0.001,
+    "config_set": "final",
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.1,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "direct_1dcnn",
+      "n_features": 953
+    },
+    "muon": {
+      "muon_lr": 0.005,
+      "adam_lr": 0.001,
+      "momentum": 0.95,
+      "nesterov": true,
+      "ns_steps": 5,
+      "scope": "all"
+    },
+    "weights": "weights/direct_1dcnn/fold_{0..4}_best.pt",
+    "transformers": "transformers/fold_{0..4}_transformers.pkl"
+  },
+  "clustered_branch_1dcnn": {
+    "candidate": "adamw_953_sm",
+    "protocol": "valtest_4train_1val_test",
+    "optimizer": "adamw",
+    "feature_config": "base_pca_stats",
+    "n_features": 953,
+    "smoothing": 0.001,
+    "config_set": "final",
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "clustered_branch_1dcnn",
+      "n_g": 772,
+      "n_c": 100,
+      "n_cond": 81,
+      "g_channels": [
+        32,
+        64,
+        128
+      ],
+      "c_channels": [
+        16,
+        32
+      ],
+      "kernel_size": 5,
+      "dropout": 0.2,
+      "head_hidden": 256,
+      "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+    },
+    "muon": null,
+    "weights": "weights/clustered_branch_1dcnn/fold_{0..4}_best.pt",
+    "transformers": "transformers/fold_{0..4}_transformers.pkl"
+  },
+  "deepinsight_2dcnn": {
+    "candidate": "adamw_953_sm",
+    "protocol": "valtest_4train_1val_test",
+    "optimizer": "adamw",
+    "feature_config": "base_pca_stats",
+    "n_features": 953,
+    "smoothing": 0.001,
+    "config_set": "final",
+    "train_config": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "label_smoothing": 0.0,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "model_config": {
+      "architecture": "deepinsight_2dcnn",
+      "n_features": 872,
+      "n_cond": 81,
+      "channels": [
+        32,
+        64,
+        128,
+        128
+      ],
+      "kernel_size": 5,
+      "dropout": 0.2,
+      "head_hidden": 256,
+      "img_size": 32,
+      "pca_components": 50,
+      "embed_method": "tsne",
+      "tsne_metric": "cosine",
+      "perplexity": 30.0,
+      "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+    },
+    "muon": null,
+    "weights": "weights/deepinsight_2dcnn/fold_{0..4}_best.pt",
+    "transformers": "transformers/fold_{0..4}_transformers.pkl"
+  }
+}

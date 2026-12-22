@@ -1,0 +1,8 @@
+[03:45:46] final-handoff models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] protocol=valtest optimizer=adamw config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 rounds=[0, 1, 2, 3, 4] seed=42 folds=E:\Desktop\大三上\ML\MultiLabelsMoA\MoA_CV_v1_seed42(1)\folds_E.csv features=E:\Desktop\大三上\ML\MultiLabelsMoA\results\features_E out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\final_E\adamw
+[03:46:16] finished lr in 29.5s
+[03:46:57] finished mlp in 41.6s
+[03:47:30] finished res_mlp in 33.0s
+[03:48:18] finished proj_1dcnn in 47.8s
+[03:56:49] finished direct_1dcnn in 510.4s
+[04:01:34] finished clustered_branch_1dcnn in 285.5s
+[04:16:47] finished deepinsight_2dcnn in 913.1s
