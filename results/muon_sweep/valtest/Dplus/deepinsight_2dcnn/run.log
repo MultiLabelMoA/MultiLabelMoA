@@ -1,0 +1,7 @@
+[12:58:33] protocol=valtest optimizer=muon model=deepinsight_2dcnn split=Dplus seed=42 muon_lr=0.02 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[12:59:08] round_0: score=0.023178 internal=0.023178 best_epoch=22 epochs=32 prep=6.2s train=29.0s infer=0.1s
+[12:59:51] round_1: score=0.020496 internal=0.020496 best_epoch=31 epochs=41 prep=5.0s train=37.0s infer=0.1s
+[13:00:23] round_2: score=0.020105 internal=0.020105 best_epoch=17 epochs=27 prep=6.8s train=25.9s infer=0.1s
+[13:01:10] round_3: score=0.020798 internal=0.020798 best_epoch=30 epochs=40 prep=6.9s train=39.2s infer=0.1s
+[13:02:00] round_4: score=0.019323 internal=0.019323 best_epoch=33 epochs=43 prep=6.6s train=43.2s infer=0.1s
+[13:02:01] DONE valtest/Dplus/deepinsight_2dcnn: OOF=0.020780 OOF203=0.020029 fold=0.020780±0.001297 n_params=328,110 total=207.9s
