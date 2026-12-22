@@ -1,0 +1,7 @@
+[12:31:54] protocol=three optimizer=muon model=lr split=Dplus seed=42 muon_lr=0.05 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[12:32:19] round_0: score=0.027798 internal=0.025419 best_epoch=110 epochs=135 prep=0.2s train=24.8s infer=0.0s
+[12:32:42] round_1: score=0.026975 internal=0.032763 best_epoch=84 epochs=109 prep=0.2s train=23.0s infer=0.0s
+[12:33:00] round_2: score=0.028503 internal=0.033723 best_epoch=79 epochs=104 prep=0.3s train=18.0s infer=0.0s
+[12:33:29] round_3: score=0.026221 internal=0.025689 best_epoch=113 epochs=138 prep=0.3s train=28.5s infer=0.0s
+[12:33:54] round_4: score=0.033487 internal=0.024087 best_epoch=113 epochs=138 prep=0.2s train=24.1s infer=0.0s
+[12:33:55] DONE three/Dplus/lr: OOF=0.028597 OOF203=0.027118 fold=0.028597±0.002563 n_params=180,662 total=121.1s
