@@ -1,0 +1,7 @@
+[11:02:44] protocol=three optimizer=muon model=res_mlp split=drug_group seed=42 muon_lr=0.005 adam_lr=0.001 momentum=0.95 wd=0.0 rounds=[0, 1, 2, 3, 4]
+[11:03:08] round_0: score=0.026131 internal=0.022586 best_epoch=19 epochs=29 prep=0.5s train=21.6s infer=0.0s
+[11:03:29] round_1: score=0.023426 internal=0.022396 best_epoch=20 epochs=30 prep=0.3s train=21.2s infer=0.0s
+[11:03:51] round_2: score=0.021451 internal=0.023937 best_epoch=20 epochs=30 prep=0.3s train=21.4s infer=0.0s
+[11:04:12] round_3: score=0.023816 internal=0.023761 best_epoch=19 epochs=29 prep=0.3s train=20.4s infer=0.0s
+[11:04:33] round_4: score=0.023022 internal=0.023775 best_epoch=19 epochs=29 prep=0.3s train=20.6s infer=0.0s
+[11:04:34] DONE three/drug_group/res_mlp: OOF=0.023569 OOF203=0.021656 fold=0.023569±0.001512 n_params=5,322,958 total=109.6s

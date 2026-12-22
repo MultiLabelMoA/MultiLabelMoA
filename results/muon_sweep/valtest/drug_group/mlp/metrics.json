@@ -1,0 +1,57 @@
+{
+  "model": "mlp",
+  "protocol": "valtest",
+  "optimizer": "muon",
+  "split": "drug_group",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 1084622,
+  "oof_logloss": 0.02162412181880408,
+  "oof_logloss_excl_dominant": 0.020026102778876134,
+  "fold_mean": 0.021624202785843608,
+  "fold_std": 0.0011089219687334577,
+  "fold_logloss": [
+    0.023102095738016692,
+    0.02192737770536694,
+    0.019684289948717962,
+    0.021923374417159084,
+    0.02148387611995736
+  ],
+  "total_preprocess_seconds": 1.62,
+  "total_train_seconds": 84.34,
+  "total_infer_seconds": 0.07,
+  "total_seconds": 87.23,
+  "muon": {
+    "muon_lr": 0.02,
+    "adam_lr": 0.001,
+    "weight_decay": 0.0,
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "scope": "all"
+  },
+  "model_config": {
+    "architecture": "mlp",
+    "n_features": 876
+  },
+  "n_fit_per_fold": [
+    17559,
+    17558,
+    17558,
+    17559,
+    17558
+  ],
+  "n_score_per_fold": [
+    4389,
+    4390,
+    4390,
+    4389,
+    4390
+  ]
+}
