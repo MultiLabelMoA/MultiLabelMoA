@@ -1,0 +1,7 @@
+[09:33:19] protocol=valtest model=deepinsight_2dcnn split=drug_group seed=42 rounds=[0, 1, 2, 3, 4] device=cuda
+[09:33:32] fold_0: val=0.026503 internal=0.026503 best_epoch=6 epochs=16 prep=3.9s train=9.2s infer=0.1s
+[09:34:04] fold_1: val=0.021856 internal=0.021856 best_epoch=38 epochs=48 prep=5.3s train=26.0s infer=0.1s
+[09:34:51] fold_2: val=0.019538 internal=0.019538 best_epoch=73 epochs=80 prep=4.0s train=43.4s infer=0.1s
+[09:35:34] fold_3: val=0.022791 internal=0.022791 best_epoch=62 epochs=72 prep=4.0s train=38.7s infer=0.1s
+[09:36:14] fold_4: val=0.020414 internal=0.020414 best_epoch=55 epochs=65 prep=4.5s train=35.3s infer=0.1s
+[09:36:15] DONE drug_group/deepinsight_2dcnn: OOF=0.022220 OOF203=0.020086 fold=0.022220±0.002419 n_params=328,110 total=176.6s

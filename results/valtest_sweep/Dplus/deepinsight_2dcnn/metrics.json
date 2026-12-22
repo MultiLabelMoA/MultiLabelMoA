@@ -1,0 +1,60 @@
+{
+  "model": "deepinsight_2dcnn",
+  "protocol": "valtest_4train_1val_test",
+  "split": "Dplus",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 328110,
+  "oof_logloss": 0.02166463733437413,
+  "oof_logloss_excl_dominant": 0.02018933542694051,
+  "fold_mean": 0.021664516852174166,
+  "fold_std": 0.001411922763499621,
+  "fold_logloss": [
+    0.023446451229970966,
+    0.02062177418947959,
+    0.020062916189964936,
+    0.020919280127483897,
+    0.023272162523971428
+  ],
+  "total_preprocess_seconds": 21.74,
+  "total_train_seconds": 157.19,
+  "total_infer_seconds": 0.52,
+  "total_seconds": 180.39,
+  "n_fit_per_fold": [
+    17558,
+    17559,
+    17559,
+    17558,
+    17558
+  ],
+  "n_val_per_fold": [
+    4390,
+    4389,
+    4389,
+    4390,
+    4390
+  ],
+  "model_config": {
+    "architecture": "deepinsight_2dcnn",
+    "channels": [
+      32,
+      64,
+      128,
+      128
+    ],
+    "kernel_size": 3,
+    "dropout": 0.2,
+    "head_hidden": 256,
+    "img_size": 32,
+    "pca_components": 50,
+    "embed_method": "tsne",
+    "tsne_metric": "cosine",
+    "perplexity": 30.0
+  }
+}

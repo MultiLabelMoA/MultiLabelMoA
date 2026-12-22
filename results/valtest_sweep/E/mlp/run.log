@@ -1,0 +1,7 @@
+[09:48:40] protocol=valtest model=mlp split=E seed=42 rounds=[0, 1, 2, 3, 4] device=cuda
+[09:48:45] fold_0: val=0.017553 internal=0.017553 best_epoch=15 epochs=25 prep=0.3s train=4.5s infer=0.0s
+[09:48:51] fold_1: val=0.017451 internal=0.017451 best_epoch=15 epochs=25 prep=0.3s train=5.4s infer=0.0s
+[09:48:57] fold_2: val=0.018111 internal=0.018111 best_epoch=14 epochs=24 prep=0.4s train=5.5s infer=0.0s
+[09:49:03] fold_3: val=0.018448 internal=0.018448 best_epoch=13 epochs=23 prep=0.3s train=5.3s infer=0.0s
+[09:49:09] fold_4: val=0.017861 internal=0.017861 best_epoch=15 epochs=25 prep=0.3s train=6.0s infer=0.0s
+[09:49:10] DONE E/mlp: OOF=0.017886 OOF203=0.017886 fold=0.017885±0.000365 n_params=1,084,622 total=29.8s
