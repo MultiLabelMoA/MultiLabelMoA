@@ -1,0 +1,40 @@
+{
+  "model": "proj_1dcnn",
+  "loss": "class_weight",
+  "split": "drug_group",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 1001166,
+  "oof_logloss": 0.02593177033221751,
+  "oof_logloss_excl_dominant": 0.023188657057058065,
+  "fold_mean": 0.025932014231741147,
+  "fold_std": 0.0029226396955125684,
+  "fold_logloss": [
+    0.031502180144289044,
+    0.025253188040432053,
+    0.023241322947104164,
+    0.025714955063589607,
+    0.02394842496329085
+  ],
+  "total_train_seconds": 41.88,
+  "total_seconds": 44.0,
+  "smoothing": 0.0,
+  "weight_power": 0.5,
+  "weight_cap": 150.0,
+  "train_config": {
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.2,
+    "proj_channels": 64,
+    "proj_length": 16,
+    "epochs": 80,
+    "patience": 10,
+    "batch_size": 512
+  }
+}

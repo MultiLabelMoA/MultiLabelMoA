@@ -1,0 +1,7 @@
+[06:25:29] model=proj_1dcnn loss=bce split=drug_group seed=44 rounds=[0, 1, 2, 3, 4]
+[06:25:36] round_0: outer=0.024525 internal=0.021010 best_epoch=29 epochs=39 train=6.6s
+[06:25:44] round_1: outer=0.021010 internal=0.019903 best_epoch=36 epochs=46 train=6.9s
+[06:25:51] round_2: outer=0.019292 internal=0.021103 best_epoch=38 epochs=48 train=6.8s
+[06:25:57] round_3: outer=0.022022 internal=0.020236 best_epoch=31 epochs=41 train=6.0s
+[06:26:05] round_4: outer=0.020336 internal=0.023201 best_epoch=36 epochs=46 train=7.1s
+[06:26:05] DONE loss=bce split=drug_group seed=44 OOF=0.021437 OOF203=0.019676

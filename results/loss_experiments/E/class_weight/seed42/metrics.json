@@ -1,0 +1,40 @@
+{
+  "model": "proj_1dcnn",
+  "loss": "class_weight",
+  "split": "E",
+  "seed": 42,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_params": 1001166,
+  "oof_logloss": 0.022570042951514834,
+  "oof_logloss_excl_dominant": 0.022179936199988856,
+  "fold_mean": 0.022570611493221045,
+  "fold_std": 0.0004705330871963135,
+  "fold_logloss": [
+    0.022260826084716228,
+    0.022231046847215483,
+    0.023205705221896876,
+    0.023073869738363,
+    0.022081609573913606
+  ],
+  "total_train_seconds": 41.74,
+  "total_seconds": 43.77,
+  "smoothing": 0.0,
+  "weight_power": 0.5,
+  "weight_cap": 150.0,
+  "train_config": {
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.2,
+    "proj_channels": 64,
+    "proj_length": 16,
+    "epochs": 80,
+    "patience": 10,
+    "batch_size": 512
+  }
+}

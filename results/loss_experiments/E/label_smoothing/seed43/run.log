@@ -1,0 +1,7 @@
+[06:39:58] model=proj_1dcnn loss=label_smoothing split=E seed=43 rounds=[0, 1, 2, 3, 4]
+[06:40:02] round_0: outer=0.062866 internal=0.065825 best_epoch=14 epochs=24 train=4.2s
+[06:40:10] round_1: outer=0.061802 internal=0.065029 best_epoch=32 epochs=42 train=7.1s
+[06:40:16] round_2: outer=0.060834 internal=0.061954 best_epoch=27 epochs=37 train=6.4s
+[06:40:21] round_3: outer=0.058237 internal=0.056992 best_epoch=13 epochs=23 train=4.1s
+[06:40:25] round_4: outer=0.060024 internal=0.060200 best_epoch=11 epochs=21 train=3.8s
+[06:40:25] DONE loss=label_smoothing split=E seed=43 OOF=0.060745 OOF203=0.060252

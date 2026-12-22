@@ -1,0 +1,7 @@
+[06:32:38] model=proj_1dcnn loss=bce split=Dplus seed=44 rounds=[0, 1, 2, 3, 4]
+[06:32:44] round_0: outer=0.022052 internal=0.018663 best_epoch=31 epochs=41 train=5.7s
+[06:32:50] round_1: outer=0.019830 internal=0.027819 best_epoch=32 epochs=42 train=5.3s
+[06:32:58] round_2: outer=0.019997 internal=0.027007 best_epoch=39 epochs=49 train=7.4s
+[06:33:04] round_3: outer=0.020364 internal=0.018202 best_epoch=36 epochs=46 train=6.3s
+[06:33:10] round_4: outer=0.023887 internal=0.018464 best_epoch=32 epochs=42 train=5.4s
+[06:33:10] DONE loss=bce split=Dplus seed=44 OOF=0.021226 OOF203=0.019472

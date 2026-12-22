@@ -1,0 +1,7 @@
+[06:24:49] seed=42 splits=['drug_group', 'Dplus', 'E'] models=['mlp'] rounds=[0, 1, 2, 3, 4] out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\aux_fusion\seed42
+[06:24:51] === seed 42 split drug_group: 21948 rows, folds=folds_drug_group.csv ===
+[06:25:55] finished seed=42 drug_group/mlp in 64.7s
+[06:25:56] === seed 42 split Dplus: 21948 rows, folds=folds_Dplus.csv ===
+[06:27:06] finished seed=42 Dplus/mlp in 70.0s
+[06:27:08] === seed 42 split E: 21948 rows, folds=folds_E.csv ===
+[06:28:18] finished seed=42 E/mlp in 69.9s

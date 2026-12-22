@@ -1,0 +1,32 @@
+{
+  "model": "mlp",
+  "seed": 42,
+  "split": "Dplus",
+  "task": "aux_fusion",
+  "aux_labels": 402,
+  "n_outputs": 1020,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs_override": null,
+  "patience_override": null,
+  "model_config": {
+    "architecture": "mlp",
+    "n_features": 876,
+    "n_outputs": 1020,
+    "aux_labels": 402,
+    "task": "aux_fusion",
+    "fusion_alpha": 0.8,
+    "relation": "Linear(402, 206) on auxiliary probabilities",
+    "training_loss_weights": {
+      "fused": 1,
+      "direct": 0.5,
+      "indirect": 0.5,
+      "auxiliary": 1
+    }
+  }
+}
