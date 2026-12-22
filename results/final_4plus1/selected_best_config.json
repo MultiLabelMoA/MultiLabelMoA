@@ -1,0 +1,446 @@
+{
+  "version": "final-base-handoff-4plus1-v1",
+  "protocol": "valtest_4train_1val_test (fit 4 folds / val+test 1 fold)",
+  "folds": "data/processed/folds_drug_group.csv",
+  "feature_configs": "per model: base (876) or base_pca_stats (953)",
+  "label_smoothing": "per model: 0.0 or 0.001",
+  "seed": 42,
+  "selection_rule": "under 4+1 + drug_group, compare 4 candidates per model (AdamW/Muon x 876 base / 953 base_pca_stats+0.001 smoothing); choose lowest 206 OOF; tie-break prefers 953+smoothing",
+  "optimistic": true,
+  "note": "4+1 uses the scoring fold for early stopping; OOF is an optimistic upper bound and is NOT comparable to the 3-role protocol. Selected per model on the same OOF, so selection itself is also optimistic.",
+  "candidates": [
+    {
+      "id": "adamw_953_sm",
+      "optimizer": "adamw",
+      "feature_config": "base_pca_stats",
+      "n_features": 953,
+      "smoothing": 0.001,
+      "config_set": "final",
+      "path": "results/final_4plus1/adamw/{m}"
+    },
+    {
+      "id": "muon_953_sm",
+      "optimizer": "muon",
+      "feature_config": "base_pca_stats",
+      "n_features": 953,
+      "smoothing": 0.001,
+      "config_set": "final",
+      "path": "results/final_4plus1/muon/{m}"
+    },
+    {
+      "id": "adamw_876",
+      "optimizer": "adamw",
+      "feature_config": "base",
+      "n_features": 876,
+      "smoothing": 0.0,
+      "config_set": "baseline",
+      "path": "results/valtest_sweep/drug_group/{m}"
+    },
+    {
+      "id": "muon_876",
+      "optimizer": "muon",
+      "feature_config": "base",
+      "n_features": 876,
+      "smoothing": 0.0,
+      "config_set": "baseline_muon",
+      "path": "results/muon_sweep/valtest/drug_group/{m}"
+    }
+  ],
+  "models": {
+    "lr": {
+      "selected_candidate": "adamw_953_sm",
+      "optimizer": "adamw",
+      "feature_config": "base_pca_stats",
+      "n_features": 953,
+      "smoothing": 0.001,
+      "config_set": "final",
+      "oof_logloss_206": 0.02355877331045631,
+      "oof_logloss_203": 0.022781705426448497,
+      "candidate_scores": {
+        "adamw_953_sm": {
+          "oof_logloss_206": 0.02355877331045631,
+          "oof_logloss_203": 0.022781705426448497
+        },
+        "adamw_876": {
+          "oof_logloss_206": 0.023666855398741193,
+          "oof_logloss_203": 0.022794431052069658
+        },
+        "muon_876": {
+          "oof_logloss_206": 0.025809146709057682,
+          "oof_logloss_203": 0.02489002125801911
+        },
+        "muon_953_sm": {
+          "oof_logloss_206": 0.025837130799410593,
+          "oof_logloss_203": 0.024824550382919634
+        }
+      },
+      "train_config": {
+        "epochs": 150,
+        "batch_size": 512,
+        "lr": 0.03,
+        "weight_decay": 0.01,
+        "patience": 25,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "lr",
+        "n_features": 953
+      },
+      "muon": null,
+      "weights": "weights/lr/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl"
+    },
+    "mlp": {
+      "selected_candidate": "adamw_953_sm",
+      "optimizer": "adamw",
+      "feature_config": "base_pca_stats",
+      "n_features": 953,
+      "smoothing": 0.001,
+      "config_set": "final",
+      "oof_logloss_206": 0.02050563851822452,
+      "oof_logloss_203": 0.019107481130952772,
+      "candidate_scores": {
+        "adamw_953_sm": {
+          "oof_logloss_206": 0.02050563851822452,
+          "oof_logloss_203": 0.019107481130952772
+        },
+        "adamw_876": {
+          "oof_logloss_206": 0.020534348384004874,
+          "oof_logloss_203": 0.019266370973311367
+        },
+        "muon_953_sm": {
+          "oof_logloss_206": 0.020566660096158068,
+          "oof_logloss_203": 0.019205792224280368
+        },
+        "muon_876": {
+          "oof_logloss_206": 0.02162412181880408,
+          "oof_logloss_203": 0.020026102778876134
+        }
+      },
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 256,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "mlp",
+        "n_features": 953
+      },
+      "muon": null,
+      "weights": "weights/mlp/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl"
+    },
+    "res_mlp": {
+      "selected_candidate": "adamw_953_sm",
+      "optimizer": "adamw",
+      "feature_config": "base_pca_stats",
+      "n_features": 953,
+      "smoothing": 0.001,
+      "config_set": "final",
+      "oof_logloss_206": 0.020096780764936945,
+      "oof_logloss_203": 0.019145169445507756,
+      "candidate_scores": {
+        "adamw_953_sm": {
+          "oof_logloss_206": 0.020096780764936945,
+          "oof_logloss_203": 0.019145169445507756
+        },
+        "adamw_876": {
+          "oof_logloss_206": 0.02021131704471715,
+          "oof_logloss_203": 0.01944268729640424
+        },
+        "muon_953_sm": {
+          "oof_logloss_206": 0.022386338607160307,
+          "oof_logloss_203": 0.02122349661251833
+        },
+        "muon_876": {
+          "oof_logloss_206": 0.022542765364958514,
+          "oof_logloss_203": 0.02123797227359728
+        }
+      },
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "res_mlp",
+        "n_features": 953
+      },
+      "muon": null,
+      "weights": "weights/res_mlp/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl"
+    },
+    "proj_1dcnn": {
+      "selected_candidate": "muon_953_sm",
+      "optimizer": "muon",
+      "feature_config": "base_pca_stats",
+      "n_features": 953,
+      "smoothing": 0.001,
+      "config_set": "final",
+      "oof_logloss_206": 0.020391291641381013,
+      "oof_logloss_203": 0.018955552516774322,
+      "candidate_scores": {
+        "muon_953_sm": {
+          "oof_logloss_206": 0.020391291641381013,
+          "oof_logloss_203": 0.018955552516774322
+        },
+        "muon_876": {
+          "oof_logloss_206": 0.02039770108033993,
+          "oof_logloss_203": 0.01891893093029146
+        },
+        "adamw_953_sm": {
+          "oof_logloss_206": 0.020539590511938762,
+          "oof_logloss_203": 0.01896062864910132
+        },
+        "adamw_876": {
+          "oof_logloss_206": 0.020790234449725654,
+          "oof_logloss_203": 0.019056116064414225
+        }
+      },
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "proj_1dcnn",
+        "n_features": 953
+      },
+      "muon": {
+        "muon_lr": 0.05,
+        "adam_lr": 0.001,
+        "momentum": 0.95,
+        "nesterov": true,
+        "ns_steps": 5,
+        "scope": "all"
+      },
+      "weights": "weights/proj_1dcnn/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl"
+    },
+    "direct_1dcnn": {
+      "selected_candidate": "muon_953_sm",
+      "optimizer": "muon",
+      "feature_config": "base_pca_stats",
+      "n_features": 953,
+      "smoothing": 0.001,
+      "config_set": "final",
+      "oof_logloss_206": 0.02136685896831607,
+      "oof_logloss_203": 0.020139723646919763,
+      "candidate_scores": {
+        "muon_953_sm": {
+          "oof_logloss_206": 0.02136685896831607,
+          "oof_logloss_203": 0.020139723646919763
+        },
+        "muon_876": {
+          "oof_logloss_206": 0.021767817059125602,
+          "oof_logloss_203": 0.02033553652313911
+        },
+        "adamw_876": {
+          "oof_logloss_206": 0.022249149320354954,
+          "oof_logloss_203": 0.02054885489140608
+        },
+        "adamw_953_sm": {
+          "oof_logloss_206": 0.022321409057852577,
+          "oof_logloss_203": 0.020613897359872773
+        }
+      },
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.1,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "direct_1dcnn",
+        "n_features": 953
+      },
+      "muon": {
+        "muon_lr": 0.005,
+        "adam_lr": 0.001,
+        "momentum": 0.95,
+        "nesterov": true,
+        "ns_steps": 5,
+        "scope": "all"
+      },
+      "weights": "weights/direct_1dcnn/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl"
+    },
+    "clustered_branch_1dcnn": {
+      "selected_candidate": "muon_953_sm",
+      "optimizer": "muon",
+      "feature_config": "base_pca_stats",
+      "n_features": 953,
+      "smoothing": 0.001,
+      "config_set": "final",
+      "oof_logloss_206": 0.02028700637093642,
+      "oof_logloss_203": 0.019316366969294216,
+      "candidate_scores": {
+        "muon_953_sm": {
+          "oof_logloss_206": 0.02028700637093642,
+          "oof_logloss_203": 0.019316366969294216
+        },
+        "adamw_953_sm": {
+          "oof_logloss_206": 0.020327527339619393,
+          "oof_logloss_203": 0.018946160422551216
+        },
+        "muon_876": {
+          "oof_logloss_206": 0.021975512674723755,
+          "oof_logloss_203": 0.020357799366275096
+        },
+        "adamw_876": {
+          "oof_logloss_206": 0.02302550745510324,
+          "oof_logloss_203": 0.021177368791878978
+        }
+      },
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "clustered_branch_1dcnn",
+        "n_g": 772,
+        "n_c": 100,
+        "n_cond": 81,
+        "g_channels": [
+          32,
+          64,
+          128
+        ],
+        "c_channels": [
+          16,
+          32
+        ],
+        "kernel_size": 5,
+        "dropout": 0.2,
+        "head_hidden": 256,
+        "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+      },
+      "muon": {
+        "muon_lr": 0.01,
+        "adam_lr": 0.001,
+        "momentum": 0.95,
+        "nesterov": true,
+        "ns_steps": 5,
+        "scope": "all"
+      },
+      "weights": "weights/clustered_branch_1dcnn/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl"
+    },
+    "deepinsight_2dcnn": {
+      "selected_candidate": "adamw_953_sm",
+      "optimizer": "adamw",
+      "feature_config": "base_pca_stats",
+      "n_features": 953,
+      "smoothing": 0.001,
+      "config_set": "final",
+      "oof_logloss_206": 0.020099212770508496,
+      "oof_logloss_203": 0.018909267046264173,
+      "candidate_scores": {
+        "adamw_953_sm": {
+          "oof_logloss_206": 0.020099212770508496,
+          "oof_logloss_203": 0.018909267046264173
+        },
+        "muon_953_sm": {
+          "oof_logloss_206": 0.02023263496008809,
+          "oof_logloss_203": 0.019141930482734878
+        },
+        "muon_876": {
+          "oof_logloss_206": 0.02103355553598351,
+          "oof_logloss_203": 0.01996338842457063
+        },
+        "adamw_876": {
+          "oof_logloss_206": 0.02222014554126584,
+          "oof_logloss_203": 0.02008631778829104
+        }
+      },
+      "train_config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "model_config": {
+        "architecture": "deepinsight_2dcnn",
+        "n_features": 872,
+        "n_cond": 81,
+        "channels": [
+          32,
+          64,
+          128,
+          128
+        ],
+        "kernel_size": 5,
+        "dropout": 0.2,
+        "head_hidden": 256,
+        "img_size": 32,
+        "pca_components": 50,
+        "embed_method": "tsne",
+        "tsne_metric": "cosine",
+        "perplexity": 30.0,
+        "extra_81": "pca_g(50)+pca_c(15)+stats(12)+cond(4)"
+      },
+      "muon": null,
+      "weights": "weights/deepinsight_2dcnn/fold_{0..4}_best.pt",
+      "transformers": "transformers/fold_{0..4}_transformers.pkl"
+    }
+  }
+}

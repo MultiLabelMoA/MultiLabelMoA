@@ -1,0 +1,7 @@
+[00:48:01] final-handoff model=deepinsight_2dcnn protocol=valtest optimizer=adamw config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0001 dropout=0.2 epochs=80 patience=10
+[00:49:20] round_0: val=0.020661 internal=0.020661 best_epoch=52 epochs=62 train=74.3s infer=0.2s
+[00:50:41] round_1: val=0.020610 internal=0.020610 best_epoch=43 epochs=53 train=75.8s infer=0.2s
+[00:52:38] round_2: val=0.018846 internal=0.018846 best_epoch=74 epochs=77 train=110.0s infer=0.2s
+[00:53:50] round_3: val=0.020607 internal=0.020607 best_epoch=36 epochs=46 train=66.1s infer=0.2s
+[00:55:06] round_4: val=0.019772 internal=0.019772 best_epoch=38 epochs=48 train=68.9s infer=0.2s
+[00:55:07] DONE deepinsight_2dcnn: OOF=0.020099 OOF203=0.018909 fold=0.020099±0.000709 n_params=774,318 total=425.7s

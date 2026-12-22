@@ -1,0 +1,7 @@
+[00:33:54] final-handoff model=lr protocol=valtest optimizer=adamw config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.03 wd=0.01 dropout=0.3 epochs=150 patience=25
+[00:34:02] round_0: val=0.024318 internal=0.024300 best_epoch=29 epochs=54 train=6.9s infer=0.0s
+[00:34:08] round_1: val=0.023402 internal=0.023385 best_epoch=38 epochs=63 train=5.6s infer=0.0s
+[00:34:13] round_2: val=0.021811 internal=0.021811 best_epoch=29 epochs=54 train=4.9s infer=0.0s
+[00:34:18] round_3: val=0.023665 internal=0.023665 best_epoch=27 epochs=52 train=4.7s infer=0.0s
+[00:34:23] round_4: val=0.024598 internal=0.024598 best_epoch=33 epochs=58 train=5.2s infer=0.0s
+[00:34:25] DONE lr: OOF=0.023559 OOF203=0.022782 fold=0.023559±0.000974 n_params=196,524 total=30.1s

@@ -1,0 +1,7 @@
+[00:35:26] final-handoff model=mlp protocol=valtest optimizer=muon config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0 dropout=0.2 epochs=80 patience=10 muon_lr=0.02 adam_lr=0.001
+[00:35:47] round_0: val=0.021543 internal=0.021543 best_epoch=18 epochs=28 train=20.8s infer=0.0s
+[00:36:09] round_1: val=0.021072 internal=0.021136 best_epoch=19 epochs=29 train=21.0s infer=0.0s
+[00:36:30] round_2: val=0.018994 internal=0.018994 best_epoch=19 epochs=29 train=20.8s infer=0.0s
+[00:37:06] round_3: val=0.021042 internal=0.021042 best_epoch=18 epochs=28 train=36.6s infer=0.0s
+[00:37:52] round_4: val=0.020182 internal=0.020182 best_epoch=17 epochs=27 train=45.5s infer=0.0s
+[00:37:53] DONE mlp: OOF=0.020567 OOF203=0.019206 fold=0.020567±0.000901 n_params=431,054 total=147.0s

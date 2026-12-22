@@ -1,0 +1,7 @@
+[00:58:42] final-handoff model=clustered_branch_1dcnn protocol=valtest optimizer=muon config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0 dropout=0.2 epochs=80 patience=10 muon_lr=0.01 adam_lr=0.001
+[00:59:20] round_0: val=0.020350 internal=0.020350 best_epoch=23 epochs=33 train=37.4s infer=0.1s
+[00:59:58] round_1: val=0.020784 internal=0.020783 best_epoch=23 epochs=33 train=37.2s infer=0.1s
+[01:00:38] round_2: val=0.018993 internal=0.018993 best_epoch=24 epochs=34 train=38.2s infer=0.1s
+[01:01:17] round_3: val=0.021062 internal=0.021062 best_epoch=24 epochs=34 train=38.3s infer=0.1s
+[01:01:56] round_4: val=0.020248 internal=0.020248 best_epoch=24 epochs=34 train=38.2s infer=0.2s
+[01:01:57] DONE clustered_branch_1dcnn: OOF=0.020287 OOF203=0.019316 fold=0.020287±0.000711 n_params=169,950 total=194.7s

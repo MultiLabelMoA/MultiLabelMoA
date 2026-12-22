@@ -1,0 +1,7 @@
+[01:01:58] final-handoff model=deepinsight_2dcnn protocol=valtest optimizer=muon config_set=final feature_config=base_pca_stats n_features=953 smoothing=0.001 seed=42 lr=0.001 wd=0.0 dropout=0.2 epochs=80 patience=10 muon_lr=0.02 adam_lr=0.001
+[01:02:28] round_0: val=0.020594 internal=0.020594 best_epoch=14 epochs=24 train=24.7s infer=0.1s
+[01:03:00] round_1: val=0.020736 internal=0.020737 best_epoch=15 epochs=25 train=25.7s infer=0.1s
+[01:03:35] round_2: val=0.018804 internal=0.018804 best_epoch=19 epochs=29 train=29.6s infer=0.1s
+[01:04:08] round_3: val=0.021054 internal=0.021054 best_epoch=17 epochs=27 train=27.5s infer=0.1s
+[01:04:42] round_4: val=0.019975 internal=0.019975 best_epoch=16 epochs=26 train=26.6s infer=0.1s
+[01:04:43] DONE deepinsight_2dcnn: OOF=0.020233 OOF203=0.019142 fold=0.020233±0.000796 n_params=774,318 total=165.6s
