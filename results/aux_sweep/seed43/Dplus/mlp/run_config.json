@@ -1,0 +1,24 @@
+{
+  "model": "mlp",
+  "seed": 43,
+  "split": "Dplus",
+  "task": "multitask",
+  "aux_labels": 402,
+  "n_outputs": 608,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs_override": null,
+  "patience_override": null,
+  "model_config": {
+    "architecture": "mlp",
+    "n_features": 876,
+    "n_outputs": 608,
+    "aux_labels": 402,
+    "task": "multitask"
+  }
+}
