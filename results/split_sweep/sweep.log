@@ -1,0 +1,17 @@
+[01:33:52] splits=['Dplus', 'E'] models=['lr', 'mlp', 'res_mlp', 'proj_1dcnn', 'direct_1dcnn', 'clustered_branch_1dcnn', 'deepinsight_2dcnn'] rounds=[0, 1, 2, 3, 4] out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\split_sweep
+[01:33:54] === split Dplus: 21948 rows, folds=folds_Dplus.csv ===
+[01:34:26] finished Dplus/lr in 31.7s
+[01:34:51] finished Dplus/mlp in 25.1s
+[01:35:17] finished Dplus/res_mlp in 26.3s
+[01:35:58] finished Dplus/proj_1dcnn in 41.2s
+[01:39:23] finished Dplus/direct_1dcnn in 204.6s
+[01:41:07] finished Dplus/clustered_branch_1dcnn in 104.1s
+[01:43:37] finished Dplus/deepinsight_2dcnn in 150.6s
+[01:43:39] === split E: 21948 rows, folds=folds_E.csv ===
+[01:44:09] finished E/lr in 30.7s
+[01:44:40] finished E/mlp in 30.3s
+[01:45:07] finished E/res_mlp in 27.0s
+[01:45:49] finished E/proj_1dcnn in 42.3s
+[01:50:15] finished E/direct_1dcnn in 266.0s
+[01:52:19] finished E/clustered_branch_1dcnn in 124.0s
+[01:56:06] finished E/deepinsight_2dcnn in 226.7s

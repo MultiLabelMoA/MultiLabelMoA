@@ -1,0 +1,7 @@
+[01:52:19] split=E model=deepinsight_2dcnn rounds=[0, 1, 2, 3, 4] device=cuda
+[01:53:23] round_0: outer=0.019261 internal=0.022560 best_epoch=80 epochs=80 prep=6.3s train=57.9s infer=0.2s
+[01:53:41] round_1: outer=0.023004 internal=0.027726 best_epoch=6 epochs=16 prep=5.3s train=11.9s infer=0.2s
+[01:54:25] round_2: outer=0.019939 internal=0.022277 best_epoch=44 epochs=54 prep=4.3s train=39.3s infer=0.2s
+[01:55:12] round_3: outer=0.020221 internal=0.019015 best_epoch=58 epochs=58 prep=4.6s train=42.0s infer=0.2s
+[01:56:05] round_4: outer=0.019636 internal=0.020187 best_epoch=56 epochs=66 prep=5.3s train=47.7s infer=0.2s
+[01:56:06] DONE E/deepinsight_2dcnn: OOF=0.020404 fold_mean=0.020412 ±0.001335 n_params=328,110 total=225.9s

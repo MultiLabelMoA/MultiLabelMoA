@@ -1,0 +1,931 @@
+{
+  "description": "主实验五个模型 × 五折的最佳权重 (PyTorch state_dict) 与元数据",
+  "source_script": "src/export_weights.py",
+  "training_pipeline": "src/train_main.py (folds_drug_group.csv, feature_config='base', seed=42)",
+  "input_columns": "feature_configs.json -> configs.base.columns (876 维: g- 772 + c- 100 + cond 4)",
+  "feature_cache": "results/features/round_{k}_trt.npz (键: g, c, cond, pca_g, pca_c, stats)",
+  "output": "206 个评分标签的 logits (推理时 sigmoid; 测试集 ctl_vehicle 行需置 0)",
+  "load_example": "import sys; sys.path.insert(0, 'src'); import common, torch; ckpt = torch.load('results/models/mlp_fold0.pt', map_location='cpu', weights_only=True); model = common.make_model(ckpt['model_name'], ckpt['n_features'], common.TrainConfig(**ckpt['config']), n_out=ckpt['n_out']); model.load_state_dict(ckpt['state_dict']); model.eval()",
+  "checkpoints": [
+    {
+      "model": "lr",
+      "fold": 0,
+      "path": "models/lr_fold0.pt",
+      "size_bytes": 725157,
+      "sha256": "89ab098fd4cb96866d02c816efae2ecc85db383e8feae9da75ed67024bd7390b",
+      "n_params": 180662,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 150,
+        "batch_size": 512,
+        "lr": 0.01,
+        "weight_decay": 0.01,
+        "patience": 25,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.01,
+        "weight_decay": 0.01
+      },
+      "epochs_run": 97,
+      "internal_logloss": 0.02470439113676548,
+      "outer_logloss": 0.03548533469438553,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "lr",
+      "fold": 1,
+      "path": "models/lr_fold1.pt",
+      "size_bytes": 725157,
+      "sha256": "7acbd1f259b410cb9a7e39ebcdeadd6aca9bbc1174ab203bb19e279a71da56a2",
+      "n_params": 180662,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 150,
+        "batch_size": 512,
+        "lr": 0.01,
+        "weight_decay": 0.01,
+        "patience": 25,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.01,
+        "weight_decay": 0.01
+      },
+      "epochs_run": 104,
+      "internal_logloss": 0.022939668968319893,
+      "outer_logloss": 0.02398657612502575,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "lr",
+      "fold": 2,
+      "path": "models/lr_fold2.pt",
+      "size_bytes": 725157,
+      "sha256": "4faadd119f4ec84486e3963b92a7a46080fd4a5e231ff9d0d00619db7a0cc0b4",
+      "n_params": 180662,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 150,
+        "batch_size": 512,
+        "lr": 0.01,
+        "weight_decay": 0.01,
+        "patience": 25,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.01,
+        "weight_decay": 0.01
+      },
+      "epochs_run": 91,
+      "internal_logloss": 0.024529948830604553,
+      "outer_logloss": 0.022501641884446144,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "lr",
+      "fold": 3,
+      "path": "models/lr_fold3.pt",
+      "size_bytes": 725157,
+      "sha256": "f5013c8765491ed9ded8180894443bd41e00fcd5981a62cce480065c4abdcc81",
+      "n_params": 180662,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 150,
+        "batch_size": 512,
+        "lr": 0.01,
+        "weight_decay": 0.01,
+        "patience": 25,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.01,
+        "weight_decay": 0.01
+      },
+      "epochs_run": 91,
+      "internal_logloss": 0.02458077482879162,
+      "outer_logloss": 0.02482815459370613,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "lr",
+      "fold": 4,
+      "path": "models/lr_fold4.pt",
+      "size_bytes": 725157,
+      "sha256": "cd3c752e230cc1d6f50aaf43a63697d59438ceae529ec689377b4b92a2ea3ec3",
+      "n_params": 180662,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 150,
+        "batch_size": 512,
+        "lr": 0.01,
+        "weight_decay": 0.01,
+        "patience": 25,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.01,
+        "weight_decay": 0.01
+      },
+      "epochs_run": 69,
+      "internal_logloss": 0.027736539021134377,
+      "outer_logloss": 0.025764351710677147,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "mlp",
+      "fold": 0,
+      "path": "models/mlp_fold0.pt",
+      "size_bytes": 4360405,
+      "sha256": "ba05e8dc90689995ddb650db5715903d45d2d36fd35f746becff2dfb2283ecd6",
+      "n_params": 1084622,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 512,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "hidden": 512
+      },
+      "epochs_run": 25,
+      "internal_logloss": 0.02114066295325756,
+      "outer_logloss": 0.025486713275313377,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "mlp",
+      "fold": 1,
+      "path": "models/mlp_fold1.pt",
+      "size_bytes": 4360405,
+      "sha256": "dded8d15b6a51ecc740c05fffdb45c867fd31aaba9de3b9cd923eda51bf7519e",
+      "n_params": 1084622,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 512,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "hidden": 512
+      },
+      "epochs_run": 27,
+      "internal_logloss": 0.019665393978357315,
+      "outer_logloss": 0.02136186882853508,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "mlp",
+      "fold": 2,
+      "path": "models/mlp_fold2.pt",
+      "size_bytes": 4360405,
+      "sha256": "b2afbc98d398c0285c6413f7ca030da4d8e003bd360a3f2d979bc1e814c02095",
+      "n_params": 1084622,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 512,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "hidden": 512
+      },
+      "epochs_run": 31,
+      "internal_logloss": 0.021610625088214874,
+      "outer_logloss": 0.019141923636198044,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "mlp",
+      "fold": 3,
+      "path": "models/mlp_fold3.pt",
+      "size_bytes": 4360405,
+      "sha256": "317b84e5ece74147a0dedda3b2afc22090baa1fabfe888aa51c47d0d885ac4f2",
+      "n_params": 1084622,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 512,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "hidden": 512
+      },
+      "epochs_run": 26,
+      "internal_logloss": 0.020523373037576675,
+      "outer_logloss": 0.022223737090826035,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "mlp",
+      "fold": 4,
+      "path": "models/mlp_fold4.pt",
+      "size_bytes": 4360405,
+      "sha256": "1e275e283d33db835a956d43a4fa2417e88db4ca1c4d883b451adad8650e9706",
+      "n_params": 1084622,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 512,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "hidden": 512
+      },
+      "epochs_run": 39,
+      "internal_logloss": 0.022725364193320274,
+      "outer_logloss": 0.02188047021627426,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "res_mlp",
+      "fold": 0,
+      "path": "models/res_mlp_fold0.pt",
+      "size_bytes": 21348069,
+      "sha256": "cc1d899f4110104674f0bb73fa18a7be155d75474bd26e66bc56a9bcd1ebdf12",
+      "n_params": 5322958,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.0005,
+        "dropout": 0.2,
+        "hidden": 1024
+      },
+      "epochs_run": 17,
+      "internal_logloss": 0.02120652236044407,
+      "outer_logloss": 0.025031719356775284,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "res_mlp",
+      "fold": 1,
+      "path": "models/res_mlp_fold1.pt",
+      "size_bytes": 21348069,
+      "sha256": "6d73f2cc079a3758b69906c783c8253e00b7684692818543e1532ce3720e4a37",
+      "n_params": 5322958,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.0005,
+        "dropout": 0.2,
+        "hidden": 1024
+      },
+      "epochs_run": 18,
+      "internal_logloss": 0.019779736176133156,
+      "outer_logloss": 0.02122511714696884,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "res_mlp",
+      "fold": 2,
+      "path": "models/res_mlp_fold2.pt",
+      "size_bytes": 21348069,
+      "sha256": "1391c49975cb9be342ec4a330b3c4457b875f80b29312564fe0397eb36d4f44c",
+      "n_params": 5322958,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.0005,
+        "dropout": 0.2,
+        "hidden": 1024
+      },
+      "epochs_run": 19,
+      "internal_logloss": 0.021897464990615845,
+      "outer_logloss": 0.01912364363670349,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "res_mlp",
+      "fold": 3,
+      "path": "models/res_mlp_fold3.pt",
+      "size_bytes": 21348069,
+      "sha256": "efc37463f800214af9fcab4fc708d3f936fc245f800c5e83b3f1bd256060c9f9",
+      "n_params": 5322958,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.0005,
+        "dropout": 0.2,
+        "hidden": 1024
+      },
+      "epochs_run": 17,
+      "internal_logloss": 0.020552050322294235,
+      "outer_logloss": 0.022475114092230797,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "res_mlp",
+      "fold": 4,
+      "path": "models/res_mlp_fold4.pt",
+      "size_bytes": 21348069,
+      "sha256": "b46f3bf1878ff0ba37ebc4023764499119f5ef0d816f76a3465fb8434f0e97db",
+      "n_params": 5322958,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.0005,
+        "dropout": 0.2,
+        "hidden": 1024
+      },
+      "epochs_run": 19,
+      "internal_logloss": 0.02025977149605751,
+      "outer_logloss": 0.02063162438571453,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "proj_1dcnn",
+      "fold": 0,
+      "path": "models/proj_1dcnn_fold0.pt",
+      "size_bytes": 4023134,
+      "sha256": "dabe1fca4e6c308161bdca37d4ee7be5f0c1a9f390033f38a292fc267444d615",
+      "n_params": 1001166,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "epochs_run": 44,
+      "internal_logloss": 0.020960308611392975,
+      "outer_logloss": 0.02489358000457287,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "proj_1dcnn",
+      "fold": 1,
+      "path": "models/proj_1dcnn_fold1.pt",
+      "size_bytes": 4023134,
+      "sha256": "08dcc2912c3d7dd7a2d00f07183ce0f568432cb7f24caf260504b8284f050cfb",
+      "n_params": 1001166,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "epochs_run": 48,
+      "internal_logloss": 0.01931650936603546,
+      "outer_logloss": 0.020984534174203873,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "proj_1dcnn",
+      "fold": 2,
+      "path": "models/proj_1dcnn_fold2.pt",
+      "size_bytes": 4023134,
+      "sha256": "d74a039f93e702d9bbd4700ed4ae2f9e58f0102be39863760aee130e75e6488d",
+      "n_params": 1001166,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "epochs_run": 49,
+      "internal_logloss": 0.0209977924823761,
+      "outer_logloss": 0.019035182893276215,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "proj_1dcnn",
+      "fold": 3,
+      "path": "models/proj_1dcnn_fold3.pt",
+      "size_bytes": 4023134,
+      "sha256": "e6542435c02fb82ee89d92d508cd09add52eb3d9110624be2c6b0c53bcce5264",
+      "n_params": 1001166,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "epochs_run": 45,
+      "internal_logloss": 0.0202204417437315,
+      "outer_logloss": 0.02135130576789379,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "proj_1dcnn",
+      "fold": 4,
+      "path": "models/proj_1dcnn_fold4.pt",
+      "size_bytes": 4023134,
+      "sha256": "8c659a1796349887a6e2055f2442d29194249a724d5dd537336726b8a95e7cac",
+      "n_params": 1001166,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.2,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "epochs_run": 45,
+      "internal_logloss": 0.02394096925854683,
+      "outer_logloss": 0.020078353583812714,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "direct_1dcnn",
+      "fold": 0,
+      "path": "models/direct_1dcnn_fold0.pt",
+      "size_bytes": 259294,
+      "sha256": "e0c3b9a0fed25bf52adc16ea6da4a74fc180e10a6050b7e0bd17a7912fc78a37",
+      "n_params": 62286,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.3
+      },
+      "epochs_run": 51,
+      "internal_logloss": 0.022163353860378265,
+      "outer_logloss": 0.02814090996980667,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "direct_1dcnn",
+      "fold": 1,
+      "path": "models/direct_1dcnn_fold1.pt",
+      "size_bytes": 259294,
+      "sha256": "5b2fef8b734d1bc79fa180a82263129d0c3bd6ab80293986ebdbd77cb5f086d5",
+      "n_params": 62286,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.3
+      },
+      "epochs_run": 80,
+      "internal_logloss": 0.021222073584794998,
+      "outer_logloss": 0.02217148430645466,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "direct_1dcnn",
+      "fold": 2,
+      "path": "models/direct_1dcnn_fold2.pt",
+      "size_bytes": 259294,
+      "sha256": "4aab86eb41ca4e885b18d971e37327af7daf23e62008c2d2c4615bcbbfb0b638",
+      "n_params": 62286,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.3
+      },
+      "epochs_run": 75,
+      "internal_logloss": 0.02313215285539627,
+      "outer_logloss": 0.021102119237184525,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "direct_1dcnn",
+      "fold": 3,
+      "path": "models/direct_1dcnn_fold3.pt",
+      "size_bytes": 259294,
+      "sha256": "6689841c74b1786233b53cc04764415e319b8c3c56ab7bbb3814f8c1dedef32a",
+      "n_params": 62286,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.3
+      },
+      "epochs_run": 80,
+      "internal_logloss": 0.02160370908677578,
+      "outer_logloss": 0.023355044424533844,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "model": "direct_1dcnn",
+      "fold": 4,
+      "path": "models/direct_1dcnn_fold4.pt",
+      "size_bytes": 259294,
+      "sha256": "2494d1bfa4e14bc58e1065bcbdc637fdbdce11d2b4750b9c23ae1a6c5910fc44",
+      "n_params": 62286,
+      "n_features": 876,
+      "n_out": 206,
+      "feature_config": "base",
+      "config": {
+        "epochs": 80,
+        "batch_size": 512,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 10,
+        "scheduler": "plateau",
+        "dropout": 0.3,
+        "hidden": 1024,
+        "n_layers": 3,
+        "label_smoothing": 0.0,
+        "proj_channels": 64,
+        "proj_length": 16
+      },
+      "best_params": {
+        "lr": 0.001,
+        "dropout": 0.3
+      },
+      "epochs_run": 80,
+      "internal_logloss": 0.02392667718231678,
+      "outer_logloss": 0.02161075733602047,
+      "verification": {
+        "oof_max_abs_diff": 0.0,
+        "test_fold_max_abs_diff": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[01:44:40] split=E model=res_mlp rounds=[0, 1, 2, 3, 4] device=cuda
+[01:44:45] round_0: outer=0.018834 internal=0.021800 best_epoch=8 epochs=18 prep=0.4s train=5.2s infer=0.0s
+[01:44:51] round_1: outer=0.019330 internal=0.023452 best_epoch=8 epochs=18 prep=0.3s train=4.7s infer=0.0s
+[01:44:55] round_2: outer=0.019057 internal=0.021463 best_epoch=7 epochs=17 prep=0.3s train=4.2s infer=0.0s
+[01:45:01] round_3: outer=0.018751 internal=0.018239 best_epoch=8 epochs=18 prep=0.3s train=4.9s infer=0.0s
+[01:45:06] round_4: outer=0.018041 internal=0.018781 best_epoch=7 epochs=17 prep=0.3s train=4.7s infer=0.0s
+[01:45:07] DONE E/res_mlp: OOF=0.018799 fold_mean=0.018802 ±0.000430 n_params=5,322,958 total=26.1s

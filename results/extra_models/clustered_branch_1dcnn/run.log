@@ -1,0 +1,7 @@
+[01:20:14] model=clustered_branch_1dcnn rounds=[0, 1, 2, 3, 4] device=cuda out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\extra_models\clustered_branch_1dcnn
+[01:20:30] round_0: outer=0.026872 internal=0.022602 best_epoch=8 epochs=18 prep=1.9s train=13.6s infer=0.1s
+[01:20:46] round_1: outer=0.022720 internal=0.021962 best_epoch=13 epochs=23 prep=0.7s train=14.9s infer=0.1s
+[01:21:01] round_2: outer=0.021708 internal=0.024012 best_epoch=12 epochs=22 prep=1.0s train=14.2s infer=0.1s
+[01:21:17] round_3: outer=0.024093 internal=0.021953 best_epoch=13 epochs=23 prep=0.6s train=14.8s infer=0.1s
+[01:21:39] round_4: outer=0.022636 internal=0.024940 best_epoch=22 epochs=32 prep=0.6s train=20.6s infer=0.1s
+[01:21:39] DONE clustered_branch_1dcnn: OOF=0.023606 fold_mean=0.023606 ±0.001802 n_params=150,238 total=84.2s (prep=4.7s train=78.2s infer=0.7s)

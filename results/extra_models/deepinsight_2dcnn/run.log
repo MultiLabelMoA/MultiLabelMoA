@@ -1,0 +1,7 @@
+[01:21:39] model=deepinsight_2dcnn rounds=[0, 1, 2, 3, 4] device=cuda out=E:\Desktop\大三上\ML\MultiLabelsMoA\results\extra_models\deepinsight_2dcnn
+[01:22:00] round_0: outer=0.028615 internal=0.022084 best_epoch=27 epochs=37 prep=4.0s train=16.3s infer=0.1s
+[01:22:32] round_1: outer=0.021992 internal=0.020629 best_epoch=55 epochs=65 prep=3.2s train=28.4s infer=0.1s
+[01:22:53] round_2: outer=0.020942 internal=0.022926 best_epoch=29 epochs=39 prep=3.5s train=17.0s infer=0.1s
+[01:23:27] round_3: outer=0.022868 internal=0.020614 best_epoch=59 epochs=69 prep=3.5s train=30.6s infer=0.1s
+[01:23:40] round_4: outer=0.022580 internal=0.026328 best_epoch=7 epochs=17 prep=4.6s train=7.9s infer=0.1s
+[01:23:40] DONE deepinsight_2dcnn: OOF=0.023399 fold_mean=0.023399 ±0.002690 n_params=328,110 total=120.2s (prep=18.8s train=100.3s infer=0.5s)

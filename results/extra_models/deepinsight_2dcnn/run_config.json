@@ -1,0 +1,40 @@
+{
+  "model": "deepinsight_2dcnn",
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seed": 42,
+  "epochs": 80,
+  "patience": 10,
+  "batch_size": 512,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "dropout": 0.2,
+  "head_hidden": 256,
+  "g_channels": [
+    32,
+    64,
+    128
+  ],
+  "c_channels": [
+    16,
+    32
+  ],
+  "kernel_size": 5,
+  "channels": [
+    32,
+    64,
+    128,
+    128
+  ],
+  "deep_kernel_size": 3,
+  "img_size": 32,
+  "pca_components": 50,
+  "embed_method": "tsne",
+  "tsne_metric": "cosine",
+  "perplexity": 30.0
+}

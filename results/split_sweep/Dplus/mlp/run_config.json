@@ -1,0 +1,18 @@
+{
+  "model": "mlp",
+  "split": "Dplus",
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seed": 42,
+  "epochs_override": null,
+  "patience_override": null,
+  "model_config": {
+    "architecture": "mlp",
+    "n_features": 876
+  }
+}

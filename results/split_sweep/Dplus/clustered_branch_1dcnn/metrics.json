@@ -1,0 +1,150 @@
+{
+  "model": "clustered_branch_1dcnn",
+  "split": "Dplus",
+  "n_params": 150238,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_trt": 21948,
+  "n_test": 3982,
+  "n_test_trt": 3624,
+  "oof_logloss": 0.02361399549869729,
+  "fold_mean": 0.023613857535940495,
+  "fold_std": 0.001808079184220952,
+  "fold_logloss": [
+    0.02448246429064166,
+    0.02253931374650838,
+    0.021660394739479005,
+    0.022657739566789934,
+    0.026729375336283508
+  ],
+  "total_preprocess_seconds": 5.06,
+  "total_train_seconds": 96.92,
+  "total_infer_seconds": 0.97,
+  "total_seconds": 103.38,
+  "model_config": {
+    "architecture": "clustered_branch_1dcnn",
+    "g_channels": [
+      32,
+      64,
+      128
+    ],
+    "c_channels": [
+      16,
+      32
+    ],
+    "kernel_size": 5,
+    "dropout": 0.2,
+    "head_hidden": 256
+  },
+  "config": {
+    "model": "clustered_branch_1dcnn",
+    "split": "Dplus",
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "seed": 42,
+    "epochs_override": null,
+    "patience_override": null,
+    "model_config": {
+      "architecture": "clustered_branch_1dcnn",
+      "g_channels": [
+        32,
+        64,
+        128
+      ],
+      "c_channels": [
+        16,
+        32
+      ],
+      "kernel_size": 5,
+      "dropout": 0.2,
+      "head_hidden": 256
+    }
+  },
+  "fold_metrics": [
+    {
+      "round": 0,
+      "outer_logloss": 0.02448246429064166,
+      "internal_logloss": 0.019616933539509773,
+      "best_epoch": 10,
+      "epochs_run": 20,
+      "preprocess_seconds": 1.89,
+      "train_seconds": 20.91,
+      "infer_seconds": 0.2,
+      "n_fit": 14046,
+      "n_internal": 3512,
+      "n_outer": 4390,
+      "n_test": 3982,
+      "n_params": 150238
+    },
+    {
+      "round": 1,
+      "outer_logloss": 0.02253931374650838,
+      "internal_logloss": 0.032180238515138626,
+      "best_epoch": 4,
+      "epochs_run": 14,
+      "preprocess_seconds": 0.81,
+      "train_seconds": 14.58,
+      "infer_seconds": 0.19,
+      "n_fit": 14045,
+      "n_internal": 3514,
+      "n_outer": 4389,
+      "n_test": 3982,
+      "n_params": 150238
+    },
+    {
+      "round": 2,
+      "outer_logloss": 0.021660394739479005,
+      "internal_logloss": 0.030141636729240417,
+      "best_epoch": 13,
+      "epochs_run": 23,
+      "preprocess_seconds": 0.81,
+      "train_seconds": 23.94,
+      "infer_seconds": 0.19,
+      "n_fit": 14047,
+      "n_internal": 3512,
+      "n_outer": 4389,
+      "n_test": 3982,
+      "n_params": 150238
+    },
+    {
+      "round": 3,
+      "outer_logloss": 0.022657739566789934,
+      "internal_logloss": 0.019287344068288803,
+      "best_epoch": 8,
+      "epochs_run": 18,
+      "preprocess_seconds": 0.76,
+      "train_seconds": 18.78,
+      "infer_seconds": 0.19,
+      "n_fit": 14044,
+      "n_internal": 3514,
+      "n_outer": 4390,
+      "n_test": 3982,
+      "n_params": 150238
+    },
+    {
+      "round": 4,
+      "outer_logloss": 0.026729375336283508,
+      "internal_logloss": 0.02208799496293068,
+      "best_epoch": 8,
+      "epochs_run": 18,
+      "preprocess_seconds": 0.8,
+      "train_seconds": 18.7,
+      "infer_seconds": 0.19,
+      "n_fit": 14046,
+      "n_internal": 3512,
+      "n_outer": 4390,
+      "n_test": 3982,
+      "n_params": 150238
+    }
+  ]
+}

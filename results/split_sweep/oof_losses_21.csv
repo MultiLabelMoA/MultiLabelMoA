@@ -1,0 +1,22 @@
+model,display_name,split,oof_logloss_206,oof_logloss_203_excl_dominant,n_params,total_seconds,source
+clustered_branch_1dcnn,clustered_branch_1dcnn,drug_group,0.023605723659812818,0.02127918519014724,150238,84.18,results\extra_models\clustered_branch_1dcnn\oof.npy
+clustered_branch_1dcnn,clustered_branch_1dcnn,Dplus,0.02361399549869729,0.021495631742592062,150238,103.38,results\split_sweep\Dplus\clustered_branch_1dcnn\oof.npy
+clustered_branch_1dcnn,clustered_branch_1dcnn,E,0.021626920215436163,0.02072973562816922,150238,123.21,results\split_sweep\E\clustered_branch_1dcnn\oof.npy
+deepinsight_2dcnn,deepinsight_2dcnn,drug_group,0.02339927383223293,0.02063479884754636,328110,120.23,results\extra_models\deepinsight_2dcnn\oof.npy
+deepinsight_2dcnn,deepinsight_2dcnn,Dplus,0.022495351715597738,0.02089891839085238,328110,149.81,results\split_sweep\Dplus\deepinsight_2dcnn\oof.npy
+deepinsight_2dcnn,deepinsight_2dcnn,E,0.020403965720188804,0.01974379871027382,328110,225.93,results\split_sweep\E\deepinsight_2dcnn\oof.npy
+direct_1dcnn,cnn (direct_1dcnn),drug_group,0.023275837992731536,0.02058860199972142,62286,359.11178255081177,results\preds\direct_1dcnn_oof.npy
+direct_1dcnn,cnn (direct_1dcnn),Dplus,0.023045692680020234,0.0209834120706995,62286,203.79,results\split_sweep\Dplus\direct_1dcnn\oof.npy
+direct_1dcnn,cnn (direct_1dcnn),E,0.02126881677746343,0.020292606723554298,62286,265.04,results\split_sweep\E\direct_1dcnn\oof.npy
+lr,LR,drug_group,0.026530690424931547,0.02440597550140137,180662,32.56815838813782,results\preds\lr_oof.npy
+lr,LR,Dplus,0.02616310938910724,0.024829719586586543,180662,30.98,results\split_sweep\Dplus\lr\oof.npy
+lr,LR,E,0.02380895584860197,0.023447790163321616,180662,29.87,results\split_sweep\E\lr\oof.npy
+mlp,MLP,drug_group,0.022018775325503646,0.01982085001529584,1084622,27.534007787704468,results\preds\mlp_oof.npy
+mlp,MLP,Dplus,0.02133019659009804,0.020340334364199242,1084622,24.33,results\split_sweep\Dplus\mlp\oof.npy
+mlp,MLP,E,0.019010162897758254,0.01862504969764882,1084622,29.54,results\split_sweep\E\mlp\oof.npy
+proj_1dcnn,proj_1dcnn,drug_group,0.021268422005615795,0.019317051353855835,1001166,35.5277464389801,results\preds\proj_1dcnn_oof.npy
+proj_1dcnn,proj_1dcnn,Dplus,0.021236243328028634,0.019421921192731863,1001166,40.39,results\split_sweep\Dplus\proj_1dcnn\oof.npy
+proj_1dcnn,proj_1dcnn,E,0.01901628599854377,0.01843272579054116,1001166,41.56,results\split_sweep\E\proj_1dcnn\oof.npy
+res_mlp,ResMLP,drug_group,0.02169725605041083,0.019468886373022635,5322958,24.623906135559082,results\preds\res_mlp_oof.npy
+res_mlp,ResMLP,Dplus,0.020757930278972565,0.019761605560628046,5322958,25.4,results\split_sweep\Dplus\res_mlp\oof.npy
+res_mlp,ResMLP,E,0.01879892594167519,0.018376497399138866,5322958,26.14,results\split_sweep\E\res_mlp\oof.npy

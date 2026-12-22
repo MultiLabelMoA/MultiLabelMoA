@@ -1,0 +1,18 @@
+{
+  "model": "res_mlp",
+  "split": "E",
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seed": 42,
+  "epochs_override": null,
+  "patience_override": null,
+  "model_config": {
+    "architecture": "res_mlp",
+    "n_features": 876
+  }
+}

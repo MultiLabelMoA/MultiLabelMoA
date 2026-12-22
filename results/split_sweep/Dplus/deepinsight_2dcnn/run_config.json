@@ -1,0 +1,31 @@
+{
+  "model": "deepinsight_2dcnn",
+  "split": "Dplus",
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seed": 42,
+  "epochs_override": null,
+  "patience_override": null,
+  "model_config": {
+    "architecture": "deepinsight_2dcnn",
+    "channels": [
+      32,
+      64,
+      128,
+      128
+    ],
+    "kernel_size": 3,
+    "dropout": 0.2,
+    "head_hidden": 256,
+    "img_size": 32,
+    "pca_components": 50,
+    "embed_method": "tsne",
+    "tsne_metric": "cosine",
+    "perplexity": 30.0
+  }
+}

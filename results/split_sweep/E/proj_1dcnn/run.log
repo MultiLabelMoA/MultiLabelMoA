@@ -1,0 +1,7 @@
+[01:45:07] split=E model=proj_1dcnn rounds=[0, 1, 2, 3, 4] device=cuda
+[01:45:16] round_0: outer=0.019630 internal=0.024615 best_epoch=44 epochs=54 prep=0.2s train=9.4s infer=0.0s
+[01:45:23] round_1: outer=0.019964 internal=0.026138 best_epoch=29 epochs=39 prep=0.3s train=6.3s infer=0.0s
+[01:45:32] round_2: outer=0.018816 internal=0.020878 best_epoch=37 epochs=47 prep=0.3s train=8.5s infer=0.0s
+[01:45:40] round_3: outer=0.018596 internal=0.018199 best_epoch=35 epochs=45 prep=0.3s train=8.0s infer=0.0s
+[01:45:48] round_4: outer=0.018097 internal=0.018631 best_epoch=31 epochs=41 prep=0.3s train=7.5s infer=0.0s
+[01:45:49] DONE E/proj_1dcnn: OOF=0.019016 fold_mean=0.019021 ±0.000684 n_params=1,001,166 total=41.6s

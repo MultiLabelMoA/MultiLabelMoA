@@ -1,0 +1,29 @@
+{
+  "model": "clustered_branch_1dcnn",
+  "split": "E",
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seed": 42,
+  "epochs_override": null,
+  "patience_override": null,
+  "model_config": {
+    "architecture": "clustered_branch_1dcnn",
+    "g_channels": [
+      32,
+      64,
+      128
+    ],
+    "c_channels": [
+      16,
+      32
+    ],
+    "kernel_size": 5,
+    "dropout": 0.2,
+    "head_hidden": 256
+  }
+}
