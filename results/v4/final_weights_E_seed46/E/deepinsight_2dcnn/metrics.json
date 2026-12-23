@@ -1,0 +1,149 @@
+{
+  "run_id": "E__deepinsight_2dcnn__cnn_raw_pca_stats__adamw__s46__final__90c2e5e1",
+  "model": "deepinsight_2dcnn",
+  "display_name": "deepinsight_2dcnn",
+  "protocol": "valtest_4train_1val_test",
+  "split": "E",
+  "feature": "cnn_raw_pca_stats",
+  "optimizer": "adamw",
+  "seed": 46,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "smoothing": 0.001,
+  "ema_decay": 0.0,
+  "aux": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "clip": 0.0,
+  "n_features": 953,
+  "n_params": 774318,
+  "oof_logloss_206": 0.01774757400149156,
+  "oof_logloss_203_excl_dominant": 0.017725121291427077,
+  "clipped": null,
+  "fold_mean": 0.017746493127226683,
+  "fold_std": 0.0003025979809279889,
+  "fold_logloss": [
+    0.017511640937762786,
+    0.017441375029878244,
+    0.017864282853745448,
+    0.01827897293245534,
+    0.017636193882291613
+  ],
+  "total_train_seconds": 392.52,
+  "total_infer_seconds": 1.42,
+  "total_seconds": 418.13,
+  "model_config": {
+    "architecture": "deepinsight_2dcnn",
+    "n_features": 872,
+    "n_cond": 81,
+    "channels": [
+      32,
+      64,
+      128,
+      128
+    ],
+    "kernel_size": 5,
+    "dropout": 0.2,
+    "head_hidden": 256,
+    "img_size": 48,
+    "pca_components": 30,
+    "perplexity": 20.0,
+    "mapping_rep": "raw",
+    "feature": "cnn_raw_pca_stats"
+  },
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 256,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "muon": null,
+  "n_fit_per_fold": [
+    17548,
+    17615,
+    17594,
+    17524,
+    17511
+  ],
+  "n_val_per_fold": [
+    4400,
+    4333,
+    4354,
+    4424,
+    4437
+  ],
+  "best_kinds": [
+    "raw",
+    "raw",
+    "raw",
+    "raw",
+    "raw"
+  ],
+  "config": {
+    "model": "deepinsight_2dcnn",
+    "split": "E",
+    "feature": "cnn_raw_pca_stats",
+    "optimizer": "adamw",
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {
+      "channels": [
+        32,
+        64,
+        128,
+        128
+      ],
+      "kernel_size": 5,
+      "head_hidden": 256,
+      "img_size": 48,
+      "pca_components": 30,
+      "perplexity": 20
+    },
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "tag": "final",
+    "seed": 46,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "save_checkpoints": true,
+    "save_test_folds": false,
+    "run_id": "E__deepinsight_2dcnn__cnn_raw_pca_stats__adamw__s46__final__90c2e5e1"
+  }
+}

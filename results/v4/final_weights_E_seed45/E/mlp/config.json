@@ -1,0 +1,41 @@
+{
+  "model": "mlp",
+  "split": "E",
+  "feature": "raw_pca_nostd",
+  "optimizer": "adamw",
+  "train": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.3,
+    "hidden": 128,
+    "n_layers": 4,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "arch": {},
+  "smoothing": 0.001,
+  "ema": {
+    "decay": 0.0
+  },
+  "aux": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "clip": 0.0,
+  "tag": "final",
+  "seed": 45,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "save_checkpoints": true,
+  "save_test_folds": false,
+  "run_id": "E__mlp__raw_pca_nostd__adamw__s45__final__050655c1"
+}

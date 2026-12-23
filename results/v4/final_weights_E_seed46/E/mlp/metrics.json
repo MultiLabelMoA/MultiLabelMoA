@@ -1,0 +1,122 @@
+{
+  "run_id": "E__mlp__raw_pca_nostd__adamw__s46__final__44175fb7",
+  "model": "mlp",
+  "display_name": "MLP",
+  "protocol": "valtest_4train_1val_test",
+  "split": "E",
+  "feature": "raw_pca_nostd",
+  "optimizer": "adamw",
+  "seed": 46,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "smoothing": 0.001,
+  "ema_decay": 0.0,
+  "aux": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "clip": 0.0,
+  "n_features": 69,
+  "n_params": 86606,
+  "oof_logloss_206": 0.017472267501943414,
+  "oof_logloss_203_excl_dominant": 0.01747892316613308,
+  "clipped": null,
+  "fold_mean": 0.017470954116873726,
+  "fold_std": 0.00037777682234848084,
+  "fold_logloss": [
+    0.01715067337153963,
+    0.017072507768323943,
+    0.017666402105530273,
+    0.018104834829060397,
+    0.017360352509914384
+  ],
+  "total_train_seconds": 100.17,
+  "total_infer_seconds": 0.08,
+  "total_seconds": 102.36,
+  "model_config": {
+    "architecture": "mlp",
+    "n_features": 69
+  },
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.3,
+    "hidden": 128,
+    "n_layers": 4,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "muon": null,
+  "n_fit_per_fold": [
+    17548,
+    17615,
+    17594,
+    17524,
+    17511
+  ],
+  "n_val_per_fold": [
+    4400,
+    4333,
+    4354,
+    4424,
+    4437
+  ],
+  "best_kinds": [
+    "raw",
+    "raw",
+    "raw",
+    "raw",
+    "raw"
+  ],
+  "config": {
+    "model": "mlp",
+    "split": "E",
+    "feature": "raw_pca_nostd",
+    "optimizer": "adamw",
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.3,
+      "hidden": 128,
+      "n_layers": 4,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "tag": "final",
+    "seed": 46,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "save_checkpoints": true,
+    "save_test_folds": false,
+    "run_id": "E__mlp__raw_pca_nostd__adamw__s46__final__44175fb7"
+  }
+}

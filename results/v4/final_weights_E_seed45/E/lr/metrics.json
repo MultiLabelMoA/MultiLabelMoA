@@ -1,0 +1,126 @@
+{
+  "run_id": "E__lr__raw_pca_g30_c10__adamw__s45__final__abe18129",
+  "model": "lr",
+  "display_name": "LR",
+  "protocol": "valtest_4train_1val_test",
+  "split": "E",
+  "feature": "raw_pca_g30_c10",
+  "optimizer": "adamw",
+  "seed": 45,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "smoothing": 0.001,
+  "ema_decay": 0.0,
+  "aux": {
+    "mode": "pretrain",
+    "weight": 0.2,
+    "pretrain_epochs": 10,
+    "finetune_lr_scale": 0.5
+  },
+  "clip": 0.0,
+  "n_features": 44,
+  "n_params": 27360,
+  "oof_logloss_206": 0.018484584860412687,
+  "oof_logloss_203_excl_dominant": 0.018413638194385067,
+  "clipped": null,
+  "fold_mean": 0.018482975566696487,
+  "fold_std": 0.00038334900058802123,
+  "fold_logloss": [
+    0.018255828540475486,
+    0.01800714510827371,
+    0.018654012887704324,
+    0.01912712414509593,
+    0.018370767151932983
+  ],
+  "total_train_seconds": 25.44,
+  "total_infer_seconds": 0.06,
+  "total_seconds": 27.39,
+  "model_config": {
+    "architecture": "lr",
+    "n_features": 44
+  },
+  "train_config": {
+    "epochs": 150,
+    "batch_size": 512,
+    "lr": 0.03,
+    "weight_decay": 0.01,
+    "patience": 25,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 256,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "muon": null,
+  "n_fit_per_fold": [
+    17548,
+    17615,
+    17594,
+    17524,
+    17511
+  ],
+  "n_val_per_fold": [
+    4400,
+    4333,
+    4354,
+    4424,
+    4437
+  ],
+  "best_kinds": [
+    "raw",
+    "raw",
+    "raw",
+    "raw",
+    "raw"
+  ],
+  "config": {
+    "model": "lr",
+    "split": "E",
+    "feature": "raw_pca_g30_c10",
+    "optimizer": "adamw",
+    "train": {
+      "epochs": 150,
+      "batch_size": 512,
+      "lr": 0.03,
+      "weight_decay": 0.01,
+      "patience": 25,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "pretrain",
+      "weight": 0.2,
+      "pretrain_epochs": 10,
+      "finetune_lr_scale": 0.5
+    },
+    "clip": 0.0,
+    "tag": "final",
+    "seed": 45,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "save_checkpoints": true,
+    "save_test_folds": false,
+    "run_id": "E__lr__raw_pca_g30_c10__adamw__s45__final__abe18129"
+  }
+}

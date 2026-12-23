@@ -1,0 +1,149 @@
+{
+  "run_id": "E__clustered_branch_1dcnn__cnn_raw_pca_stats__adamw__s45__final__ff0567ed",
+  "model": "clustered_branch_1dcnn",
+  "display_name": "clustered_branch_1dcnn",
+  "protocol": "valtest_4train_1val_test",
+  "split": "E",
+  "feature": "cnn_raw_pca_stats",
+  "optimizer": "adamw",
+  "seed": 45,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "smoothing": 0.001,
+  "ema_decay": 0.0,
+  "aux": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "clip": 0.0,
+  "n_features": 953,
+  "n_params": 112350,
+  "oof_logloss_206": 0.01783199484213006,
+  "oof_logloss_203_excl_dominant": 0.017804328506124775,
+  "clipped": null,
+  "fold_mean": 0.0178307967462503,
+  "fold_std": 0.00032127146541671817,
+  "fold_logloss": [
+    0.01762301373376942,
+    0.017451960245297698,
+    0.017997223111216328,
+    0.018367548353936818,
+    0.017714238287031246
+  ],
+  "total_train_seconds": 295.25,
+  "total_infer_seconds": 0.61,
+  "total_seconds": 301.52,
+  "model_config": {
+    "architecture": "clustered_branch_1dcnn",
+    "n_g": 772,
+    "n_c": 100,
+    "n_cond": 81,
+    "g_channels": [
+      32,
+      64,
+      128
+    ],
+    "c_channels": [
+      16,
+      32
+    ],
+    "kernel_size": 5,
+    "dropout": 0.2,
+    "head_hidden": 128,
+    "feature": "cnn_raw_pca_stats"
+  },
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 256,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "muon": null,
+  "n_fit_per_fold": [
+    17548,
+    17615,
+    17594,
+    17524,
+    17511
+  ],
+  "n_val_per_fold": [
+    4400,
+    4333,
+    4354,
+    4424,
+    4437
+  ],
+  "best_kinds": [
+    "raw",
+    "raw",
+    "raw",
+    "raw",
+    "raw"
+  ],
+  "config": {
+    "model": "clustered_branch_1dcnn",
+    "split": "E",
+    "feature": "cnn_raw_pca_stats",
+    "optimizer": "adamw",
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 256,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {
+      "g_channels": [
+        32,
+        64,
+        128
+      ],
+      "c_channels": [
+        16,
+        32
+      ],
+      "kernel_size": 5,
+      "head_hidden": 128
+    },
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.0
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "tag": "final",
+    "seed": 45,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "save_checkpoints": true,
+    "save_test_folds": false,
+    "run_id": "E__clustered_branch_1dcnn__cnn_raw_pca_stats__adamw__s45__final__ff0567ed"
+  }
+}
