@@ -1,0 +1,46 @@
+﻿Architecture,Variant,Initial baseline,OOF log loss,Source branch
+MLP,N_mlp,0,0.01747442268,v9-v4-final
+MLP,H_mlp,1,0.01784707947,final_handoff
+MLP,A_mlp,0,0.01788600213,final_handoff
+MLP,U_mlp,0,0.01817278471,v8-handoff-4plus1-e
+MLP,M_mlp,0,0.01882828371,final_handoff
+MLP,S_mlp,0,0.01901016288,history
+MLP,X_mlp,0,0.02005438601,v5-loss-fusion
+Projection 1D-CNN,N_proj_1dcnn,0,0.01751963907,v9-v4-final
+Projection 1D-CNN,H_proj_1dcnn,1,0.01794162931,final_handoff
+Projection 1D-CNN,M_proj_1dcnn,0,0.01794393109,final_handoff
+Projection 1D-CNN,F_proj_1dcnn,0,0.01796835282,v8-handoff-4plus1-e
+Projection 1D-CNN,A_proj_1dcnn,0,0.01798601758,final_handoff
+Projection 1D-CNN,S_proj_1dcnn,0,0.0190162852,history
+DeepInsight 2D-CNN,N_deepinsight_2dcnn,0,0.01774702344,v9-v4-final
+DeepInsight 2D-CNN,H_deepinsight_2dcnn,1,0.01787402981,final_handoff
+DeepInsight 2D-CNN,U_deepinsight_2dcnn,0,0.0181423239,v8-handoff-4plus1-e
+DeepInsight 2D-CNN,A_deepinsight_2dcnn,0,0.01847649807,final_handoff
+DeepInsight 2D-CNN,M_deepinsight_2dcnn,0,0.01885365153,final_handoff
+DeepInsight 2D-CNN,S_deepinsight_2dcnn,0,0.02040396611,history
+Clustered 1D-CNN,N_clustered_branch_1dcnn,0,0.01778006205,v9-v4-final
+Clustered 1D-CNN,H_clustered_branch_1dcnn,1,0.01796088355,final_handoff
+Clustered 1D-CNN,U_clustered_branch_1dcnn,0,0.01810703008,v8-handoff-4plus1-e
+Clustered 1D-CNN,M_clustered_branch_1dcnn,0,0.01953255278,final_handoff
+Clustered 1D-CNN,A_clustered_branch_1dcnn,0,0.02069010901,final_handoff
+Clustered 1D-CNN,S_clustered_branch_1dcnn,0,0.02162692084,history
+ResMLP,N_res_mlp,0,0.01787002422,v9-v4-final
+ResMLP,H_res_mlp,1,0.01799830537,final_handoff
+ResMLP,F_res_mlp,0,0.0180086128,v8-handoff-4plus1-e
+ResMLP,S_res_mlp,0,0.01879892588,history
+ResMLP,U_res_mlp,0,0.02006006087,v8-handoff-4plus1-e
+ResMLP,M_res_mlp,0,0.02018905974,final_handoff
+LightGBM,L_refit,1,0.01830023732,integrate-lightgbm-e
+LightGBM,L_standard,0,0.01901047187,integrate-lightgbm-e
+Direct 1D-CNN,N_direct_1dcnn,0,0.01838993342,v9-v4-final
+Direct 1D-CNN,H_direct_1dcnn,1,0.01912112149,final_handoff
+Direct 1D-CNN,M_direct_1dcnn,0,0.01947707304,final_handoff
+Direct 1D-CNN,A_direct_1dcnn,0,0.02011213305,final_handoff
+Direct 1D-CNN,F_direct_1dcnn,0,0.02014515572,v8-handoff-4plus1-e
+Direct 1D-CNN,S_direct_1dcnn,0,0.02126881676,history
+Logistic regression,N_lr,0,0.01848361481,v9-v4-final
+Logistic regression,H_lr,1,0.02149629075,final_handoff
+Logistic regression,A_lr,0,0.02154380587,final_handoff
+Logistic regression,U_lr,0,0.02336330995,v8-handoff-4plus1-e
+Logistic regression,M_lr,0,0.0234548919,final_handoff
+Logistic regression,S_lr,0,0.02380895551,history

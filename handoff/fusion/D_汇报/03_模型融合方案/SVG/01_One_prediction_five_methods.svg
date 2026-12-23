@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510pt" height="263pt" viewBox="0 0 510 263" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 263 
+L 510 263 
+L 510 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 9 29 
+L 501 29 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #5f7880; stroke-width: 0.65"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 115 212 
+L 180 212 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #5f7880; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 115 212 
+L 115 215 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #5f7880; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 147.5 212 
+L 147.5 215 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #5f7880; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 180 212 
+L 180 215 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #5f7880; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 365 212 
+L 456 212 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #5f7880; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 365 212 
+L 365 215 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #5f7880; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 410.5 212 
+L 410.5 215 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #5f7880; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 456 212 
+L 456 215 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #5f7880; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 235 40 
+L 235 230 
+" clip-path="url(#pd936b5f637)" style="fill: none; stroke: #d4dfe2; stroke-width: 0.6"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 115 88.6 
+L 180 88.6 
+L 180 99.4 
+L 115 99.4 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #eaf0f5"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 115 88.6 
+L 115.850916 88.6 
+L 115.850916 99.4 
+L 115 99.4 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #285475"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 115 114.2 
+L 180 114.2 
+L 180 125 
+L 115 125 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #eaf0f5"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 115 114.2 
+L 115.367322 114.2 
+L 115.367322 125 
+L 115 125 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #285475"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 115 139.8 
+L 180 139.8 
+L 180 150.6 
+L 115 150.6 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #eaf0f5"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 115 139.8 
+L 177.989055 139.8 
+L 177.989055 150.6 
+L 115 150.6 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #ad483c"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 115 165.4 
+L 180 165.4 
+L 180 176.2 
+L 115 176.2 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #eaf0f5"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 115 165.4 
+L 115.088438 165.4 
+L 115.088438 176.2 
+L 115 176.2 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #285475"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 115 191 
+L 180 191 
+L 180 201.8 
+L 115 201.8 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #eaf0f5"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 115 191 
+L 116.105295 191 
+L 116.105295 201.8 
+L 115 201.8 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #285475"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 365 88.6 
+L 456 88.6 
+L 456 99.4 
+L 365 99.4 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #e7f2f0"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 365 88.6 
+L 441.301197 88.6 
+L 441.301197 99.4 
+L 365 99.4 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #08736f"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 365 114.2 
+L 456 114.2 
+L 456 125 
+L 365 125 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #e7f2f0"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 365 114.2 
+L 373.000054 114.2 
+L 373.000054 125 
+L 365 125 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #08736f"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 365 139.8 
+L 456 139.8 
+L 456 150.6 
+L 365 150.6 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #e7f2f0"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 365 139.8 
+L 375.731539 139.8 
+L 375.731539 150.6 
+L 365 150.6 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #08736f"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 365 165.4 
+L 456 165.4 
+L 456 176.2 
+L 365 176.2 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #e7f2f0"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 365 165.4 
+L 367.105905 165.4 
+L 367.105905 176.2 
+L 365 176.2 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #08736f"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 365 191 
+L 456 191 
+L 456 201.8 
+L 365 201.8 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #e7f2f0"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 365 191 
+L 369.779931 191 
+L 369.779931 201.8 
+L 365 201.8 
+z
+" clip-path="url(#pd936b5f637)" style="fill: #08736f"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.7px; font-family: 'Arial'; text-anchor: start; fill: #1d2e38" x="9" y="16.838844" transform="rotate(-0 9 16.838844)">One prediction for the EGFR inhibitor label</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.6px; font-family: 'Arial'; text-anchor: end; fill: #485d67" x="501" y="16.236" transform="rotate(-0 501 16.236)">Test record  id_0dd839d48</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial'; text-anchor: start; fill: #1d2e38" x="9" y="50.110625" transform="rotate(-0 9 50.110625)">a</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; text-anchor: start; fill: #1d2e38" x="24" y="49.992188" transform="rotate(-0 24 49.992188)">Five input probabilities</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial'; text-anchor: start; fill: #1d2e38" x="248" y="50.110625" transform="rotate(-0 248 50.110625)">b</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; text-anchor: start; fill: #1d2e38" x="263" y="49.926563" transform="rotate(-0 263 49.926563)">Five ways to combine them</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial'; text-anchor: start; fill: #485d67" x="9" y="72.177437" transform="rotate(-0 9 72.177437)">Base model</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Arial'; text-anchor: end; fill: #485d67" x="223" y="72.097047" transform="rotate(-0 223 72.097047)">Probability</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #285475" x="9" y="96.251125" transform="rotate(-0 9 96.251125)">Projection CNN</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #285475" x="223" y="96.281125" transform="rotate(-0 223 96.281125)">0.65%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #285475" x="9" y="121.851125" transform="rotate(-0 9 121.851125)">LightGBM Refit</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #285475" x="223" y="121.881125" transform="rotate(-0 223 121.881125)">0.28%</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #ad483c" x="9" y="147.398109" transform="rotate(-0 9 147.398109)">Logistic regression</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #ad483c" x="223" y="147.481125" transform="rotate(-0 223 147.481125)">48.45%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #285475" x="9" y="173.049086" transform="rotate(-0 9 173.049086)">MLP</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #285475" x="223" y="173.081125" transform="rotate(-0 223 173.081125)">0.07%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #285475" x="9" y="198.649086" transform="rotate(-0 9 198.649086)">ResMLP</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #285475" x="223" y="198.681125" transform="rotate(-0 223 198.681125)">0.85%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.65px; font-family: 'Arial'; text-anchor: middle; fill: #485d67" x="115" y="224.977645" transform="rotate(-0 115 224.977645)">0%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.65px; font-family: 'Arial'; text-anchor: middle; fill: #485d67" x="147.5" y="224.977645" transform="rotate(-0 147.5 224.977645)">25%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.65px; font-family: 'Arial'; text-anchor: middle; fill: #485d67" x="180" y="224.977645" transform="rotate(-0 180 224.977645)">50%</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial'; text-anchor: start; fill: #485d67" x="248" y="72.177437" transform="rotate(-0 248 72.177437)">Fusion method</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Arial'; text-anchor: end; fill: #485d67" x="501" y="72.097047" transform="rotate(-0 501 72.097047)">Probability</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #08736f" x="248" y="96.198109" transform="rotate(-0 248 96.198109)">Equal average</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #08736f" x="501" y="96.281125" transform="rotate(-0 501 96.281125)">10.06%</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #08736f" x="248" y="121.798109" transform="rotate(-0 248 121.798109)">Weighted average</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #08736f" x="501" y="121.881125" transform="rotate(-0 501 121.881125)">1.05%</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #08736f" x="248" y="147.451125" transform="rotate(-0 248 147.451125)">Calibrated average</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #08736f" x="501" y="147.481125" transform="rotate(-0 501 147.481125)">1.42%</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #08736f" x="248" y="172.998109" transform="rotate(-0 248 172.998109)">Logistic stacking</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #08736f" x="501" y="173.081125" transform="rotate(-0 501 173.081125)">0.28%</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8.7px; font-family: 'Arial'; text-anchor: start; fill: #08736f" x="248" y="198.598109" transform="rotate(-0 248 198.598109)">Residual MLP stacking</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial'; text-anchor: end; fill: #08736f" x="501" y="198.681125" transform="rotate(-0 501 198.681125)">0.63%</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.65px; font-family: 'Arial'; text-anchor: middle; fill: #485d67" x="365" y="224.977645" transform="rotate(-0 365 224.977645)">0%</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.65px; font-family: 'Arial'; text-anchor: middle; fill: #485d67" x="410.5" y="224.977645" transform="rotate(-0 410.5 224.977645)">6%</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.65px; font-family: 'Arial'; text-anchor: middle; fill: #485d67" x="456" y="224.977645" transform="rotate(-0 456 224.977645)">12%</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.95px; font-family: 'Arial'; text-anchor: start; fill: #485d67" x="9" y="253.057063" transform="rotate(-0 9 253.057063)">Panel scales differ. The true label is unavailable, so this example illustrates the calculation only.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd936b5f637">
+   <rect x="0" y="0" width="510" height="263"/>
+  </clipPath>
+ </defs>
+</svg>

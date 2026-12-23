@@ -1,0 +1,19 @@
+{
+  "split": "E",
+  "seed": 42,
+  "operation": "Five-fold mean of sigmoid probabilities (LightGBM Refit uses its saved probability clip); then weighted arithmetic mean by label. Align sig_id and label order, set ctl_vehicle to zero.",
+  "version": {
+    "torch": "eae94d911d0e75f86bc26d51e37925f30b89e2fd",
+    "refit": "1c266af4ea8affff4f00d788d33d5075c3efb176"
+  },
+  "weights": {
+    "proj_1dcnn": 0.2709225302018078,
+    "mlp": 0.1745831371660609,
+    "res_mlp": 0.11259052133243068,
+    "deepinsight_2dcnn": 0.0956716748735625,
+    "clustered_branch_1dcnn": 0.06677119574639052,
+    "refit": 0.2794609406797475
+  },
+  "cv206": 0.017357232148093798,
+  "refit_on_oof206": 0.01735118662692539
+}

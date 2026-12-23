@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510pt" height="253pt" viewBox="0 0 510 253" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 253 
+L 510 253 
+L 510 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 115 37 
+C 189.5 37 189.5 40 264 40 
+L 264 92.46 
+C 189.5 92.46 189.5 89.46 115 89.46 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #91d2c8"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 115 89.46 
+C 189.5 89.46 189.5 104.46 264 104.46 
+L 264 131.3 
+C 189.5 131.3 189.5 116.3 115 116.3 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #ccd7df"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 115 116.3 
+C 189.5 116.3 189.5 134.3 264 134.3 
+L 264 202.62 
+C 189.5 202.62 189.5 184.62 115 184.62 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #e1e7eb"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 269 40 
+C 338 40 338 56 407 56 
+L 407 108.46 
+C 338 108.46 338 92.46 269 92.46 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #91d2c8"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 115 224 
+C 189.5 224 189.5 224 264 224 
+L 264 226.44 
+C 189.5 226.44 189.5 226.44 115 226.44 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #e8b397"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 269 224 
+C 338 224 338 108.46 407 108.46 
+L 407 110.9 
+C 338 110.9 338 226.44 269 226.44 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #e8b397"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 115 226.44 
+C 189.5 226.44 189.5 239 264 239 
+L 264 240.22 
+C 189.5 240.22 189.5 227.66 115 227.66 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #a9b9c5"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 110 37 
+L 115 37 
+L 115 89.46 
+L 110 89.46 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #007c75"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 264 40 
+L 269 40 
+L 269 92.46 
+L 264 92.46 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #007c75"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 110 89.46 
+L 115 89.46 
+L 115 116.3 
+L 110 116.3 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #8ea2b3"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 264 104.46 
+L 269 104.46 
+L 269 131.3 
+L 264 131.3 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #8ea2b3"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 110 116.3 
+L 115 116.3 
+L 115 184.62 
+L 110 184.62 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #adbbc6"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 264 134.3 
+L 269 134.3 
+L 269 202.62 
+L 264 202.62 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #adbbc6"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 264 40 
+L 269 40 
+L 269 92.46 
+L 264 92.46 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #007c75"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 407 56 
+L 412 56 
+L 412 108.46 
+L 407 108.46 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #007c75"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 110 224 
+L 115 224 
+L 115 226.44 
+L 110 226.44 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #c24e2d"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 264 224 
+L 269 224 
+L 269 226.44 
+L 264 226.44 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #c24e2d"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 264 224 
+L 269 224 
+L 269 226.44 
+L 264 226.44 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #c24e2d"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 407 108.46 
+L 412 108.46 
+L 412 110.9 
+L 407 110.9 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #c24e2d"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 110 226.44 
+L 115 226.44 
+L 115 227.66 
+L 110 227.66 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #8ea2b3"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 264 239 
+L 269 239 
+L 269 240.22 
+L 264 240.22 
+z
+" clip-path="url(#p0df377ded7)" style="fill: #8ea2b3"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial'; text-anchor: start; fill: #162736" x="9" y="15.4255" transform="rotate(-0 9 15.4255)">Repository inventory</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial'; text-anchor: middle; fill: #162736" x="214" y="15.4885" transform="rotate(-0 214 15.4885)">Validation split</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial'; text-anchor: end; fill: #162736" x="498" y="15.547" transform="rotate(-0 498 15.547)">Candidate pool</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.4px; font-family: 'Arial'; text-anchor: end; fill: #162736" x="99" y="100.374969" transform="rotate(-0 99 100.374969)">PyTorch</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.35px; font-family: 'Arial'; text-anchor: end; fill: #546576" x="99" y="114.171" transform="rotate(-0 99 114.171)">605 checkpoints</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.35px; font-family: 'Arial'; text-anchor: end; fill: #546576" x="99" y="126.158605" transform="rotate(-0 99 126.158605)">121 five-fold sets</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial'; text-anchor: end; fill: #162736" x="251" y="68.617813" transform="rotate(-0 251 68.617813)">Split E     43</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.65px; font-family: 'Arial'; text-anchor: end; fill: #162736" x="251" y="120.168871" transform="rotate(-0 251 120.168871)">Split D+     22</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.65px; font-family: 'Arial'; text-anchor: end; fill: #162736" x="251" y="170.751574" transform="rotate(-0 251 170.751574)">Other splits     56</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.3px; font-family: 'Arial'; text-anchor: start; fill: #546576" x="280" y="155.68568" transform="rotate(-0 280 155.68568)">78 excluded</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.4px; font-family: 'Arial'; text-anchor: end; fill: #162736" x="99" y="221.43225" transform="rotate(-0 99 221.43225)">LightGBM</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.35px; font-family: 'Arial'; text-anchor: end; fill: #546576" x="99" y="234.158605" transform="rotate(-0 99 234.158605)">3 five-fold sets</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.25px; font-family: 'Arial'; text-anchor: end; fill: #c24e2d" x="251" y="216.188828" transform="rotate(-0 251 216.188828)">Split E, seed 42     2</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.3px; font-family: 'Arial'; text-anchor: start; fill: #546576" x="280" y="240.147625" transform="rotate(-0 280 240.147625)">1 held out (seed 43)</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'Arial'; text-anchor: start; fill: #007c75" x="423" y="73.184375" transform="rotate(-0 423 73.184375)">45</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Arial'; text-anchor: start; fill: #162736" x="423" y="88.384813" transform="rotate(-0 423 88.384813)">variants</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.2px; font-family: 'Arial'; text-anchor: start; fill: #546576" x="423" y="103.119828" transform="rotate(-0 423 103.119828)">8 architectures</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0df377ded7">
+   <rect x="0" y="0" width="510" height="253"/>
+  </clipPath>
+ </defs>
+</svg>

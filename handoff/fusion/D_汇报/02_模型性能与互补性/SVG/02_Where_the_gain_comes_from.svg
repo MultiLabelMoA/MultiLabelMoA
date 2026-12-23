@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510pt" height="260pt" viewBox="0 0 510 260" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 260 
+L 510 260 
+L 510 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 39 208.8 
+L 238 208.8 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke: #dfdfea; stroke-width: 0.48"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 39 166.4 
+L 238 166.4 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke: #dfdfea; stroke-width: 0.48"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 39 124 
+L 238 124 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke: #464b61; stroke-width: 0.68"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 39 81.6 
+L 238 81.6 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke: #dfdfea; stroke-width: 0.48"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 290 208.8 
+L 489 208.8 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke: #dfdfea; stroke-width: 0.48"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 290 166.4 
+L 489 166.4 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke: #dfdfea; stroke-width: 0.48"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 290 124 
+L 489 124 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke: #464b61; stroke-width: 0.68"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 290 81.6 
+L 489 81.6 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke: #dfdfea; stroke-width: 0.48"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 49 124 
+L 95 124 
+L 95 161.841863 
+L 49 161.841863 
+z
+" clip-path="url(#p7828a2aad1)" style="fill: #c47348"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 115 89.837469 
+L 161 89.837469 
+L 161 161.841863 
+L 115 161.841863 
+z
+" clip-path="url(#p7828a2aad1)" style="fill: #736ab3"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 181 89.837469 
+L 227 89.837469 
+L 227 124 
+L 181 124 
+z
+" clip-path="url(#p7828a2aad1)" style="fill: #4c409d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 300 82.453293 
+L 346 82.453293 
+L 346 124 
+L 300 124 
+z
+" clip-path="url(#p7828a2aad1)" style="fill: #736ab3"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 366 82.453293 
+L 412 82.453293 
+L 412 204.792537 
+L 366 204.792537 
+z
+" clip-path="url(#p7828a2aad1)" style="fill: #c47348"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 432 124 
+L 478 124 
+L 478 204.792537 
+L 432 204.792537 
+z
+" clip-path="url(#p7828a2aad1)" style="fill: #b34c14"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 95 161.841863 
+L 115 161.841863 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke-dasharray: 1.5,1.125; stroke-dashoffset: 0; stroke: #464b61; stroke-width: 0.75"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 161 89.837469 
+L 181 89.837469 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke-dasharray: 1.5,1.125; stroke-dashoffset: 0; stroke: #464b61; stroke-width: 0.75"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 346 82.453293 
+L 366 82.453293 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke-dasharray: 1.5,1.125; stroke-dashoffset: 0; stroke: #464b61; stroke-width: 0.75"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 412 204.792537 
+L 432 204.792537 
+" clip-path="url(#p7828a2aad1)" style="fill: none; stroke-dasharray: 1.5,1.125; stroke-dashoffset: 0; stroke: #464b61; stroke-width: 0.75"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial'; text-anchor: start; fill: #202039" x="8" y="17.110625" transform="rotate(-0 8 17.110625)">a</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Arial'; text-anchor: start; fill: #202039" x="23" y="17.03575" transform="rotate(-0 23 17.03575)">MLP + LightGBM Refit</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #575971" x="23" y="37.202031" transform="rotate(-0 23 37.202031)">OOF log loss    0.017847  →  0.017525</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: end; fill: #575971" x="34" y="210.738867" transform="rotate(-0 34 210.738867)">−800</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: end; fill: #575971" x="34" y="168.338867" transform="rotate(-0 34 168.338867)">−400</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: end; fill: #575971" x="34" y="125.938867" transform="rotate(-0 34 125.938867)">0</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: end; fill: #575971" x="34" y="83.538867" transform="rotate(-0 34 83.538867)">400</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Arial'; text-anchor: middle; fill: #ffffff" x="72" y="145.11133" transform="rotate(-0 72 145.11133)">−357.0</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.55px; font-family: 'Arial'; text-anchor: middle; fill: #202039" x="72" y="227.210309" transform="rotate(-0 72 227.210309)">Positive</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Arial'; text-anchor: middle; fill: #ffffff" x="138" y="128.030065" transform="rotate(-0 138 128.030065)">+679.3</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.55px; font-family: 'Arial'; text-anchor: middle; fill: #202039" x="138" y="227.160211" transform="rotate(-0 138 227.160211)">Negative</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9.15px; font-family: 'Arial'; text-anchor: middle; fill: #4c409d" x="204" y="83.209321" transform="rotate(-0 204 83.209321)">+322.3</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.55px; font-family: 'Arial'; text-anchor: middle; fill: #202039" x="204" y="227.160211" transform="rotate(-0 204 227.160211)">Net gain</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial'; text-anchor: start; fill: #202039" x="259" y="17.110625" transform="rotate(-0 259 17.110625)">b</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Arial'; text-anchor: start; fill: #202039" x="274" y="16.976031" transform="rotate(-0 274 16.976031)">MLP + logistic regression</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #575971" x="274" y="37.202031" transform="rotate(-0 274 37.202031)">OOF log loss    0.017847  →  0.018609</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: end; fill: #575971" x="285" y="210.738867" transform="rotate(-0 285 210.738867)">−800</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: end; fill: #575971" x="285" y="168.338867" transform="rotate(-0 285 168.338867)">−400</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: end; fill: #575971" x="285" y="125.938867" transform="rotate(-0 285 125.938867)">0</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: end; fill: #575971" x="285" y="83.538867" transform="rotate(-0 285 83.538867)">400</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Arial'; text-anchor: middle; fill: #ffffff" x="323" y="105.417045" transform="rotate(-0 323 105.417045)">+392.0</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.55px; font-family: 'Arial'; text-anchor: middle; fill: #202039" x="323" y="227.210309" transform="rotate(-0 323 227.210309)">Positive</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8.45px; font-family: 'Arial'; text-anchor: middle; fill: #ffffff" x="389" y="145.813313" transform="rotate(-0 389 145.813313)">−1154.1</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.55px; font-family: 'Arial'; text-anchor: middle; fill: #202039" x="389" y="227.160211" transform="rotate(-0 389 227.160211)">Negative</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 9.15px; font-family: 'Arial'; text-anchor: middle; fill: #b34c14" x="455" y="216.164388" transform="rotate(-0 455 216.164388)">−762.2</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8.55px; font-family: 'Arial'; text-anchor: middle; fill: #202039" x="455" y="227.160211" transform="rotate(-0 455 227.160211)">Net gain</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8.65px; font-family: 'Arial'; text-anchor: middle; fill: #202039" x="255" y="249.198316" transform="rotate(-0 255 249.198316)">Reduction in log loss relative to MLP × 1,000,000</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7828a2aad1">
+   <rect x="0" y="0" width="510" height="260"/>
+  </clipPath>
+ </defs>
+</svg>
