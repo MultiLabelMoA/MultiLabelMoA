@@ -1,7 +1,0 @@
-[04:13:18] seed=44 split=Dplus model=mlp aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
-[04:13:29] round_0: outer=0.022364 internal=0.018727 best_epoch=27 epochs=37 prep=0.4s train=10.2s infer=0.0s
-[04:13:43] round_1: outer=0.022011 internal=0.024901 best_epoch=41 epochs=51 prep=0.3s train=13.7s infer=0.0s
-[04:13:54] round_2: outer=0.019700 internal=0.025117 best_epoch=26 epochs=36 prep=0.3s train=10.0s infer=0.0s
-[04:14:02] round_3: outer=0.020735 internal=0.018473 best_epoch=19 epochs=29 prep=0.3s train=7.9s infer=0.0s
-[04:14:13] round_4: outer=0.021712 internal=0.018458 best_epoch=27 epochs=37 prep=0.3s train=10.0s infer=0.0s
-[04:14:14] DONE seed=44 Dplus/mlp: OOF=0.021305 fold_mean=0.021304 ±0.000968 n_params=1,290,848 total=54.1s
