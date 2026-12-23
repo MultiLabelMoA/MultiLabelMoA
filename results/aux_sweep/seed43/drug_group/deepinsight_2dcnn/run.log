@@ -1,7 +1,0 @@
-[03:54:40] seed=43 split=drug_group model=deepinsight_2dcnn aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
-[03:57:03] round_0: outer=0.027838 internal=0.022247 best_epoch=34 epochs=42 prep=4.5s train=138.3s infer=0.5s
-[04:00:20] round_1: outer=0.022114 internal=0.020678 best_epoch=60 epochs=70 prep=3.7s train=192.3s infer=0.3s
-[04:03:20] round_2: outer=0.020944 internal=0.023116 best_epoch=55 epochs=65 prep=12.3s train=167.6s infer=0.6s
-[04:06:03] round_3: outer=0.023397 internal=0.021720 best_epoch=37 epochs=47 prep=3.9s train=158.4s infer=0.6s
-[04:07:05] round_4: outer=0.022743 internal=0.026370 best_epoch=7 epochs=17 prep=3.8s train=57.8s infer=0.6s
-[04:07:06] DONE seed=43 drug_group/deepinsight_2dcnn: OOF=0.023407 fold_mean=0.023407 ±0.002359 n_params=431,424 total=745.9s

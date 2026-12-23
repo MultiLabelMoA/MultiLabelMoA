@@ -1,7 +1,0 @@
-[02:52:52] seed=42 split=drug_group model=res_mlp aux=402 rounds=[0, 1, 2, 3, 4] device=cuda
-[02:53:11] round_0: outer=0.026068 internal=0.021415 best_epoch=12 epochs=22 prep=0.4s train=18.2s infer=0.1s
-[02:53:37] round_1: outer=0.021387 internal=0.019904 best_epoch=13 epochs=23 prep=0.4s train=25.2s infer=0.1s
-[02:54:06] round_2: outer=0.019143 internal=0.021913 best_epoch=15 epochs=25 prep=0.5s train=27.7s infer=0.1s
-[02:54:30] round_3: outer=0.022575 internal=0.020642 best_epoch=11 epochs=21 prep=0.4s train=23.2s infer=0.1s
-[02:54:51] round_4: outer=0.020621 internal=0.020708 best_epoch=11 epochs=21 prep=0.4s train=21.2s infer=0.1s
-[02:54:53] DONE seed=42 drug_group/res_mlp: OOF=0.021959 fold_mean=0.021959 ±0.002337 n_params=5,735,008 total=119.1s
