@@ -1,6 +1,8 @@
 # v9 · v4 新特征 + 新配方（4+1，7 模型 × 2 划分，3 种子）
 
-> 分支：`v9-v4-final` · 基于 `eae94d9`（final_handoff @ eae94d9 + v4 新增代码/结果） · 生成：2026-12-21
+> 分支：`v9-v4-seed43-44-e` · 基于 `v9-v4-final` @ `4c91115` · 生成：2026-12-23
+>
+> **本分支新增**：**E 划分**下 7 模型 × 5 折 × **seed 43 与 seed 44** 的权重（各 35 个，合计 **70** 个，`results/v4/final_weights_E_seed43/` 与 `results/v4/final_weights_E_seed44/`）及配置（`results/v4/configs/final_E_seed43.json`、`final_E_seed44.json`）；协议 4+1（4 折训练 / 1 折验证+测试）。v9 原有的 seed-42 权重（`results/v4/final_weights/`，14 格）保持不变。
 
 ## 这个分支做什么
 
@@ -24,9 +26,12 @@
 
 ## 权重路径
 
-- `results/v4/final_weights/{split}/{model}/fold_{0..4}_best.pt`：14 格 × 5 折 = **70** 个（**seed 42**）
-- `results/v4/final_weights/manifest.json`：每格 run_id、配置、OOF、sha256
-- 注意：14 个最终结果是 seeds 42/43/44 的 **3 种子平均**；本分支权重是 seed 42。seed 43/44 权重可用 `results/v4/configs/final_*.json` + `save_checkpoints=true` 重训。
+- `results/v4/final_weights_E_seed43/{E}/{model}/fold_{0..4}_best.pt`：**E 划分** 7 模型 × 5 折 = **35** 个（**seed 43**，本分支新增）
+- `results/v4/final_weights_E_seed44/{E}/{model}/fold_{0..4}_best.pt`：**E 划分** 7 模型 × 5 折 = **35** 个（**seed 44**，本分支新增）
+- `results/v4/final_weights_E_seed{43,44}/manifest.json`：每格 run_id、配置、OOF、sha256、重建校验记录
+- `results/v4/configs/final_E_seed43.json`、`final_E_seed44.json`：本分支 seed 43/44 重训所用的 7 个 E 划分配置（`save_checkpoints=true`）
+- `results/v4/final_weights/{split}/{model}/fold_{0..4}_best.pt`：14 格 × 5 折 = **70** 个（**seed 42**，沿用 v9）
+- 注意：14 个最终结果是 seeds 42/43/44 的 **3 种子平均**；本分支新增的 seed 43/44 E 权重由 `src/train_v4.py` 按与 seed-42 E 格相同的配置重训得到，重建的 OOF / 测试预测与 `results/v4/runs/` 中原始 seed 43/44 E run 逐元素一致（最大绝对差 0）。其余 seed 43/44 权重（drug_group）可用 `results/v4/configs/final_*.json` + `save_checkpoints=true` 重训。
 
 ## 结果
 
@@ -48,6 +53,8 @@
 | drug_group | direct_1dcnn | raw_pca_g30_c10 | muon | 42,43,44 | 0.020589 | 0.019171 | 0.000500 | prob | none |
 
 - 7 模型均值：E **0.017770**、drug_group **0.019922**（旧基线 0.018606 / 0.020901）。
+- 本分支新增的 seed 43 E 划分 OOF206：`mlp` 0.017478、`proj_1dcnn` 0.017551、`res_mlp` 0.017891、`deepinsight_2dcnn` 0.017745、`clustered_branch_1dcnn` 0.017820、`direct_1dcnn` 0.018346、`lr` 0.018483；7 模型均值 **0.017902**。
+- 本分支新增的 seed 44 E 划分 OOF206：`mlp` 0.017511、`proj_1dcnn` 0.017517、`res_mlp` 0.017907、`deepinsight_2dcnn` 0.017750、`clustered_branch_1dcnn` 0.017848、`direct_1dcnn` 0.018395、`lr` 0.018486；7 模型均值 **0.017916**。
 - 完整说明见 `results/v4/REPORT.md`；每格指标见 `results/v4/final/<split>/<model>/metrics.json`。
 
 结果文件：
@@ -56,6 +63,7 @@
 - `results/v4/final/summary_14.md`、`results/v4/final/submissions_14.zip`
 - `results/v4/final/<split>/<model>/metrics.json`、`label_metrics.csv`（逐格 OOF/203 指标）
 - `results/v4/final_weights/<split>/<model>/fold_metrics.csv`（seed-42 每折验证 loss）
+- `results/v4/final_weights_E_seed43/`、`results/v4/final_weights_E_seed44/`（各 35 个 E 划分权重 + `manifest.json` + `README.md`）
 - `results/v4/REPORT.md`（完整方法、特征/HPO 发现、14 结果、口径）
 - `results/v4_probe/`（特征探针的 summary/pivot，无 `.pt`）
 
@@ -70,6 +78,9 @@ python src/train_v4.py --configs results/v4/configs/final_slowE.json ...
 python src/train_v4.py --configs results/v4/configs/final_slowDG_direct.json ...
 python src/train_v4.py --configs results/v4/configs/final_slowDG_rest.json ...
 python tools/make_selections.py --configs ... --out results/v4/configs/selections_all.json
+# 重新生成 seed 43 / seed 44 E 划分的 35 个权重（用全新的 out-dir；原 results/v4/runs 里已存在同名 run 且未保存 checkpoint，会被跳过）
+python src/train_v4.py --configs results/v4/configs/final_E_seed43.json --out-dir results/v4/runs_E_seed43 --features-root results/v4 --mapping-root results/v4/mappings
+python src/train_v4.py --configs results/v4/configs/final_E_seed44.json --out-dir results/v4/runs_E_seed44 --features-root results/v4 --mapping-root results/v4/mappings
 python tools/finalize_v4.py --selections results/v4/configs/selections_all.json --out-dir results/v4/final
 ```
 
@@ -77,7 +88,7 @@ python tools/finalize_v4.py --selections results/v4/configs/selections_all.json 
 
 - 4+1 是乐观口径；E 是混合/有泄露划分；14 格在同一 OOF 上按格选最佳，有选择偏差。
 - 本分支不包含 17 GB 特征缓存（`results/v4/features_*`）与 4.7 GB 中间 runs；只保留最终权重、配置、metrics、submission 与报告。
-- 加载 checkpoint 用 `tools/load_v4_model.py`；已验证 fold val loss 与 `fold_metrics.csv` 完全一致。
+- 加载 checkpoint 用 `tools/load_v4_model.py`：默认读 `results/v4/final_weights/`（seed 42 的 14 格）；读本分支新增的 E seed 权重时加 `--weights-root results/v4/final_weights_E_seed43`（或 `_seed44`）。已验证 fold val loss 与 `fold_metrics.csv` 完全一致，seed 43/44 E 权重重建的 OOF 与原始 run 逐元素一致。
 
 ## 目录说明
 

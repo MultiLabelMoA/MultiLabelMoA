@@ -1,0 +1,53 @@
+{
+  "model": "clustered_branch_1dcnn",
+  "split": "E",
+  "feature": "cnn_raw_pca_stats",
+  "optimizer": "adamw",
+  "train": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 256,
+    "n_layers": 3,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "arch": {
+    "g_channels": [
+      32,
+      64,
+      128
+    ],
+    "c_channels": [
+      16,
+      32
+    ],
+    "kernel_size": 5,
+    "head_hidden": 128
+  },
+  "smoothing": 0.001,
+  "ema": {
+    "decay": 0.0
+  },
+  "aux": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "clip": 0.0,
+  "tag": "final",
+  "seed": 43,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "save_checkpoints": true,
+  "save_test_folds": false,
+  "run_id": "E__clustered_branch_1dcnn__cnn_raw_pca_stats__adamw__s43__final__9966958a"
+}

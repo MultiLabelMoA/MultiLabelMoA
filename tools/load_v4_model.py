@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Load a v4 seed-42 fold checkpoint and optionally predict test probabilities.
+"""Load a v4 fold checkpoint and optionally predict test probabilities.
 
 Examples:
   python tools/load_v4_model.py --split E --model mlp --fold 0 --out preds_E_mlp_fold0.npy
   python tools/load_v4_model.py --split E --model mlp --fold 0 --check
+  python tools/load_v4_model.py --split E --model mlp --fold 0 --weights-root results/v4/final_weights_E_seed43 --check
 
-The checkpoint is one of results/v4/final_weights/<split>/<model>/fold_<k>_best.pt.
+Default weights root is results/v4/final_weights/ (seed 42, 14 cells); pass --weights-root
+to read the E-split seed 43/44 checkpoints in results/v4/final_weights_E_seed{43,44}/.
+The checkpoint is <weights-root>/<split>/<model>/fold_<k>_best.pt.
 It rebuilds the model from the checkpoint config, loads the fold's fit-only
 feature cache, and verifies the fold validation loss against fold_metrics.csv.
 """
@@ -90,10 +93,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--fold", type=int, choices=[0, 1, 2, 3, 4], default=0)
     ap.add_argument("--out", default="")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--weights-root", default=str(ROOT / "results" / "v4" / "final_weights"),
+                    help="directory with <split>/<model>/fold_<k>_best.pt")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args(argv)
 
-    net, ckpt, data, X, X_test = load_checkpoint(args.split, args.model, args.fold)
+    weights_root = Path(args.weights_root)
+    if not weights_root.is_absolute():
+        weights_root = ROOT / weights_root
+    net, ckpt, data, X, X_test = load_checkpoint(args.split, args.model, args.fold, weights_root=weights_root)
     device = torch.device(args.device)
     net.to(device)
     print(f"loaded {args.split}/{args.model} fold {args.fold}: "
@@ -105,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
             logits = common.predict_logits(net, common._as_tensor(X[val_mask], device))
         y_val = torch.as_tensor(np.ascontiguousarray(data["y"][val_mask], dtype=np.float32), device=device)
         loss = common.logloss_from_logits(logits, y_val, common.N_SCORED)
-        fm = pd.read_csv(ROOT / "results" / "v4" / "final_weights" / args.split / args.model / "fold_metrics.csv")
+        fm = pd.read_csv(weights_root / args.split / args.model / "fold_metrics.csv")
         row = fm[fm["round"] == args.fold]
         ref = float(row["val_logloss"].iloc[0]) if len(row) else float("nan")
         print(f"fold val loss (recomputed) = {float(loss):.8f}  fold_metrics val_logloss = {ref:.8f}")

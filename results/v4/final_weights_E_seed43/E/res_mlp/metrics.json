@@ -1,0 +1,122 @@
+{
+  "run_id": "E__res_mlp__raw_stats__adamw__s43__final__c5c38634",
+  "model": "res_mlp",
+  "display_name": "ResMLP",
+  "protocol": "valtest_4train_1val_test",
+  "split": "E",
+  "feature": "raw_stats",
+  "optimizer": "adamw",
+  "seed": 43,
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "smoothing": 0.001,
+  "ema_decay": 0.98,
+  "aux": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "clip": 0.0,
+  "n_features": 888,
+  "n_params": 5335246,
+  "oof_logloss_206": 0.017890505549575022,
+  "oof_logloss_203_excl_dominant": 0.01789094946522439,
+  "clipped": null,
+  "fold_mean": 0.017889378581086576,
+  "fold_std": 0.0003180223718734858,
+  "fold_logloss": [
+    0.01759817094743963,
+    0.017564013584285436,
+    0.01804520448659154,
+    0.018423562240390864,
+    0.017815941646725408
+  ],
+  "total_train_seconds": 38.2,
+  "total_infer_seconds": 0.13,
+  "total_seconds": 42.05,
+  "model_config": {
+    "architecture": "res_mlp",
+    "n_features": 888
+  },
+  "train_config": {
+    "epochs": 80,
+    "batch_size": 512,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "scheduler": "plateau",
+    "dropout": 0.2,
+    "hidden": 1024,
+    "n_layers": 3,
+    "label_smoothing": 0.0,
+    "proj_channels": 64,
+    "proj_length": 16
+  },
+  "muon": null,
+  "n_fit_per_fold": [
+    17548,
+    17615,
+    17594,
+    17524,
+    17511
+  ],
+  "n_val_per_fold": [
+    4400,
+    4333,
+    4354,
+    4424,
+    4437
+  ],
+  "best_kinds": [
+    "ema",
+    "ema",
+    "ema",
+    "ema",
+    "ema"
+  ],
+  "config": {
+    "model": "res_mlp",
+    "split": "E",
+    "feature": "raw_stats",
+    "optimizer": "adamw",
+    "train": {
+      "epochs": 80,
+      "batch_size": 512,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "scheduler": "plateau",
+      "dropout": 0.2,
+      "hidden": 1024,
+      "n_layers": 3,
+      "proj_channels": 64,
+      "proj_length": 16
+    },
+    "arch": {},
+    "smoothing": 0.001,
+    "ema": {
+      "decay": 0.98
+    },
+    "aux": {
+      "mode": "none",
+      "weight": 0.0
+    },
+    "clip": 0.0,
+    "tag": "final",
+    "seed": 43,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "save_checkpoints": true,
+    "save_test_folds": false,
+    "run_id": "E__res_mlp__raw_stats__adamw__s43__final__c5c38634"
+  }
+}
