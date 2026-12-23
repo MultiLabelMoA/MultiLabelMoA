@@ -1,7 +1,7 @@
 # 版本分支总览
 
 > 生成时间：2026-12-22。每个分支只包含该版本的代码快照、配置、权重、结果与 `README.md`，不包含其他版本，也不依赖原仓库历史。
-> 当前工作分支 `final_handoff` 仅新增本索引与构建/推送脚本（`tools/build_version_branches.py`、`tools/push_chunked.py`），原有模型/结果未改动；以下 15 个分支均已 push 到 `origin`（含 2026-12-23 新增的 4 个 seed 权重分支）。
+> 当前工作分支 `final_handoff` 仅新增本索引与构建/推送脚本（`tools/build_version_branches.py`、`tools/push_chunked.py`），原有模型/结果未改动；以下 16 个分支均已 push 到 `origin`（含 2026-12-23 新增的 5 个 seed 权重分支）。
 > v0/v1/v4–v9/lightgbm 为 orphan 独立根提交；v2/v3 因单次 push 体积过大，采用“分块临时分支 + 合并提交”推送，最终树内容与本地一致，临时分支已删除。
 
 | 分支 | 提交 | 基于 | 内容 | 权重 `.pt` | README |
@@ -18,6 +18,7 @@
 | `v9-v4-final` | `4c91115` | `eae94d9` | v4 新特征 + 新配方（4+1，7 模型 × 2 划分，3 种子） | 70 | `git show v9-v4-final:README.md` |
 | `v9-v4-seed43-e` | `9aa4875` | `4c91115` | v9 + **E 划分 seed 43** 权重（7 模型 × 5 折，4+1） | 35（新增）+ 70（seed 42） | `git show v9-v4-seed43-e:README.md` |
 | `v9-v4-seed44-e` | `4e0d85a` | `4c91115` | v9 + **E 划分 seed 44** 权重（7 模型 × 5 折，4+1） | 35（新增）+ 70（seed 42） | `git show v9-v4-seed44-e:README.md` |
+| `v9-v4-seed43-44-e` | `8022243` | `4c91115` | v9 + **E 划分 seed 43+44** 权重合并分支（7 模型 × 5 折 × 2 种子，4+1） | 70（新增）+ 70（seed 42） | `git show v9-v4-seed43-44-e:README.md` |
 | `v2-aux-seed43` | `56a0077` | `c5a0f8e` | v2 辅助多任务 **seed 43** 单种子快照（7 模型 × 3 划分 × 5 折） | 105 | `git show v2-aux-seed43:README.md` |
 | `v2-aux-seed44` | `40dc9be` | `c5a0f8e` | v2 辅助多任务 **seed 44** 单种子快照（7 模型 × 3 划分 × 5 折） | 105 | `git show v2-aux-seed44:README.md` |
 | `lightgbm-handoff` | `deb74d7` | `eae94d9` | LightGBM 队友交付（drug_group，888 维） | 0 | `git show lightgbm-handoff:README.md` |
