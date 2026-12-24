@@ -1,0 +1,2 @@
+﻿Competition,Version,State,Method,Submitted_At,Submission_ID,Notebook_Version,Public_Score,Private_Score,Official_Metric,Local_OOF_Log_Loss,Reason
+lish-moa,E-v2.3,未提交,禁网 Kaggle Notebook,NA,NA,NA,NA,NA,逐样本逐评分标签平均二元 Log Loss,0.0190104718741052,本机无已配置的 Kaggle CLI 认证，未能连接可确认账号权限的浏览器提交界面。待登录后确认 Late Submission 与参赛规则。

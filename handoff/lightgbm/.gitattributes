@@ -1,0 +1,3 @@
+# 历史 CSV 按原始字节核对 SHA-256，跨平台检出时保留换行。
+evidence/**/*.csv -text
+config/refit_config.json -text

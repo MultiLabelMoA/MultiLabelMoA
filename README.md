@@ -19,7 +19,7 @@ src/
   run_active_learning.py    按药物分批的主动学习模拟 (random / uncertainty / diversity)
   summarize.py              生成 results/OVERNIGHT_SUMMARY.md
 run_overnight.py            总控: 顺序调度 5 个阶段, 单阶段失败不中断
-handoff/lightgbm/           给队友的自包含 LightGBM 交付包 (数据/分折/脚本/README/manifest)
+handoff/lightgbm/           LightGBM E-V2.3 训练、评估与测试推断
 results/                    全部实验结果 (日志 / 表格 / 预测矩阵 / 图表 / 验收报告)
 results/models/             主实验 5 模型 × 5 折权重 (25 个 .pt + manifest.json)
 ```
@@ -91,7 +91,7 @@ with torch.no_grad():
 * `src/train_split_sweep.py`：把 7 个模型（5 个现有模型 + 2 个新模型）在 D+ 与 E 上各训一版，汇总 7×3=21 个 OOF Log Loss 到 `results/split_sweep/`；结果与注意事项见 `SPLIT_SWEEP.md`。
 * `src/train_aux_sweep.py`：把 402 个辅助标签接入 7 个模型，在 `drug_group`/`D+`/`E` 上跑 3 个种子（42/43/44），共 63 个 OOF（其中 seed 43/44 为 42 个）到 `results/aux_sweep/`；结果与注意事项见 `AUX_SWEEP.md`。
 * `src/tune_models.py`、`src/verify_tuned.py`、`tools/summarize_hpo.py`：7 模型超参搜索（68 配置 × 5 折）、D+/E 迁移验证与推荐配置 21 OOF；结果见 `HPO.md` 与 `results/hpo/`。
-* `handoff/lightgbm/`：给队友的自包含 LightGBM 交付包（数据、分折、脚本、README、manifest）；请忽略
+* [LightGBM E-V2.3](handoff/lightgbm/README.md) 使用 E 混合分折，提供 seed42 和 seed43 复现流程。
 * `src/run_active_learning.py`：主动学习模拟；已修复为只用 `internal_val` 早停、`outer_val` 只打分，并重跑 117 次策略训练 + 3 次全量参考。结果含每模型训练时间与全量参考；注意它是单折 `outer_val`（不是 5 折 OOF），省标注但不省总 GPU。旧版泄漏曲线备份在 `results/active_learning_legacy/`，新结果在 `results/tables/active_learning_curve.csv`、`active_learning_full_budget.csv` 与 `results/figures/active_learning_curve.png`。
 * `tools/preprocess_experiment.py`：可复现的预处理对比脚本（支持 `folds_drug_group` 与 `folds_Dplus`）。
 * `tools/build_report_html.py`：由结果 CSV/JSON 与图片生成 `REPORT.html`（运行后可用 `tools/check_html.py` 做结构校验）。

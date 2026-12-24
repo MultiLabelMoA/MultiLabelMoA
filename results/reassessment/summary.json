@@ -9,9 +9,7 @@
   ],
   "probability_floors_are_diagnostics_not_cross_validated": true,
   "blend_oof_206": {
-    "proj_1dcnn": 0.021268422005615795,
-    "four_model_equal": 0.020882195000600796,
-    "four_model_0.1_0.2_0.4_0.3": 0.020839277027805633
+    "proj_1dcnn": 0.021268422005615795
   },
   "baseline_oof_206": 0.028984111052182224,
   "baseline_jeffreys_smoothed_oof_206": 0.024166379421474447,

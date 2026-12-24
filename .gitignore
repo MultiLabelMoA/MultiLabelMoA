@@ -16,7 +16,10 @@ __pycache__/
 lish-moa/
 lish-moa.zip
 
-# LightGBM 交付包里的数据体 (约 102 MB, 由 src/pack_lightgbm_handoff.py 重建)
+# LightGBM E 的本地模型和运行产物
+handoff/lightgbm/runs/
+
+# 本地可能仍有早期打包脚本生成的未跟踪数据
 handoff/lightgbm/features_*.npz
 handoff/lightgbm/folds.csv
 handoff/lightgbm/targets_*.csv

@@ -458,7 +458,7 @@ D 把每折药物数拉平（657–658 个），但每折记录数差异很大�
 | 用途 | 使用的划分 | 说明 |
 |---|---|---|
 | 主结果表（`lr`、`mlp`、`res_mlp`、`proj_1dcnn`、`direct_1dcnn`、`base_rate`） | `data/processed/folds_drug_group.csv` | 原项目 `make_folds.py` 生成的严格药物分组五折；**不是**新包的 D / D+ / E |
-| LightGBM 集成 | 同上 | `handoff/lightgbm/folds.csv` 与 `folds_drug_group.csv` 逐字节一致 |
+| LightGBM E-V2.3 | E 混合五折 | [单独报告](handoff/lightgbm/README.md) |
 | 分折消融 `random` | `data/processed/folds_random.csv` | 仅用于分折策略对照 |
 | 预处理复核 | 主对比 `folds_drug_group`；D+ 仅作稳健性检查 | `results/preprocess_dplus_comparison.csv`，未重训主模型 |
 | 主动学习 | `folds_drug_group` 的 `round_0` | 旧曲线；已加复核提示，尚未重跑 |
@@ -1438,7 +1438,6 @@ except Exception as exc:
 
 | 方向 | 成本 | 预期收益 | 理由 |
 |---|---|---|---|
-| **LightGBM 多标签** | 15–30 min | 集成后 0.0203–0.0206（−1.5~2.5%） | 真正不同的归纳偏置，与 NN 相关性预计 ≈0.5 |
 | **种子集成** | 3–5 min | 0.0208–0.0210（−1~2%） | 最便宜，纯降方差 |
 | **FT-Transformer** | 10–15 min + 200 行 | 0.021–0.023，不确定 | 可能仍与 MLP 高度相关 |
 | **标签相关性建模**（低秩输出层） | 中等 | 可能 +1~3% | MoA 标签有共现结构，方法上最有意思 |

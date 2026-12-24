@@ -1,55 +1,79 @@
 {
-  "created": "2026-12-15 06:45:36",
-  "source_folds": "data/processed/folds_drug_group.csv",
-  "n_trt": 21948,
-  "n_test": 3982,
-  "n_test_trt": 3624,
-  "n_labels_scored": 206,
-  "n_labels_nonscored": 402,
-  "n_features": {
-    "g": 772,
-    "c": 100,
-    "cond": 4,
-    "stats": 12,
-    "base": 876,
-    "base_stats": 888
+  "model": "LightGBM",
+  "version": "E-V2.3",
+  "entrypoint": "train_lightgbm.py",
+  "training_config": "config/v22a.json",
+  "model_seed": 2026,
+  "lightgbm_version": "4.7.0",
+  "features": {
+    "gene_expression": 772,
+    "gene_statistics": 7,
+    "cell_activity": 100,
+    "cell_pca": 14,
+    "condition": 5,
+    "total": 898
   },
-  "folds": {
-    "0": 4389,
-    "1": 4390,
-    "2": 4390,
-    "3": 4389,
-    "4": 4390
+  "oof": {
+    "protocol": "E-V2.3/mixed-drug/five-round/206-scored",
+    "rows": 21948,
+    "labels": 206,
+    "folds": "folds_E.csv",
+    "contract": "oof_contract.json",
+    "probabilities": "predictions/v23_oof.parquet"
   },
-  "files": {
-    "features_test.npz": {
-      "bytes": 11269849,
-      "sha256_16": "33064ac3c56637dc"
-    },
-    "features_trt.npz": {
-      "bytes": 61747954,
-      "sha256_16": "4ee7ca615ab4ad21"
-    },
-    "folds.csv": {
-      "bytes": 1470599,
-      "sha256_16": "0a3382b9467a1e02"
-    },
-    "README.md": {
-      "bytes": 12615,
-      "sha256_16": "02cfd9877ab986ac"
-    },
-    "targets_nonscored.csv": {
-      "bytes": 17963727,
-      "sha256_16": "1c557e0176e6b253"
-    },
-    "targets_scored.csv": {
-      "bytes": 9354685,
-      "sha256_16": "a3d9c2b18023a49c"
-    },
-    "train_lightgbm.py": {
-      "bytes": 15479,
-      "sha256_16": "8570d964e5e16bf4"
-    }
+  "inputs": {
+    "train_and_evaluate": ["train_features.csv", "train_drug.csv", "train_targets_scored.csv"],
+    "predict": ["test_features.csv", "sample_submission.csv"]
   },
-  "note": "folds.csv 的 sha256 与 data/processed/fold_audit_report.md 记录的 0a3382b9467a1e02 一致"
+  "test_submission": "test_predictions/submission_lightgbm_E_v23.csv",
+  "portable_inference": {
+    "seed": 42,
+    "model_version": "E-V2.3",
+    "tree_training_version": "V2.2a",
+    "entrypoint": "kaggle_moa_v23_runtime.py",
+    "archive": "models/seed42/moa_e_v23_inference_assets.zip",
+    "bytes": 30128308,
+    "sha256": "e51dd58d9f6b0e60ded34bd963e0e6d54ccd83ab150ab9124692ef82726de682",
+    "config_member": "inference_config.json",
+    "rounds": 5,
+    "boosters": 1011,
+    "fallback_priors": 19,
+    "label_order": "inference_config.json:Labels, identical to the official submission template after sig_id",
+    "feature_order": "inference_config.json:Features, 898 columns and identical to every Booster",
+    "iteration_rule": "Use stored V2.3 tree prefixes and per-task Used_Trees; zero denotes fallback",
+    "ensemble": "Equal mean across five rounds; ctl_vehicle predictions are zero",
+    "seed43_weights_included": false
+  },
+  "refit": {
+    "version": "E-V2.3-Refit",
+    "entrypoint": "kaggle_moa_v23_refit_runtime.py",
+    "training_entrypoint": "train_lightgbm_e_v23_refit.py",
+    "frozen_training_config": "config/refit_config.json",
+    "frozen_training_config_sha256": "f2a80c9ec0af5f7cbb2e785ade5fb9114aa6941d04d121de0566c1804646115b",
+    "seeds": {
+      "42": {
+        "archive": "models/refit/seed42/moa_e_v23_refit_seed42_inference_assets.zip",
+        "bytes": 30482772,
+        "sha256": "953ccfde36c705eb4177c2d875de809289927b617c7211a7ffd62d373656215e",
+        "boosters": 1011,
+        "fallback_priors": 19,
+        "effective_trees": 41461
+      },
+      "43": {
+        "archive": "models/refit/seed43/moa_e_v23_refit_seed43_inference_assets.zip",
+        "bytes": 28879938,
+        "sha256": "f313085e62d13ede96fa474dd2838f3fb50fdc018b2780b30bd24ad13071de53",
+        "boosters": 1011,
+        "fallback_priors": 19,
+        "effective_trees": 36256
+      }
+    },
+    "report": "reports/E_V23_REFIT_HANDOFF.md"
+  },
+  "split_seeds": {
+    "42": {"historical_caps": [16, 23, 18, 6, 9], "historical_metrics": "evidence/v23_seed42/version_oof_summary.csv"},
+    "43": {"historical_caps": [11, 16, 15, 9, 15], "historical_metrics": "evidence/v23_seed43/version_oof_summary.csv"}
+  },
+  "evidence_manifest": "evidence/artifact_manifest.csv",
+  "source_manifest": "evidence/source_code.csv"
 }

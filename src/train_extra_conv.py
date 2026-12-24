@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 from dataclasses import asdict
 from pathlib import Path
@@ -155,9 +156,6 @@ def write_comparison(out_base: Path, data: dict) -> pd.DataFrame:
                 float(r["oof_logloss"]),
             )
 
-    lgb_oof = ROOT / "handoff" / "lightgbm" / "lightgbm_results" / "oof_lightgbm.npy"
-    add_row("lightgbm", lgb_oof, "handoff/lightgbm")
-
     for model_dir in sorted(out_base.iterdir()):
         metrics_path = model_dir / "metrics.json"
         if not metrics_path.is_file():
@@ -196,6 +194,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--models", default="both", help="both | clustered_branch_1dcnn | deepinsight_2dcnn")
     parser.add_argument("--rounds", default="0,1,2,3,4")
     parser.add_argument("--out-dir", default="results/extra_models")
+    parser.add_argument("--lightgbm-e-run", type=Path, help="校验 E-V2.3 OOF 并单独输出其指标")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--epochs", type=int, default=80)
     parser.add_argument("--patience", type=int, default=10)
@@ -237,6 +236,15 @@ def main(argv: list[str] | None = None) -> int:
     data = ep.load_extra_data()
     folds = data["folds"]
     y = data["y"]
+    if args.lightgbm_e_run is not None:
+        sys.path.insert(0, str(ROOT))
+        from handoff.lightgbm.moa_lightgbm_e.oof_contract import evaluate_standalone
+
+        scored = pd.read_csv(ROOT / "data" / "processed" / "trt_targets_scored.csv")
+        result = evaluate_standalone(args.lightgbm_e_run, scored, folds)
+        (out_base / "lightgbm_e_oof.json").write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
     n_trt = len(y)
     n_test = len(data["test_sig_id"])
     device = get_device()
